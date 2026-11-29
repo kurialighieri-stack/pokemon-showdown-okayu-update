@@ -1,4 +1,4 @@
-# Okayu Update Android — APK de prueba 0.1.0-beta.2
+# Okayu Update Android 0.2.0
 
 Desarrollado con asistencia de IA; véase ../AI_DISCLOSURE.md. **No es todavía la versión completa del plan.** Glass y streamer se excluyen. Se publica el código y la documentación; el APK se publica como prueba con recursos y créditos de terceros.
 
@@ -28,7 +28,7 @@ Requiere Node 24, Python 3.10+, JDK **17**, SDK Android plataforma 35 / build-to
 2. Extrae `resources/app/build/upstream/pokemon-showdown-client-source.zip` en una carpeta de trabajo. Copia `android/client-package-lock.json` como `package-lock.json` allí y ejecuta `npm ci --ignore-scripts` y `node build`. No modifiques los fuentes del cliente.
 3. Instala las dependencias fijadas del módulo offline con `npm --prefix offline ci --ignore-scripts`. Ejecuta `python3 android/tools/prepare-client.py --source /ruta/al/cliente --pro /ruta/Pro/resources/app`. Se comprueba el archivo fuente original, los fuentes TS y los hashes de datos fijados en `client-data.lock.json`. Los recursos generados quedan ignorados por Git. Un cambio de datos remoto detiene el empaquetado en lugar de aceptarlo silenciosamente.
 4. Configura `android/local.properties` con `sdk.dir=/ruta/al/SDK` y `JAVA_HOME` apuntando a JDK 17. Ejecuta `cd android && ./gradlew :app:assembleDebug :app:lintDebug`.
-5. Resultado: `android/app/build/outputs/apk/debug/app-debug.apk`. El build verifica todos los hashes del manifiesto de recursos. La firma de depuración se mantiene fuera del repositorio. Se distribuye como pre-release experimental firmada con la misma clave de depuración; no es la firma definitiva de una versión estable.
+5. Resultado: `android/app/build/outputs/apk/debug/app-debug.apk`. El build verifica todos los hashes del manifiesto de recursos. La firma de depuración se mantiene fuera del repositorio. La compilación publicada desactiva la depuración y conserva el certificado usado en las betas para permitir la actualización sobre la instalación existente.
 
 ## Pruebas
 
@@ -42,7 +42,7 @@ Requiere Node 24, Python 3.10+, JDK **17**, SDK Android plataforma 35 / build-to
 
 Los seis addons originales de Pro, el Hub completo (historial/estadísticas/mensajes), la integración de búsqueda/guardado de replays y el actualizador/instalador propio **aún no están portados**. El botón de actualizaciones abre GitHub Releases; no es un actualizador automático. Matchmaking real, autenticación con cuenta, muerte de proceso, reconexión, funcionamiento completo de los cuatro módulos Showdex, importación/exportación y pruebas térmicas prolongadas siguen pendientes. El cliente conserva esas funciones originales donde son web, pero no se consideran verificadas por ello.
 
-Showdown+ incluye recursos cuyo aviso oficial separa el código de las ilustraciones/renders. El APK de prueba usa la copia importada localmente por el usuario. La pre-release incluye avisos de fans y atribuciones por decisión del mantenedor; no se afirma contar con autorización adicional ni que los créditos concedan derechos. Código y APK tienen alcances de licencia distintos. Véase https://github.com/JxstMichie/PokemonShowdownPlus/blob/main/LICENSE.
+Showdown+ incluye recursos cuyo aviso oficial separa el código de las ilustraciones/renders. El APK de prueba usa la copia importada localmente por el usuario. La distribución incluye avisos de fans y atribuciones por decisión del mantenedor; no se afirma contar con autorización adicional ni que los créditos concedan derechos. Código y APK tienen alcances de licencia distintos. Véase https://github.com/JxstMichie/PokemonShowdownPlus/blob/main/LICENSE.
 
 No anunciar paridad completa antes de completar `VALIDATION.md`.
 
@@ -81,3 +81,15 @@ Pruebas específicas: `native-tablet-ui.js`, `native-tablet-menus.js`, `native-c
 ## Combate offline
 
 El modo local se abre desde **Inicio → Combate offline**. El motor y los generadores se ejecutan en un Web Worker. Consulta [el módulo offline](../offline/README.md) para ver el catálogo, los recursos descargables por el usuario y la estructura de las pruebas.
+
+## Sprites Moemon
+
+El APK incluye los sprites Moemon y los carga cuando activas **Sprites Moemon** en **Opciones de Showdown+**. Elige **Solo online**, **Solo offline** o **Ambos**. La opción viene desactivada inicialmente. Si faltan recursos para una forma concreta, el combate usa su sprite habitual.
+
+En combate, pulsa **− / Select / View / Share** o toca **Diseños de Moemon** en la barra superior. Elige un Pokémon activo y después su diseño. La elección se guarda por especie y forma para futuras partidas. El número más bajo de la serie se usa inicialmente. Los archivos MASC quedan excluidos.
+
+El paquete se genera desde las hojas originales con Pillow y la Pokédex local que prepara el empaquetador de Android. El informe JSON registra las hojas duplicadas de referencia, las formas sin correspondencia y las omisiones MASC. La opción `--cleaned` guarda las hojas con transparencia en una carpeta independiente.
+
+```bash
+python3 android/tools/prepare-moemon.py /ruta/a/Moemon android/moemon/Moemon-Okayu.json --cleaned /ruta/a/hojas-limpias
+```

@@ -1,4 +1,4 @@
-import hashlib,json,unittest
+import base64,hashlib,json,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'app/src/main/assets/client'
@@ -24,6 +24,24 @@ class PackagedClient(unittest.TestCase):
  def test_inventory_and_pokemon_icons_are_available_offline(self):
   for name in ['itemicons-sheet.png','pokemonicons-sheet.png']:
    self.assertTrue((ASSETS/'sprites'/name).read_bytes().startswith(b'\x89PNG'))
+ def test_mechanic_icons_are_available_offline(self):
+  icons=ASSETS/'okayu/mechanic-icons'
+  for name in ['max.png','mega.png','terastal.png','zmove.png']:
+   self.assertTrue((icons/name).read_bytes().startswith(b'\x89PNG'))
+  self.assertTrue((icons/'LICENSE-MPL-2.0.txt').is_file())
+ def test_moemon_adapter_is_packaged(self):
+  html=(ASSETS/'index.html').read_text()
+  for name in ['moemon.js','moemon.css']:
+   self.assertIn('/okayu/'+name,html)
+   self.assertTrue((ASSETS/'okayu'/name).is_file())
+  pack=json.loads((ASSETS/'okayu/moemon-pack.json').read_text())
+  self.assertEqual(pack['schema'],'okayu-moemon-1')
+  self.assertTrue({'manaphy','alomomola','empoleon','toxapex','samurotthisui','gastrodoneast'}<=set(pack['species']))
+  for variants in pack['species'].values():
+   for variant in variants:
+    frames=[base64.b64decode(frame,validate=True) for frame in variant['frames']]
+    self.assertEqual(len(frames),4)
+    self.assertEqual(hashlib.sha256(b''.join(frames)).hexdigest(),variant['sha256'])
  def test_battle_audio_fallback_is_packaged(self):
   self.assertTrue((ASSETS/'audio/okayu-arena.ogg').read_bytes().startswith(b'OggS'))
   for name in ['battle-extras.js','battle-extras.css']:

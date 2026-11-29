@@ -232,6 +232,24 @@
      if(warning)item.detail += ' · '+warning;
      return item;
     });
+    if(kind==='item'&&dex.gen===9) {
+     const species=dex.species.get(editor.sets[i]?.species||'');
+     // SV search tables can omit stones that a saved team can use in Offline Open Play.
+     const listed=new Set(values);
+     const forms=dex.species.get(species.baseSpecies).otherFormes||[];
+     for(const form of forms){
+      const mega=dex.species.get(form);
+      if(!mega.isMega)continue;
+      for(const name of mega.requiredItems){
+       const stone=dex.items.get(name);
+       if(!stone.exists||listed.has(stone.id)||stone.megaStone?.[species.name]!==mega.name)continue;
+       const option=entry('item',stone.id);
+       option.detail=tr('Offline Open Play','Partida libre offline');
+       results.unshift(option);
+       listed.add(stone.id);
+      }
+     }
+    }
     if(kind!=='species') results.unshift(entry(kind,''));
     return results;
    },

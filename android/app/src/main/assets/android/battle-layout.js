@@ -2,7 +2,7 @@
  if(window.okayuAndroid)return;
  let menu="main",requestSeen=null,menuNode,backNode,utilityBack,utilityHeader,utilityFooter,utilityTitle,calcLinks,roomSubscription;
  let active=null,panel=null,queued=false,bar,custom,timerTick=0,patched=false,stableHeight=innerHeight,stableWidth=innerWidth;
- let choiceStrip,choiceText,choiceBack,lastPrompt;
+ let choiceStrip,choiceText,choiceBack,lastPrompt,canUndoChoice=false;
  const html=document.documentElement;
  function close(nativeClose=true){const calc=panel==='calc';panel=null;if(utilityHeader){utilityHeader.hidden=true;utilityFooter.hidden=true;utilityBack.hidden=true;}if(calc&&nativeClose){const root=document.getElementById('room-'+active),host=document.querySelector('[data-okayu-calc-host]');(root?.querySelector('[data-pro-calc="overlay-close"]')||host?.querySelector('[data-pro-calc="overlay-close"]'))?.click();}bar?.removeAttribute("data-attention");schedule();delete html.dataset.okayuPanel;custom?.remove();custom=null;}
  function open(name){if(panel===name){close();return;}close();panel=name;html.dataset.okayuPanel=name;if(name!=='options')showUtilityHeader(name);
@@ -25,16 +25,17 @@
   const next=selected&&PS.rooms[selected]?.battle?selected:null;
   if(next!==active){document.querySelector('.okayu-active-battle')?.classList.remove('okayu-active-battle');window.okayuNarration?.clear();roomSubscription?.unsubscribe();active=next;roomSubscription=active?PS.rooms[active]?.subscribe(schedule):null;menu="main";requestSeen=null;close();}
   html.classList.toggle('okayu-battle',!!active);bar.hidden=!active;
-  if(!active){window.okayuBattleExtras?.sync(null);clearInterval(timerTick);timerTick=0;delete html.dataset.okayuViewing;window.okayuTeamPanel?.clear();menuNode.hidden=true;backNode.hidden=true;syncChoiceStrip();return;}const root=document.getElementById('room-'+active);root?.classList.add('okayu-active-battle');document.querySelector('[data-okayu-calc-host]')?.removeAttribute('data-okayu-calc-host');const calcId=PS.rooms[active]?.battle?.calcdexRoomId;if(calcId)document.getElementById('room-'+calcId)?.setAttribute('data-okayu-calc-host','true');
+  if(!active){window.okayuBattleExtras?.sync(null);clearInterval(timerTick);timerTick=0;delete html.dataset.okayuViewing;window.okayuTeamPanel?.clear();menuNode.hidden=true;backNode.hidden=true;syncChoiceStrip();window.okayuMoemon?.sync(null);return;}const root=document.getElementById('room-'+active);root?.classList.add('okayu-active-battle');document.querySelector('[data-okayu-calc-host]')?.removeAttribute('data-okayu-calc-host');const calcId=PS.rooms[active]?.battle?.calcdexRoomId;if(calcId)document.getElementById('room-'+calcId)?.setAttribute('data-okayu-calc-host','true');
 
   const editing=document.activeElement?.matches('textarea,input,[contenteditable=true]');if(!editing||innerWidth!==stableWidth){stableHeight=innerHeight;stableWidth=innerWidth;}const r=okayuAndroidLayout(innerWidth,editing?Math.max(stableHeight,innerHeight):innerHeight,0);for(const [key,value] of Object.entries({'--okayu-actions':r.actions+'px','--okayu-battle-width':r.battleWidth+'px','--okayu-battle-top':r.top+'px','--okayu-scale':r.scale,'--okayu-stage-left':r.left+'px','--okayu-stage-height':r.battleHeight+'px','--okayu-view-width':innerWidth+'px','--okayu-view-height':(editing?Math.max(stableHeight,innerHeight):innerHeight)+'px'}))if(html.style.getPropertyValue(key)!==String(value))html.style.setProperty(key,value);
   window.__showdownProBattleMessages?.attach(root);window.__okayuShowdownPlusPanels?.attach(root);
   const room=PS.rooms[active],request=room.request;
   window.okayuBattleExtras?.sync(room);
+  window.okayuMoemon?.sync(room);
   const logLabel=menuNode.querySelector('button:nth-child(4) span');
   const logTitle=window.okayuOffline?.active(active)?phrase('Battle log','Registro'):'Chat';
   if(logLabel.textContent!==logTitle)logLabel.textContent=logTitle;
-  html.dataset.okayuViewing=String(!room.side||(!room.battle.ended&&!!root.querySelector('[data-cmd="/ffto -1"]')));if(!timerTick)timerTick=setInterval(updateTimer,1000);updateTimer();window.okayuBattlePerspective?.refresh(root,room,r);window.okayuBackgrounds?.apply(room.battle.scene);
+  html.dataset.okayuViewing=String(!room.side||(!room.battle.ended&&!!root.querySelector('[data-cmd="/ffto -1"]')));if(!timerTick)timerTick=setInterval(updateTimer,1000);updateTimer();window.okayuBackgrounds?.apply(room.battle.scene);
   // Preact reuses native buttons across menus. Remove presentation belonging to
   // the previous role before styling the current one; never change commands.
   for(const button of root.querySelectorAll('.battle-controls button')){
@@ -54,20 +55,43 @@
   else if(request.requestType==='team')phase='team';
   else if(room.choices?.current?.move)phase='target';
   if(['moves','pokemon','target','forced','team'].includes(phase))window.okayuNarration?.clear();html.dataset.okayuMenu=phase;window.okayuTeamPanel?.sync(root,room,phase);
+  if(phase==='moves')labelMechanics(root,room);
   if(phase==='target')for(const button of root.querySelectorAll('.switchmenu button')){const args=(button.dataset.tooltip||'').split('|');const side=args[1]==='1'?room.battle.farSide:room.battle.nearSide;button.dataset.okayuOwner=side.name||'';}
   syncChoiceStrip(root,room,phase);
   menuNode.hidden=phase!=='main'||!!panel;
   backNode.hidden=!choiceStrip.hidden||!['moves','pokemon','target'].includes(phase)||!!panel;
+  window.okayuBattlePerspective?.refresh(root,room,r,choiceStrip);
 
  }
+ function labelMechanics(root,room){
+  const inputs=root.querySelectorAll('.megaevo-box input:is([name=max],[name=mega],[name=megax],[name=megay],[name=z],[name=tera])');
+  for(const input of inputs){
+   const label=input.closest('label');
+   if(!label)continue;
+   const type=input.name==='tera'&&room.choices?.currentMoveRequest()?.canTerastallize;
+   const name=label.textContent.trim();
+   const typeName=type&&TL(room.battle.dex.types.get(type));
+   const accessibleName=typeName&&!name.endsWith(typeName)?name+' '+typeName:name;
+   const variant=input.name.slice(4).toUpperCase();
+   if(label.dataset.okayuMechanic!==input.name)label.dataset.okayuMechanic=input.name;
+   if(label.dataset.okayuMegaVariant!==variant)label.dataset.okayuMegaVariant=variant;
+   if(label.title!==accessibleName)label.title=accessibleName;
+   if(input.getAttribute('aria-label')!==accessibleName)input.setAttribute('aria-label',accessibleName);
+  }
+ }
  function syncChoiceStrip(root,room,phase){
-  const prompt=!panel&&!PS.popups.length&&room?.battle.gameType==='doubles'&&
-   room.choices?.choices.some(choice=>choice&&choice!=='pass')&&['main','moves','target'].includes(phase)&&
+  const doubles=room?.battle.gameType==='doubles';
+  const hasChoice=doubles&&room.choices?.choices.some(choice=>choice&&choice!=='pass');
+  const moemon=doubles&&[room.battle.nearSide,room.battle.farSide]
+   .some(side=>side.active.some(pokemon=>pokemon?.sprite?.sp?.okayuMoemon));
+  const prompt=!panel&&!PS.popups.length&&
+   ((hasChoice&&['main','moves','target'].includes(phase))||(moemon&&phase==='moves'))&&
    root.querySelector('.battle-controls .whatdo');
   const undo=prompt&&prompt.querySelector('[data-cmd="/cancelone"]');
-  choiceStrip.hidden=!undo;
-  html.toggleAttribute('data-okayu-choice-strip',!!undo);
-  if(!undo){lastPrompt=null;return;}
+  canUndoChoice=!!undo;
+  choiceStrip.hidden=!prompt||(!undo&&!moemon);
+  html.toggleAttribute('data-okayu-choice-strip',!choiceStrip.hidden);
+  if(choiceStrip.hidden){lastPrompt=null;return;}
   if(prompt.innerHTML!==lastPrompt){
    lastPrompt=prompt.innerHTML;
    choiceText.replaceChildren(...[...prompt.childNodes]
@@ -79,7 +103,7 @@
     const label=[...choiceText.querySelectorAll('strong')].find(node=>node.textContent===move.name);
     if(label)label.textContent=TL(room.battle.dex.moves.get(move.id));
    }
-   choiceBack.querySelector('span').textContent=undo.textContent.trim();
+   choiceBack.querySelector('span').textContent=undo?undo.textContent.trim():phrase('Back','Volver');
   }
   const panels=[...root.querySelectorAll('.phd-row.player pokemon-hp,.innerbattle:not(.phd-on) .statbar.lstatbar')]
    .map(node=>node.getBoundingClientRect()).filter(box=>box.width&&box.height);
@@ -92,7 +116,7 @@
   choiceStrip.style.bottom=(panels.length?Math.max(8,innerHeight-top+6):92)+'px';
  }
  function undoDoublesChoice(){
-  if(choiceStrip.hidden)return false;
+  if(!canUndoChoice)return false;
   const room=PS.rooms[active];
   if(!room?.choices||room.choices.isDone())return false;
   room.send('/cancelone');
@@ -132,12 +156,14 @@
    ['calc','calc','Calcdex','Calcdex'],['log','chat','Battle log','Registro de combate'],
    ['hub','home','Battle Hub','Battle Hub'],['rooms','rooms','Rooms','Salas'],
    ['options','settings','Battle settings','Opciones de combate'],['timer','clock','Timer','Temporizador'],
+   ['moemon','team','Moemon designs','Diseños de Moemon'],
   ]){
    const label=phrase(en,es);
    const button=document.createElement('button');button.type='button';button.dataset.battleTool=name;
    button.append(window.okayuMenuIcon(icon));button.title=label;button.setAttribute('aria-label',label);
    button.onclick=event=>{
     event.stopPropagation();
+    if(name==='moemon'){window.okayuMoemon?.open();return;}
     if(name!=='timer'){open(name);return;}
     const room=PS.rooms[active];
     if(room?.side&&!room.battle.ended)room.send(room.battle.kickingInactive?'/timer stop':'/timer start');
@@ -146,6 +172,7 @@
     button.dataset.okayuTimer='true';
     const value=document.createElement('span');value.textContent='—';button.append(value);
    }
+   if(name==='moemon'){button.hidden=true;window.okayuMoemon?.mount(button);}
    bar.append(button);
   }
   document.body.append(bar);bar.hidden=true;
@@ -155,7 +182,7 @@
   choiceStrip=document.createElement('div');choiceStrip.id='okayu-choice-strip';choiceStrip.hidden=true;
   choiceText=document.createElement('div');choiceText.className='okayu-choice-text';choiceText.setAttribute('role','status');
   choiceBack=document.createElement('button');choiceBack.type='button';choiceBack.id='okayu-choice-back';
-  choiceBack.append(document.createElement('span'));choiceBack.onclick=undoDoublesChoice;
+  choiceBack.append(document.createElement('span'));choiceBack.onclick=()=>{if(!undoDoublesChoice())goBackMenu();};
   choiceStrip.append(choiceText,choiceBack);document.body.append(choiceStrip);
 
   document.addEventListener('click',event=>{if(panel==='calc'&&event.target.closest?.('[data-pro-calc="overlay-close"]')){queueMicrotask(()=>close(false));}},true);
@@ -173,6 +200,6 @@
   document.body.append(utilityHeader,utilityFooter);
   new MutationObserver(schedule).observe(document.getElementById('ps-frame')||document.body,{subtree:true,childList:true});addEventListener('resize',schedule);PS?.subscribe?.(schedule);schedule();
  }
- window.okayuAndroid={back(){if(window.okayuMoveInfo?.close())return true;if(window.BattleTooltips?.elem){BattleTooltips.hideTooltip();return true;}const dialog=window.okayuGamepad?.activeDialog()||Array.from(document.querySelectorAll('dialog[open]:not(.okayu-training)')).at(-1);if(dialog){if(dialog.matches('.okayu-offline')){dialog.dispatchEvent(new Event('cancel',{cancelable:true}));return true;}if(dialog.matches('.okayu-training')&&window.okayuTeambuilder?.closeTraining())return true;dialog.close();return true;}if(window.PS?.popups?.length){PS.closePopup();return true;}if(window.okayuBattleExtras?.closeInspect())return true;if(window.okayuHome?.back())return true;if(window.okayuTeamManager?.back())return true;if(window.okayuLiveTeam?.back())return true;if(window.okayuTeambuilder?.back())return true;if(panel){if(panel==='credits')open('options');else close();return true;}if(undoDoublesChoice())return true;if(["moves","pokemon","target"].includes(html.dataset.okayuMenu)){goBackMenu();return true;}if(html.dataset.okayuMenu==="forced"||html.dataset.okayuMenu==="team")return true;if(active){PS.focusRoom('');schedule();return true;}return false;},open,sync};
+ window.okayuAndroid={back(){if(window.okayuMoveInfo?.close())return true;if(window.BattleTooltips?.elem){BattleTooltips.hideTooltip();return true;}const dialog=window.okayuGamepad?.activeDialog()||Array.from(document.querySelectorAll('dialog[open]:not(.okayu-training)')).at(-1);if(dialog){if(dialog.id==='okayu-moemon-menu')return window.okayuMoemon?.back();if(dialog.matches('.okayu-offline')){dialog.dispatchEvent(new Event('cancel',{cancelable:true}));return true;}if(dialog.matches('.okayu-training')&&window.okayuTeambuilder?.closeTraining())return true;dialog.close();return true;}if(window.PS?.popups?.length){PS.closePopup();return true;}if(window.okayuBattleExtras?.closeInspect())return true;if(window.okayuHome?.back())return true;if(window.okayuTeamManager?.back())return true;if(window.okayuLiveTeam?.back())return true;if(window.okayuTeambuilder?.back())return true;if(panel){if(panel==='credits')open('options');else close();return true;}if(undoDoublesChoice())return true;if(["moves","pokemon","target"].includes(html.dataset.okayuMenu)){goBackMenu();return true;}if(html.dataset.okayuMenu==="forced"||html.dataset.okayuMenu==="team")return true;if(active){PS.focusRoom('');schedule();return true;}return false;},open,sync};
  if(window.PS)start();else addEventListener('load',start,{once:true});
 })();

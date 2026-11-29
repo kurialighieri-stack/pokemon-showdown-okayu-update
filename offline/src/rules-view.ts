@@ -87,6 +87,8 @@ export function renderRules(
         mechanics.append(tag);
       }
       info.append(mechanics);
+      info.append(node('p', '', t('Includes Mega Evolutions from Pokémon Champions.',
+        'Incluye las megaevoluciones de Pokémon Champions.')));
       info.append(node('small', '', t('Each mechanic retains its item and species requirements.',
         'Cada mecánica conserva sus requisitos de objeto y especie.')));
     } else if (entry.group === 'custom') {

@@ -2,6 +2,9 @@ import type {Match, Result, WorkerCommand, WorkerEvent} from './protocol.ts';
 
 interface Room {
   id: string;
+  connectMode?: string | null;
+  connected?: boolean | string;
+  connect?(): void;
   request?: {rqid: number};
   battle?: {atQueueEnd: boolean; ended: boolean; paused?: boolean};
 }
@@ -35,6 +38,13 @@ export class RoomTransport {
     const transport = this;
     client.send = function (message, room) {
       if (room && room === transport.id) return transport.command(message, room);
+      // The chat-room constructor and the reconnect path send a global /join.
+      if (!room && transport.id) {
+        if (message === '/join ' + transport.id) return;
+        if (message === '/leave ' + transport.id || message === '/noreply /leave ' + transport.id) {
+          return transport.command('/forfeit', transport.id);
+        }
+      }
       return send.call(this, message, room);
     };
     client.removeRoom = function (room) {
@@ -60,6 +70,14 @@ export class RoomTransport {
         clearTimeout(this.deadline);
         this.id = 'battle-' + data.format + '-' + Date.now() + (++this.serial);
         this.client.receive('>' + this.id + '\n|init|battle\n|title|Offline · ' + match.opponent.name.replace(/[|\n\r]/g, ''));
+        const localRoom = this.client.rooms[this.id];
+        if (localRoom) {
+          localRoom.connect = () => {
+            localRoom.connectMode = null;
+            localRoom.connected = true;
+          };
+          localRoom.connect();
+        }
         this.client.focusRoom(this.id);
         this.callbacks.ready();
       }

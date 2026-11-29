@@ -198,6 +198,11 @@
    ['teraEffect',phrase('Terastallization effect','Efecto de teracristalización'),true],
    ['teraCache',phrase('Cache Tera sprites','Guardar sprites Tera en caché'),true],
    ['teraCacheSize',phrase('Tera cache limit','Límite de sprites Tera en caché'),12],
+   ['moemonEnabled',phrase('Moemon sprites','Sprites Moemon'),false],
+   ['moemonScope',phrase('Use Moemon in','Usar Moemon en'),'both',[
+    ['online',phrase('Online only','Solo online')],['offline',phrase('Offline only','Solo offline')],
+    ['both',phrase('Online and offline','Ambos')],
+   ]],
   ];
   const panel=document.createElement('div');
   panel.className='okayu-plus-options-list';
@@ -231,6 +236,7 @@
      if(input.type==='number')input.value=output;
      try {
       await storage.set({[key]:output});
+      await window.okayuMoemon?.setPreference(key,output);
       feedback.textContent=phrase('Saved','Guardado');
      } catch {feedback.textContent=phrase('Could not save','No se pudo guardar');}
     });

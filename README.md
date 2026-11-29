@@ -4,11 +4,11 @@
 
 **Desarrollado con asistencia extensa de IA (OpenAI Codex), bajo la dirección del mantenedor.** Consulta [la declaración de uso de IA](AI_DISCLOSURE.md), las [pruebas de escritorio](docs/VALIDATION.md) y las [pruebas de Android](android/VALIDATION.md).
 
-Okayu Update reúne un **gestor de modificaciones reversibles para Linux y Windows** sobre [Pokémon Showdown Pro](https://github.com/Ryukotsuki/PokemonShowdownPro), y un **port independiente para Android distribuido como APK de prueba**.
+Okayu Update reúne un **gestor de modificaciones reversibles para Linux y Windows** sobre [Pokémon Showdown Pro](https://github.com/Ryukotsuki/PokemonShowdownPro), y un **port independiente para Android distribuido como APK**.
 
 **Licencia del código propio: [GNU AGPL v3 o posterior — copyleft fuerte](LICENSE) (`AGPL-3.0-or-later`).**
 
-**Escritorio: alpha.4 para Linux y Windows x64, compatible con Pro 1.2.0 cuando sus archivos coinciden con el adaptador de cada plataforma. Android: 0.1.0-beta.2, para Android 10 o posterior. Son versiones experimentales; el port Android todavía no tiene paridad funcional completa.**
+**Escritorio: alpha.4 para Linux y Windows x64, compatible con Pro 1.2.0 cuando sus archivos coinciden con el adaptador de cada plataforma. Android: 0.2.0, para Android 10 o posterior. El port Android todavía no tiene paridad funcional completa con escritorio.**
 
 No es una versión oficial de Showdown, Showdex ni Showdown+.
 
@@ -20,7 +20,7 @@ Elige el paquete de tu plataforma. Las versiones de escritorio y Android se publ
 
 | Plataforma | Versión | Descarga | Requisitos |
 | --- | --- | --- | --- |
-| Android | **0.1.0-beta.2 · APK de prueba** | [Descargar APK](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/download/android-v0.1.0-beta.2/Pokemon-Showdown-Okayu-Android-0.1.0-beta.2.apk) · [Release, fuentes y SHA-256](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/tag/android-v0.1.0-beta.2) | Android 10+ y Android System WebView actualizado. La conexión se usa para combates online. No necesita Python, una instalación de Pro ni importar un XPI por separado. |
+| Android | **0.2.0 · APK** | [Descargar APK](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/download/android-v0.2.0/Pokemon-Showdown-Okayu-Android-0.2.0.apk) · [Release, fuentes y SHA-256](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/tag/android-v0.2.0) | Android 10+ y Android System WebView actualizado. La conexión se usa para combates online. No necesita Python, una instalación de Pro ni importar un XPI por separado. |
 | Linux x86_64 | alpha.4 | [Descargar ZIP Linux](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/download/v0.1.0-alpha.4/Pokemon-Showdown-Okayu-Update-v0.1.0-alpha.4-linux.zip) | Python 3.10+, Zenity y Pro 1.2.0 original en AppImage o extraído. |
 | Windows x64 | alpha.4 | [Descargar ZIP Windows](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/download/v0.1.0-alpha.4/Pokemon-Showdown-Okayu-Update-v0.1.0-alpha.4-windows.zip) | [Python 3.10+ con el lanzador `py`](https://www.python.org/downloads/windows/) y ZIP oficial de Pro 1.2.0 Windows x64. |
 
@@ -30,12 +30,12 @@ Android incluye los componentes empaquetados en su APK. La release adjunta las f
 
 ## Inicio rápido (Android)
 
-1. Descarga el **APK de prueba** desde la release de Android enlazada arriba; no descargues el ZIP de Linux o Windows para el teléfono.
+1. Descarga el **APK de Android** desde la release enlazada arriba; no descargues el ZIP de Linux o Windows para el teléfono.
 2. Abre el archivo en Android y permite la instalación desde la aplicación que lo abre si el sistema lo solicita. Confirma la instalación con el instalador de Android.
-3. Abre **Okayu Update · Beta**. El combate se utiliza en horizontal; no necesitas instalar Showdown Pro ni Showdown+ por separado.
+3. Abre **Okayu Update**. El combate se utiliza en horizontal; no necesitas instalar Showdown Pro ni Showdown+ por separado.
 4. Abre **Opciones** para elegir idioma, sonido y tema. **Créditos y licencias** contiene el aviso de fans y las atribuciones.
 
-El APK está firmado con una **clave de depuración**, no con una firma definitiva de versión estable. No se promete una migración automática a una futura firma distinta. Antes de instalarlo, revisa [el alcance y los pendientes de la beta](android/VALIDATION.md).
+El APK de esta versión conserva el certificado con el que se firmaron las betas para permitir la actualización. Consulta [el alcance y las pruebas de Android](android/VALIDATION.md).
 
 ## Inicio rápido (Windows)
 
@@ -225,7 +225,7 @@ El diagnóstico contiene versiones, estado, nombres de archivos del programa y h
 - [Pruebas y alcance de escritorio](docs/VALIDATION.md).
 - [Guía Android y compilación](android/README.md).
 - [Pruebas y pendientes de Android](android/VALIDATION.md).
-- [Notas de la pre-release Android](docs/releases/android-v0.1.0-beta.2.md).
+- [Notas de la versión Android](docs/releases/android-v0.2.0.md).
 - [Desarrollo con IA](AI_DISCLOSURE.md).
 - [Guía de contribución](CONTRIBUTING.md).
 

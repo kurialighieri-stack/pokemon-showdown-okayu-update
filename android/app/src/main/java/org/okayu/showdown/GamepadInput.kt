@@ -106,6 +106,7 @@ internal class GamepadInput(
    KeyEvent.KEYCODE_BUTTON_Y -> if (layout == "switch") "inspectMove" else "validate"
    KeyEvent.KEYCODE_BUTTON_THUMBL -> "inspectAlly"
    KeyEvent.KEYCODE_BUTTON_THUMBR -> "inspectOpponent"
+   KeyEvent.KEYCODE_BUTTON_SELECT -> "moemon"
    KeyEvent.KEYCODE_BUTTON_L1 -> "previousSection"
    KeyEvent.KEYCODE_BUTTON_R1 -> "nextSection"
    KeyEvent.KEYCODE_BUTTON_L2 -> "previousPokemon"

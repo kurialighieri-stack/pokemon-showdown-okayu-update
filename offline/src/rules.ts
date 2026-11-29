@@ -13,7 +13,7 @@ export function simulatorFormat(id: string, game: GameType) {
 }
 
 export function freeFormat(game: GameType) {
-  const id = Dex.formats.validate(formats[game].custom + '@@@+Past,+Unobtainable,HP Percentage Mod,' + teamLimits);
+  const id = Dex.formats.validate(formats[game].custom + '@@@+Past,+Future,+Unobtainable,HP Percentage Mod,' + teamLimits);
   const base = Dex.formats.get(id, true);
   return Object.assign(Object.create(Object.getPrototypeOf(base)), base, {
     name: 'Okayu · National Dex Sandbox',

@@ -49,6 +49,11 @@ for name in ['layout.js','battle-layout.js','battle-layout.css','combat-skin.css
  shutil.copy2(root/'android/app/src/main/assets/android'/name,extras/name)
 shutil.copy2(root/'android/app/src/main/res/drawable/okayu_icon.png',extras/'okayu-icon.png')
 shutil.copytree(root/'android/app/src/main/assets/android/type-icons',extras/'type-icons')
+shutil.copytree(root/'android/app/src/main/assets/android/mechanic-icons',extras/'mechanic-icons')
+for name in ['moemon.js','moemon.css']:
+ shutil.copy2(root/'android/app/src/main/assets/android'/name,extras/name)
+shutil.copy2(root/'android/moemon/Moemon-Okayu.json',extras/'moemon-pack.json')
+html=html.replace('</head>','<link rel="stylesheet" href="/okayu/moemon.css"></head>')
 type_css=out/'style/sim-types.css'
 type_css.write_text(type_css.read_text().replace('https://play.pokemonshowdown.com/sprites/typeicons/','/okayu/type-icons/'))
 
@@ -63,7 +68,7 @@ for module in ['battle-messages','showdown-plus']:
    else:shutil.copy2(f,dest)
 # Only visible modules are loaded; no Electron scripts/Glass/streamer.
 html=html.replace('</head>','<link rel="stylesheet" href="/okayu/battle-messages.css"><link rel="stylesheet" href="/okayu/battle-layout.css"></head>')
-html=html.replace('</body>',''.join('<script defer src="/okayu/'+f+'"></script>' for f in ['bridge.js','layout.js','battle-messages.js','narration.js','themes.js','options.js','move-info.js','team-panel.js','battle-presentation.js','backgrounds.js','move-effectiveness.js','teambuilder.js','team-editor-view.js','team-editor-android.js','team-manager.js','home-dashboard.js','room-surfaces.js','battle-extras.js','battle-layout.js','gamepad.js'])+'</body>')
+html=html.replace('</body>',''.join('<script defer src="/okayu/'+f+'"></script>' for f in ['bridge.js','layout.js','battle-messages.js','narration.js','themes.js','options.js','move-info.js','team-panel.js','battle-presentation.js','backgrounds.js','move-effectiveness.js','teambuilder.js','team-editor-view.js','team-editor-android.js','team-manager.js','home-dashboard.js','room-surfaces.js','battle-extras.js','moemon.js','battle-layout.js','gamepad.js'])+'</body>')
 # Pure browser bridge/theme adapters remain upstream implementations.
 for filename,source in [('client-bridge.js',a.pro/'app/client-bridge.js'),('client-theme.js',root/'modules/theme-okayu/files/app/client-theme.js')]:
  shutil.copy2(source,extras/filename)
@@ -108,6 +113,9 @@ if plus.is_dir():
  page=out/'plus/page.js';text=page.read_text();old='return anchored(anchor, place);'
  if text.count(old)!=1:raise RuntimeError('Showdown+ anchor adapter no longer matches')
  text=text.replace(old,'return anchored(window.okayuBattlePerspective?.anchor(scene, sp, anchor) || anchor, place);')
+ moemon_pos='const css = pos.apply(this, arguments);'
+ if text.count(moemon_pos)!=1:raise RuntimeError('Showdown+ scene position adapter no longer matches')
+ text=text.replace(moemon_pos,moemon_pos+'\n      const moemon = window.okayuBattlePerspective?.moemonPosition(this, loc, obj, css, pos);\n      if (moemon) return moemon;')
  action='return (cache.kinds[kind] = m && phdSpriteUrl(list, m[3], kind, (m[1] || "") + (m[2] || "")));'
  if text.count(action)!=1:raise RuntimeError('Showdown+ action resolver no longer matches')
  text=text.replace('if (kind in cache.kinds) return cache.kinds[kind];', '')

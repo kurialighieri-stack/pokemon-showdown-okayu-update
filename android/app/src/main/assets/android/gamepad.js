@@ -1,10 +1,10 @@
 (() => {
  'use strict';
  const layouts = {
-  switch:['A','B','L','R','ZL','ZR','Y','X','L3','R3'],
-  xbox:['A','B','LB','RB','LT','RT','Y','X','LS','RS'],
-  playstation:['×','○','L1','R1','L2','R2','△','□','L3','R3'],
-  generic:['✓','↶','‹','›','«','»','↑','ⓘ','L3','R3'],
+  switch:['A','B','L','R','ZL','ZR','Y','X','L3','R3','−'],
+  xbox:['A','B','LB','RB','LT','RT','Y','X','LS','RS','▣'],
+  playstation:['×','○','L1','R1','L2','R2','△','□','L3','R3','SH'],
+  generic:['✓','↶','‹','›','«','»','↑','ⓘ','L3','R3','−'],
  };
  let swapButtons=false;
  const directions={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
@@ -372,16 +372,16 @@
   add(validate,6);
   const replayToggle=query('#okayu-replay-toggle');
   if(battleStage(scope)){
+   add(query('[data-battle-tool=moemon]'),10);
    add(query('#okayu-choice-back'),1);
    add(replayToggle,4);
    add(query('[data-inspect-side=ally] header button'),8);
    add(query('[data-inspect-side=opponent] header button'),9);
    const tera=mechanic('tera');
-   const mega=mechanic('mega');
    const item=mechanic('item');
    if(!visible(replayToggle))add(tera?.closest('label'),4);
-   add((mega||mechanic('max'))?.closest('label'),5);
-   if(item&&item!==mega)add(item.closest('label'),6);
+   add(mechanic('max')?.closest('label'),5);
+   add(item?.closest('label'),6);
    if(marked?.matches('button.movebutton[data-tooltip]'))add(marked,7);
   }
   const moveClose=find('.okayu-tooltip-close');
@@ -438,6 +438,10 @@
   const moveInfoOpen=scope[0]?.matches?.('[data-okayu-move-info]');
   const dpad=action.startsWith('dpad-');
   const direction=dpad?action.slice(5):action;
+  if(action==='moemon'&&(stage||scope[0]?.id==='okayu-moemon-menu')){
+   window.okayuMoemon?.open();
+   schedule();return;
+  }
   if(action==='previousPokemon'&&html.classList.contains('okayu-battle')&&window.okayuBattleExtras?.toggleReplay()){
    schedule();return;
   }
@@ -465,7 +469,7 @@
    window.okayuBattleExtras?.inspect(action==='inspectAlly'?'ally':'opponent');
   }
   else if(stage&&action==='previousPokemon')mechanic('tera')?.click();
-  else if(stage&&action==='nextPokemon')(mechanic('mega')||mechanic('max'))?.click();
+  else if(stage&&action==='nextPokemon')mechanic('max')?.click();
   else if(action==='validate'){
    if(stage)mechanic('item')?.click();
    else{

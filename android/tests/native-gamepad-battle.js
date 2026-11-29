@@ -54,18 +54,40 @@
   input('previousPokemon');await wait();
   assert(document.querySelector('.megaevo-box input[name=tera]')?.checked,'Left trigger did not activate Tera');
   const moveRequest=room.request.active[0];
-  const initial={canMegaEvo:moveRequest.canMegaEvo,zMoves:moveRequest.zMoves};
+  const initial={canMegaEvo:moveRequest.canMegaEvo,canDynamax:moveRequest.canDynamax,maxMoves:moveRequest.maxMoves,zMoves:moveRequest.zMoves};
+  const mechanic=name=>document.querySelector('.megaevo-box input[name='+name+']');
+  const glyph=name=>mechanic(name)?.closest('label').querySelector('.okayu-pad-glyph')?.dataset.symbol;
+  const icon=name=>getComputedStyle(mechanic(name).closest('label'),'::before');
+  assert(icon('tera').backgroundPositionY==='100%','The active Tera icon did not switch to color');
   try{
-   moveRequest.canMegaEvo=true;room.update();await wait();
-   input('nextPokemon');await wait();
-   assert(document.querySelector('.megaevo-box input[name=mega]')?.checked,'Right trigger did not activate Mega Evolution');
-   input('validate');await wait();
-   assert(!document.querySelector('.megaevo-box input[name=mega]')?.checked,'Y did not share the item Mega shortcut');
+   moveRequest.canMegaEvo=true;
+   moveRequest.canDynamax=true;
+   moveRequest.maxMoves=moveRequest.moves.map(move=>({...move,name:move.move}));
+   room.update();await wait();
+   assert(icon('max').backgroundPositionY==='0%'&&icon('mega').backgroundPositionY==='0%',
+    'Inactive mechanics icons did not start in grayscale');
+   input('nextPokemon','switch');await wait();
+   assert(mechanic('max')?.checked&&!mechanic('mega')?.checked,'ZR did not activate only Dynamax');
+   assert(icon('max').backgroundPositionY==='100%'&&icon('mega').backgroundPositionY==='0%',
+    'Only the selected mechanic should display color');
+   assert(glyph('max')==='ZR'&&glyph('mega')==='Y','Switch mechanics have incorrect hints');
+   input('nextPokemon','switch');await wait();
+   assert(!mechanic('max')?.checked,'ZR did not deactivate Dynamax');
+   moveRequest.canDynamax=false;moveRequest.maxMoves=initial.maxMoves;room.update();await wait();
+   input('nextPokemon','xbox');await wait();
+   assert(!mechanic('mega')?.checked,'RT activated Mega Evolution when Dynamax was unavailable');
+   input('validate','xbox');await wait();
+   assert(mechanic('mega')?.checked&&glyph('mega')==='Y','Y did not activate Mega Evolution');
+   assert(icon('mega').backgroundImage.includes('/mechanic-icons/mega.png'),'Mega Evolution uses the wrong icon');
+   input('validate','xbox');await wait();
    moveRequest.canMegaEvo=false;moveRequest.zMoves=[{name:'Gigavolt Havoc',id:'gigavolthavoc',target:'normal'},null,null,null];
    room.update();await wait();
    input('validate');await wait();
-   assert(document.querySelector('.megaevo-box input[name=z]')?.checked,'Y did not activate a Z-Move');
-   input('validate');
+   assert(mechanic('z')?.checked&&glyph('z')==='△','Triangle did not activate a Z-Move or show its hint');
+   assert(icon('z').backgroundPositionY==='100%'&&icon('z').backgroundImage.includes('/mechanic-icons/zmove.png'),
+    'The Z-Move icon did not enter its active frame');
+   mechanic('z').closest('label').click();await wait();
+   assert(!mechanic('z')?.checked&&icon('z').backgroundPositionY==='0%','Tapping the icon did not turn it off');
   }finally{Object.assign(moveRequest,initial);room.update();}
 
   input('inspectAlly');input('inspectOpponent');await wait();
@@ -79,7 +101,7 @@
   input('inspectOpponent');input('inspectAlly');await wait();
   assert(ally.hidden&&opponent.hidden,'Stick clicks did not toggle the inspectors closed');
   assert(!sent.some(x=>/\/choose|\/forfeit|\/timer/.test(x)),'Controller navigation sent a battle command');
-  return {combat:true,calculator:true,focusRestore:true,safe:true};
+  return {combat:true,calculator:true,focusRestore:true,mechanicShortcuts:true,safe:true};
  }finally{
   PS.connection.send=oldSend;
   input('reset','generic');

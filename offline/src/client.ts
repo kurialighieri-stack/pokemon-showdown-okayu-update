@@ -16,6 +16,10 @@ interface AppWindow extends Window {
     getSpriteData(pokemon: string | {speciesForme?: string; getSpeciesForme?(): string}, ...args: unknown[]): {url: string; cryurl: string; w: number; h: number; y: number; pixelated: boolean; shiny?: boolean};
   };
   okayuGamepad?: {configure(swap: boolean): void};
+  okayuMoemon?: {
+    sprite(pokemon: unknown, front: boolean, original: object, options?: unknown):
+      ReturnType<NonNullable<AppWindow['Dex']>['getSpriteData']> | undefined;
+  };
   okayuBridge?: {request(method: string, value: unknown): Promise<unknown>};
   okayuOffline?: {open(): void; active(id: string): boolean; plusAsset(url:string): boolean};
 }
@@ -551,6 +555,8 @@ function setup(ps: Showdown) {
     const original = dex.getSpriteData;
     dex.getSpriteData = function (pokemon, ...args) {
       const sprite = original.call(this, pokemon, ...args);
+      const moemon = app.okayuMoemon?.sprite(pokemon, !!args[0], sprite, args[1]);
+      if (moemon) return moemon;
       if (!localFocused()) return sprite;
       const name = typeof pokemon === 'string' ? pokemon : pokemon?.getSpeciesForme?.() || pokemon?.speciesForme || '';
       const species = dex.species.get(name);

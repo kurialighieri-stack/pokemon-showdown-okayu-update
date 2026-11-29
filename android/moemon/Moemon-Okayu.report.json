@@ -1,0 +1,85 @@
+{
+  "species": 1292,
+  "designs": 2144,
+  "masc_skipped": [
+    "Gen1/0007(Masc)-1.png",
+    "Gen1/0008(Masc)-1.png",
+    "Gen1/0009(Masc)-1.png",
+    "Gen1/0019(Masc)-1.png",
+    "Gen1/0020(Masc)-1.png",
+    "Gen1/0024(Masc)-1.png",
+    "Gen1/0024(Masc)-1[Monster].png",
+    "Gen1/0025(Masc)-1.png",
+    "Gen1/0041(Masc)-1.png",
+    "Gen1/0042(Masc)-1.png",
+    "Gen1/0056(Masc)-1.png",
+    "Gen1/0057(Masc).png",
+    "Gen2/0161(Masc)-1.png",
+    "Gen2/0162(Masc)-1.png",
+    "Gen2/0169(Masc)-1.png",
+    "Gen2/0172(Masc)-1.png",
+    "Gen3/0255(Masc)-1.png",
+    "Gen3/0256(Masc)-1.png",
+    "Gen3/0257(M)(Masc)-1.png",
+    "Gen3/0257(Masc)-1.png",
+    "Gen3/0258(Masc)-1.png",
+    "Gen3/0259(Masc)-1.png",
+    "Gen3/0260(Masc)-1.png",
+    "Gen3/0277(Masc)-1.png",
+    "Gen3/0277(Masc)-1[Top].png",
+    "Gen3/0349(Masc)-1.png",
+    "Gen3/0350(Masc)-1.png",
+    "Gen4/0415(Masc)-2.png",
+    "Gen4/0449(Masc)-1.png",
+    "Gen4/0450(Masc)-1.png",
+    "Gen5/0550(White)(Masc)-1.png",
+    "Gen5/0550(White)(Masc)-2.png",
+    "Gen5/0592(Masc)-1.png",
+    "Gen5/0593(Masc)-1.png",
+    "Gen6/0677(Masc)-1.png",
+    "Gen6/0678(M)(Masc).png",
+    "Gen6/0678(Masc)-1.png",
+    "Gen6/0678(Masc)-2.png",
+    "Gen7/0727(Masc)-1.png",
+    "Gen8/0902(Masc)-1.png",
+    "Gen9/0979(Masc)-1.png"
+  ],
+  "reference_atlases": [
+    "Gen4/Arceus forms/0493(all)-1.png",
+    "Gen6/Vivillion forms/0666(All)-1.png"
+  ],
+  "unmapped": [
+    {
+      "file": "Gen1/0025(Pale)-1.png",
+      "reason": "unmapped form"
+    },
+    {
+      "file": "Gen1/0133(Cap)-1.png",
+      "reason": "unmapped form"
+    },
+    {
+      "file": "Gen3/0351(Sand)-1.png",
+      "reason": "unmapped form"
+    },
+    {
+      "file": "Gen3/0351(Sand)-1A.png",
+      "reason": "unmapped form"
+    },
+    {
+      "file": "Gen4/Arceus forms/0493(unknown)-1.png",
+      "reason": "unmapped form"
+    },
+    {
+      "file": "Gen6/Vivillion forms/0666(Blank)-1.png",
+      "reason": "unmapped form"
+    },
+    {
+      "file": "Gen6/Vivillion forms/Non-canon/0666(Bi)-1.png",
+      "reason": "unmapped form"
+    },
+    {
+      "file": "Gen6/Vivillion forms/Non-canon/0666(Les)-1.png",
+      "reason": "unmapped form"
+    }
+  ]
+}

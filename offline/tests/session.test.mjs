@@ -233,6 +233,44 @@ Ability: Pressure
   await until(() => events.some(event => event.type === 'result'));
 });
 
+test('Open Play activates Champions Mega Stones in singles and doubles', async () => {
+  const cases = [
+    ['Meganium', 'Overgrow', 'Meganiumite', 'Meganium-Mega'],
+    ['Absol', 'Pressure', 'Absolite Z', 'Absol-Mega-Z'],
+    ['Salamence', 'Intimidate', 'Salamencite', 'Salamence-Mega'],
+    ['Garchomp', 'Sand Veil', 'Garchompite Z', 'Garchomp-Mega-Z'],
+    ['Lucario', 'Inner Focus', 'Lucarionite Z', 'Lucario-Mega-Z'],
+    ['Golisopod', 'Emergency Exit', 'Golisopite', 'Golisopod-Mega'],
+    ['Baxcalibur', 'Thermal Exchange', 'Baxcalibrite', 'Baxcalibur-Mega'],
+    ['Heatran', 'Flash Fire', 'Heatranite', 'Heatran-Mega'],
+    ['Tatsugiri', 'Commander', 'Tatsugirinite', 'Tatsugiri-Curly-Mega'],
+    ['Tatsugiri-Droopy', 'Commander', 'Tatsugirinite', 'Tatsugiri-Droopy-Mega'],
+    ['Tatsugiri-Stretchy', 'Commander', 'Tatsugirinite', 'Tatsugiri-Stretchy-Mega'],
+  ];
+  await Promise.all(cases.flatMap(([species, ability, item, form]) =>
+    ['singles', 'doubles'].map(async game => {
+      const {battle, events, current, until} = makeBattle();
+      const team = Teams.unpack(manaphy);
+      team[0] = {species, ability, item, moves: ['Protect']};
+      await battle.start({game, mode: 'custom', ruleset: 'okayufree', difficulty: 'beginner',
+        player: {name: 'Test', team: Teams.pack(team)}, opponent: {name: 'CPU', team: manaphy}}, [1, 2, 3, 4]);
+      try {
+        await until(() => current()?.teamPreview);
+        battle.command({type: 'choose', request: current().rqid, choice: 'team 123456'});
+        await until(() => current()?.active);
+        assert.equal(current().active[0].canMegaEvo, true, game + ': ' + form);
+        const choice = game === 'doubles' ? 'move 1 mega, move 3' : 'move 1 mega';
+        battle.command({type: 'choose', request: current().rqid, choice});
+        await until(() => events.some(event => event.text?.split('\n').some(line => {
+          const [, command, target, details] = line.split('|');
+          return command === 'detailschange' && target?.startsWith('p1a: ') && details?.split(',')[0] === form;
+        })));
+      } finally {
+        battle.command({type: 'forfeit'});
+      }
+    })));
+});
+
 test('Smogon rules still reject teams that violate their competitive clauses', async () => {
   const {battle, events} = makeBattle();
   const illegal = Teams.pack(Teams.import('Mewtwo\nAbility: Pressure\n- Psystrike'));
