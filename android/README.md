@@ -1,4 +1,4 @@
-# Okayu Update Android — APK de prueba 0.1.0-beta.1
+# Okayu Update Android — APK de prueba 0.1.0-beta.2
 
 Desarrollado con asistencia de IA; véase ../AI_DISCLOSURE.md. **No es todavía la versión completa del plan.** Glass y streamer se excluyen. Se publica el código y la documentación; el APK se publica como prueba con recursos y créditos de terceros.
 
