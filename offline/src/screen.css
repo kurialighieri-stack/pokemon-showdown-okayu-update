@@ -1,0 +1,126 @@
+dialog.okayu-offline {
+  --offline-ink:var(--okayu-theme-ink,#211d2c);
+  --offline-banner:var(--okayu-theme-banner,#765898);
+  --offline-paper:var(--okayu-theme-paper,#f5eef9);
+  --offline-edge:color-mix(in srgb,var(--offline-banner) 24%,#fff);
+  --offline-space:clamp(10px,2.05dvh,24px);
+  position:fixed;
+  inset:0;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:0;
+  border:0;
+  color:var(--offline-ink);
+  background:linear-gradient(113deg,var(--offline-banner) 0 32%,var(--offline-edge) 32% 34%,var(--offline-paper) 34%);
+  font:550 clamp(13px,2.8dvh,28px)/1.25 system-ui,sans-serif;
+}
+dialog.okayu-offline[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+dialog.okayu-offline::backdrop {background:#17101fd9}
+.okayu-offline .offline-head {
+  display:flex;align-items:center;gap:.68em;padding:var(--offline-space) clamp(14px,4vw,60px);
+  background:linear-gradient(111deg,var(--offline-banner) 0 57%,var(--offline-ink) 57%);
+  color:var(--okayu-theme-banner-text,#fff);
+}
+.okayu-offline .offline-sign {font-size:2em;line-height:1}
+.okayu-offline .offline-head h1 {font-size:1.56em;line-height:1.07;margin:0;font-weight:850}
+.okayu-offline .offline-head p {font-size:.9em;margin:.25em 0 0}
+.okayu-offline .offline-body {
+  min-height:0;overflow:auto;overscroll-behavior:contain;
+  padding:var(--offline-space) clamp(14px,4vw,60px);display:grid;
+  gap:clamp(5px,1dvh,13px);align-content:center;
+}
+.okayu-offline .offline-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.okayu-offline .offline-card.offline-button {
+  display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;text-align:start;
+  padding:.48em .8em;align-content:center;min-height:clamp(58px,22dvh,160px);border-radius:20px 8px 20px 8px;
+}
+.okayu-offline .offline-card-icon {grid-row:span 2;align-self:center;font-size:1.65em;margin-inline-end:.52em}
+.okayu-offline .offline-card strong {font-size:1.2em}
+.okayu-offline .offline-card small {font-size:.86em;font-weight:550}
+.okayu-offline .offline-row {
+  margin:0;display:grid;grid-template-columns:minmax(6em,34%) minmax(0,1fr);
+  gap:.45em;align-items:center;padding:.13em .38em .13em .75em;
+  border:1px solid var(--offline-edge);border-radius:999px;background:var(--offline-paper);
+}
+.okayu-offline .offline-select,.okayu-offline .offline-button,.offline-float {
+  box-sizing:border-box;min-height:2.1em;min-width:0;font:inherit;
+  padding:.28em .73em;border:1px solid var(--offline-edge,#dfd5e4);border-radius:999px;
+  color:var(--offline-ink,#1c1723);background:#fff;cursor:pointer;box-shadow:0 2px 6px #22102c21;
+}
+.okayu-offline .offline-select {width:100%;text-overflow:ellipsis}
+.okayu-offline .offline-button:disabled {opacity:.55;cursor:default}
+.okayu-offline .offline-button:focus-visible,.okayu-offline .offline-select:focus-visible,.offline-float:focus-visible {
+  color:#fff;background:#141319;outline:2px solid #fff;outline-offset:1px;
+}
+.okayu-offline .offline-footer {
+  display:flex;align-items:center;gap:.48em;padding:.4em clamp(14px,4vw,60px);
+  background:#17131d;color:#fff;
+}
+.okayu-offline .offline-footer .offline-button:first-child {margin-inline-end:auto}
+.okayu-offline .offline-primary {color:var(--okayu-theme-banner-text,#fff);background:var(--offline-banner)}
+.okayu-offline .offline-message {margin:0;padding:.46em .7em;border-radius:12px;background:var(--offline-paper)}
+.okayu-offline .offline-error {
+  margin:0;padding:1em;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:12px;background:#fff;
+}
+.okayu-offline .offline-outcome {display:block;width:max-content;padding:.25em .5em;background:var(--offline-paper);border-radius:12px;font-size:2em}
+.okayu-offline .offline-trainers {display:grid;gap:.34em;padding:.25em;overflow:auto;min-height:5em}
+.okayu-offline .offline-trainers h2 {margin:0;padding:.25em;background:var(--offline-paper);border-radius:10px}
+#okayu-offline-results {position:fixed;z-index:80;bottom:4%;right:5%;font:700 clamp(13px,3dvh,25px) system-ui}
+#okayu-offline-results[hidden] {display:none!important}
+html:root[data-okayu-local-battle] body #okayu-toolbar button[data-okayu-timer],
+html[data-okayu-local-battle] .okayu-active-battle :is([data-cmd^="/savereplay"],[data-cmd^="/uploadreplay"],[data-cmd^="/rematch"]) {
+  display:none!important;
+}
+.okayu-offline [hidden] {display:none!important}
+
+.okayu-offline .offline-history {align-content:start}
+
+.okayu-offline .offline-card-icon svg,.okayu-offline .offline-sign svg {width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:middle}
+
+.okayu-offline .offline-rules-entry button {text-align:start;font-weight:750}
+.okayu-offline .offline-rules-body {
+  grid-template-columns:minmax(112px,23fr) minmax(0,39fr) minmax(0,38fr);
+  grid-template-rows:minmax(0,1fr);align-content:stretch;overflow:hidden;
+}
+.offline-rules-rail,.offline-rules-list,.offline-rules-info {min-height:0;overflow:auto;overscroll-behavior:contain}
+.offline-rules-rail,.offline-rules-list {display:grid;align-content:start;gap:.34em;padding:3px}
+.offline-rules-middle {min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:.3em}
+.okayu-offline .offline-rules-tab,.okayu-offline .offline-rules-row {
+  display:flex;align-items:center;text-align:start;gap:.45em;min-height:2.25em;
+}
+.offline-rules-tab svg {width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
+.offline-rules-tab span,.offline-rules-row strong {min-width:0;overflow-wrap:anywhere}
+.offline-rules-row small {margin-inline-start:auto;font-size:.82em;white-space:nowrap}
+.offline-rules-filters {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25em}
+html:root body dialog.okayu-offline .offline-rules-filters :is(input,select) {
+  min-width:0;padding:.43em .65em;font:inherit;
+  border:1px solid var(--offline-edge)!important;border-radius:999px!important;
+  background:#fff!important;color:var(--offline-ink)!important;box-shadow:0 2px 6px #24162b24!important;
+}
+html:root body dialog.okayu-offline .offline-rules-generation {appearance:auto!important}
+html:root body dialog.okayu-offline .offline-rules-search::placeholder {color:var(--offline-ink);opacity:.72}
+html:root body dialog.okayu-offline .offline-rules-filters :is(input,select):is(:focus-visible,[data-okayu-pad-focus]) {
+  color:#fff!important;background:#141319!important;outline:2px solid #fff!important;
+}
+html:root body dialog.okayu-offline .offline-rules-search:focus-visible::placeholder {color:#fff}
+.okayu-offline .offline-rules-tab[aria-pressed=true],.okayu-offline .offline-rules-row[aria-pressed=true] {color:#fff;background:#16131b}
+.okayu-offline .offline-rules-info {
+  padding:.77em .85em;border-radius:1em;border:1px solid var(--offline-edge);background:#fff;
+  box-shadow:0 2px 12px #24162b25;overflow-wrap:anywhere;
+}
+.offline-rules-info h2 {margin:.25em 0;font-size:1.32em;line-height:1.1}
+.offline-rules-info h3 {font-size:1em;margin:.63em 0 .24em}
+.offline-rules-info p {margin:.42em 0}
+.offline-rules-info .offline-rules-meta {margin:0;font-size:.86em;font-weight:800;color:color-mix(in srgb,var(--offline-banner) 68%,#16131b)}
+.offline-mechanics {display:flex;flex-wrap:wrap;gap:.28em;margin:.55em 0}
+.offline-mechanics span {
+  padding:.25em .52em;border-radius:999px;background:var(--offline-paper);
+  border:1px solid var(--offline-edge);font-size:.83em;font-weight:750;
+}
+.offline-rules-bans summary {cursor:pointer;font-weight:700}
+
+.offline-rules-generation {max-width:6em;padding-inline:.5em}

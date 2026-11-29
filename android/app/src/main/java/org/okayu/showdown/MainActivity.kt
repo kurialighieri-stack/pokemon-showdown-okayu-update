@@ -1,10 +1,20 @@
 package org.okayu.showdown
 
 import android.app.Activity
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Bundle
 import android.webkit.*
+import android.hardware.input.InputManager
+import android.view.KeyEvent
+import android.view.MotionEvent
+import android.view.WindowInsets
+import android.view.WindowManager
+import android.view.inputmethod.InputMethodManager
 import android.widget.TextView
 import androidx.webkit.*
 import org.json.JSONObject
@@ -12,20 +22,72 @@ import org.json.JSONObject
 /** One client, one persistent WebView. No extension or Node execution privileges. */
 class MainActivity : Activity() {
  private lateinit var web: WebView
- private val redirects by lazy { runCatching { JSONObject(assets.open("client/plus/redirects.json").bufferedReader().use { it.readText() }) }.getOrElse { JSONObject() } }
- private fun spriteResource(uri: Uri): WebResourceResponse? {
-  if (uri.scheme != "https" || uri.host !in setOf("play.pokemonshowdown.com", "pokemonshowdown.com")) return null
-  val path = uri.path ?: return null
-  val target = redirects.optString(path)
-  if (!target.startsWith("https://raw.githubusercontent.com/JxstMichie/PokemonHD_Gen")) return null
-  return runCatching {
-   val connection = java.net.URL(target).openConnection() as java.net.HttpURLConnection
-   connection.instanceFollowRedirects = false; connection.connectTimeout = 15000; connection.readTimeout = 15000
-   check(connection.responseCode == 200)
-   val stream = object : java.io.FilterInputStream(connection.inputStream) { override fun close() { super.close(); connection.disconnect() } }
-   WebResourceResponse("image/png", null, stream)
-  }.getOrNull()
+ private enum class ResourceMode { ONLINE, LOCAL_MENU, LOCAL_BATTLE }
+ @Volatile private var resourceMode = ResourceMode.ONLINE
+
+ private val battleMusic = Regex("/audio/(dpp|hgss|bw2?|xy|oras|sm|xd|colosseum|spl)-[a-z0-9-]+\\.mp3")
+
+ private fun hasInternet(): Boolean {
+  val manager = getSystemService(ConnectivityManager::class.java)
+  val capabilities = manager.getNetworkCapabilities(manager.activeNetwork)
+  return capabilities?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
  }
+ private val gamepad by lazy {
+  GamepadInput(getSystemService(InputManager::class.java)) { family, action ->
+   if (::web.isInitialized && web.url?.substringBefore('#') == "$origin/index.html") {
+    web.evaluateJavascript("window.okayuGamepad?.input(${JSONObject.quote(family)},${JSONObject.quote(action)})", null)
+   }
+  }
+ }
+ private var controllerKeyboard = false
+ private var controllerImeHeight = 0
+ private fun updateControllerIme(height: Int) {
+  if (!controllerKeyboard || height == controllerImeHeight) return
+  controllerImeHeight = height
+  web.evaluateJavascript("window.okayuGamepad?.keyboardInset($height)", null)
+  if (height == 0) web.postDelayed({
+   if (controllerKeyboard && controllerImeHeight == 0 && !keyboardVisible()) finishControllerKeyboard()
+  }, 220)
+ }
+ private fun finishControllerKeyboard() {
+  controllerKeyboard = false
+  controllerImeHeight = 0
+  window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+  web.evaluateJavascript("window.okayuGamepad?.keyboardInset(0)", null)
+ }
+
+ private fun keyboardVisible(): Boolean {
+  if (android.os.Build.VERSION.SDK_INT >= 30) return web.rootWindowInsets?.isVisible(WindowInsets.Type.ime()) == true
+  val frame = android.graphics.Rect()
+  web.getWindowVisibleDisplayFrame(frame)
+  return web.rootView.height - frame.bottom > 100 * resources.displayMetrics.density
+ }
+ override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+  if (!::web.isInitialized || !hasWindowFocus()) return super.dispatchKeyEvent(event)
+  if (controllerKeyboard && gamepad.isController(event.device)) {
+   if (keyboardVisible()) {
+    val cancel = gamepad.isBackKey(event)
+    if (cancel) {
+     if (event.action == KeyEvent.ACTION_UP) getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(web.windowToken, 0)
+     return true
+    }
+    return super.dispatchKeyEvent(event)
+   }
+   finishControllerKeyboard()
+  }
+  return gamepad.key(event) || super.dispatchKeyEvent(event)
+ }
+ override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
+  if (!::web.isInitialized || !hasWindowFocus() || (controllerKeyboard && keyboardVisible())) return super.dispatchGenericMotionEvent(event)
+  return gamepad.motion(event) || super.dispatchGenericMotionEvent(event)
+ }
+ override fun onWindowFocusChanged(hasFocus: Boolean) {
+  super.onWindowFocusChanged(hasFocus)
+  if (!hasFocus && ::web.isInitialized) gamepad.reset()
+ }
+
+ private val sprites by lazy { SpriteCache(assets, java.io.File(filesDir, "showdown-plus-sprites")) }
+ private var savingSprites = false
  private var fileCallback: ValueCallback<Array<Uri>>? = null
  private var exportText: String? = null
  private val origin = "https://appassets.androidplatform.net"
@@ -41,6 +103,7 @@ class MainActivity : Activity() {
   web = WebView(this)
   web.settings.apply {
    javaScriptEnabled = true; domStorageEnabled = true
+   mediaPlaybackRequiresUserGesture = false
    allowFileAccess = false; allowContentAccess = false
    mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
    setSupportMultipleWindows(false)
@@ -48,12 +111,41 @@ class MainActivity : Activity() {
   web.webChromeClient = object : WebChromeClient() {
    override fun onShowFileChooser(view: WebView, callback: ValueCallback<Array<Uri>>, params: FileChooserParams): Boolean {
     fileCallback?.onReceiveValue(null); fileCallback = callback
-    startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("text/*"), 201)
+    val mime = if (params.acceptTypes.any { it == "application/json" || it == ".json" }) "application/json" else "text/*"
+    startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(mime), 201)
     return true
    }
   }
   web.webViewClient = object : WebViewClient() {
-   override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? = loader.shouldInterceptRequest(request.url) ?: spriteResource(request.url)
+   override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+    val url = request.url
+    val mode = resourceMode
+    val local = loader.shouldInterceptRequest(url)
+    if (local != null) return local
+    if (url.scheme == "https") {
+     val host = url.host
+     val path = url.path
+     if (host == "play.pokemonshowdown.com" &&
+      path in setOf("/sprites/itemicons-sheet.png", "/sprites/pokemonicons-sheet.png")) {
+      loader.shouldInterceptRequest(Uri.parse(origin + path))?.let { return it }
+     }
+     if (path?.startsWith("/sprites/ani") == true || host == "raw.githubusercontent.com") {
+      val clean = url.buildUpon().clearQuery().fragment(null).build().toString()
+      sprites.response(host, path, clean) {
+       mode == ResourceMode.ONLINE || (mode == ResourceMode.LOCAL_BATTLE && hasInternet())
+      }?.let { return it }
+     }
+    }
+    if (mode != ResourceMode.ONLINE && url.scheme in setOf("http", "https")) {
+     if (mode == ResourceMode.LOCAL_BATTLE && url.scheme == "https" &&
+      url.host == "play.pokemonshowdown.com" && battleMusic.matches(url.path.orEmpty()) && hasInternet()) return null
+     if (url.host == "play.pokemonshowdown.com" && url.path?.matches(Regex("/fx/[A-Za-z0-9_.-]+")) == true) {
+      loader.shouldInterceptRequest(Uri.parse(origin + url.path))?.let { return it }
+     }
+     return WebResourceResponse("text/plain", "UTF-8", 503, "Offline", emptyMap(), java.io.ByteArrayInputStream(byteArrayOf()))
+    }
+    return null
+   }
    override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
     if (!request.isForMainFrame) return false
     if (request.url.scheme == "https" && request.url.host == "appassets.androidplatform.net" && request.url.path == "/index.html") return false
@@ -67,6 +159,55 @@ class MainActivity : Activity() {
    val result = JSONObject().put("id", input.optString("id"))
    val prefs = getSharedPreferences("okayu", MODE_PRIVATE)
    when (input.optString("method")) {
+    "controller.keyboard" -> {
+     gamepad.release()
+     controllerKeyboard = true
+     window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING)
+     web.post {
+      web.requestFocus()
+      getSystemService(InputMethodManager::class.java).showSoftInput(web, InputMethodManager.SHOW_IMPLICIT)
+     }
+     web.postDelayed({
+      if (controllerKeyboard && controllerImeHeight == 0 && !keyboardVisible()) finishControllerKeyboard()
+     }, 1000)
+     result.put("value", true)
+    }
+    "controller.config" -> {
+     val config = input.optJSONObject("value")
+     gamepad.configure(config?.optDouble("threshold", .60)?.toFloat() ?: .60f, config?.optBoolean("swap") == true)
+     result.put("value", true)
+    }
+    "offline.spriteIndex" -> {
+     Thread {
+      reply.postMessage(result.put("value", sprites.index().put("online", hasInternet())).toString())
+     }.start()
+     return@addWebMessageListener
+    }
+    "offline.saveSprites" -> {
+     val paths = input.optJSONArray("value")
+     if (savingSprites || paths == null || paths.length() > 2) {
+      result.put("error", "Invalid or busy sprite download")
+     } else {
+      savingSprites = true
+      Thread {
+       val saved = runCatching { sprites.save(paths) }
+       web.post {
+        savingSprites = false
+        saved.onSuccess { result.put("value", it) }.onFailure { result.put("error", "Sprite download failed") }
+        reply.postMessage(result.toString())
+       }
+      }.start()
+      return@addWebMessageListener
+     }
+    }
+    "offline.resources" -> {
+     resourceMode = when (input.optString("value")) {
+      "battle" -> ResourceMode.LOCAL_BATTLE
+      "menu" -> ResourceMode.LOCAL_MENU
+      else -> ResourceMode.ONLINE
+     }
+     result.put("value", true)
+    }
     "preferences.get" -> result.put("value", prefs.getString("settings", "{}"))
     "preferences.set" -> {
      val value = input.optString("value")
@@ -94,11 +235,34 @@ class MainActivity : Activity() {
      }.start()
      return@addWebMessageListener
     }
+    "clipboard.copy" -> {
+     val text = input.optString("value")
+     if (text.length > 65536) result.put("error", "Text is too long")
+     else {
+      getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Showdown", text))
+      result.put("value", true)
+     }
+    }
+    "clipboard.paste" -> {
+     val clipboard = getSystemService(ClipboardManager::class.java)
+     val clip = clipboard.primaryClip
+     val text = if (clip?.description?.hasMimeType("text/plain") == true) clip.getItemAt(0).text else null
+     if (text != null && text.length > 65536) result.put("error", "Text is too long")
+     else result.put("value", text?.toString() ?: "")
+    }
     "documents.export" -> {
      val value = input.optJSONObject("value")
      val text = value?.optString("text") ?: ""
      if (text.length > 1048576 || exportText != null) { result.put("error", "Invalid or concurrent export") }
      else { exportText = text; startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("text/plain").putExtra(Intent.EXTRA_TITLE, value?.optString("name", "showdown-team.txt")?.substringAfterLast('/')?.take(100)), 202); result.put("value", true) }
+    }
+    "reference.open" -> {
+     val uri = Uri.parse(input.optString("value"))
+     if (!ReferenceActivity.allows(uri)) result.put("error", "Unsupported reference URL")
+     else {
+      startActivity(Intent(this, ReferenceActivity::class.java).setData(uri))
+      result.put("value", true)
+     }
     }
     "external.open" -> {
      val uri = Uri.parse(input.optString("value"))
@@ -118,10 +282,29 @@ class MainActivity : Activity() {
   container.addView(web, android.widget.FrameLayout.LayoutParams(-1, -1))
   container.setOnApplyWindowInsetsListener { view, insets ->
    if (android.os.Build.VERSION.SDK_INT >= 30) {
-    val safe = insets.getInsets(android.view.WindowInsets.Type.systemBars() or android.view.WindowInsets.Type.displayCutout() or android.view.WindowInsets.Type.ime())
-    view.setPadding(safe.left, safe.top, safe.right, safe.bottom)
-   } else { @Suppress("DEPRECATION") view.setPadding(insets.systemWindowInsetLeft, insets.systemWindowInsetTop, insets.systemWindowInsetRight, insets.systemWindowInsetBottom) }
+    val ime = insets.getInsets(WindowInsets.Type.ime()).bottom
+    val types = WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()
+    if (controllerKeyboard) {
+     updateControllerIme(ime)
+    } else {
+     val safe = insets.getInsets(types or WindowInsets.Type.ime())
+     view.setPadding(safe.left, safe.top, safe.right, safe.bottom)
+    }
+   } else if (!controllerKeyboard) {
+    @Suppress("DEPRECATION")
+    view.setPadding(insets.systemWindowInsetLeft, insets.systemWindowInsetTop, insets.systemWindowInsetRight, insets.systemWindowInsetBottom)
+   }
    insets
+  }
+  if (android.os.Build.VERSION.SDK_INT < 30) {
+   container.viewTreeObserver.addOnGlobalLayoutListener {
+    if (controllerKeyboard) {
+     val frame = android.graphics.Rect()
+     container.getWindowVisibleDisplayFrame(frame)
+     val height = container.rootView.height - frame.bottom
+     updateControllerIme(if (height > 100 * resources.displayMetrics.density) height else 0)
+    }
+   }
   }
   setContentView(container)
   if (android.os.Build.VERSION.SDK_INT >= 30) {
@@ -138,11 +321,15 @@ class MainActivity : Activity() {
   if (requestCode == 202) { val text = exportText; exportText = null; if (resultCode == RESULT_OK && data?.data != null && text != null) runCatching { contentResolver.openOutputStream(data.data!!)?.use { it.write(text.toByteArray(Charsets.UTF_8)) } } }
  }
  override fun onSaveInstanceState(outState: Bundle) { if (::web.isInitialized) web.saveState(outState); super.onSaveInstanceState(outState) }
- override fun onPause() { if (::web.isInitialized) { web.evaluateJavascript("window.dispatchEvent(new Event('okayu:pause'))", null); web.onPause() }; super.onPause() }
- override fun onResume() { super.onResume(); if (::web.isInitialized) { web.onResume(); web.evaluateJavascript("window.dispatchEvent(new Event('okayu:resume'))", null) } }
+ override fun onPause() { if (::web.isInitialized) { gamepad.stop(); web.evaluateJavascript("window.dispatchEvent(new Event('okayu:pause'))", null); web.onPause() }; super.onPause() }
+ override fun onResume() { super.onResume(); if (::web.isInitialized) { gamepad.start(); web.onResume(); web.evaluateJavascript("window.dispatchEvent(new Event('okayu:resume'))", null) } }
  @Deprecated("Activity compatibility")
  override fun onBackPressed() {
   if (!::web.isInitialized) { super.onBackPressed(); return }
+  if (controllerKeyboard && keyboardVisible()) {
+   getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(web.windowToken, 0)
+   return
+  }
   web.evaluateJavascript("Boolean(window.okayuAndroid?.back?.())") { handled -> if (handled != "true") { if (web.canGoBack()) web.goBack() else super.onBackPressed() } }
  }
  override fun onDestroy() { if (::web.isInitialized) web.destroy(); super.onDestroy() }

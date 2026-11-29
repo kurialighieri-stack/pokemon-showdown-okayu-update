@@ -61,7 +61,7 @@ El port utiliza Kotlin, AndroidX WebKit y un único WebView. Reutiliza el client
 - **Narración:** franja inferior de ancho completo con escritura progresiva y ocultación temporal del HUD. Los controles de replay/espectador permanecen accesibles durante los textos.
 - **Temporizador y ataques:** reloj con tiempo restante y activación/desactivación al tocar; eficacia localizada mediante el cálculo original, diferenciada por rival cuando corresponde en dobles.
 - **Temas:** Okayu, Raora, Ceci, Gura, Bae y Amelia, además de las opciones claro, oscuro y sistema.
-- **Showdown+ y fondos:** recursos importados al empaquetar; rotación entre `battle-stadium.png`, `final-stadium.png` y `new-save.png` por combate nuevo, con asignación guardada para sus repeticiones.
+- **Showdown+ y fondos:** recursos importados al empaquetar; rotación de diez escenarios por combate moderno nuevo, con asignación guardada para sus repeticiones. Inicio elige un escenario del mismo catálogo cada vez que se abre.
 
 **No incluye Glass ni streamer. No es todavía una versión con paridad completa con Showdown Pro.** Siguen pendientes la matriz funcional completa, pruebas de cuenta/matchmaking real, reconexión y terminación de proceso, flujos completos de complementos, actualizador propio y pruebas térmicas prolongadas. Las funciones web heredadas no se consideran verificadas solo por estar presentes.
 

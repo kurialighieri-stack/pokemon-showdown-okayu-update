@@ -1,0 +1,502 @@
+[
+  {
+    "id": "red_blue-BROCK 1",
+    "region": "Kanto",
+    "game": [
+      "Red / Blue",
+      "Rojo / Azul"
+    ],
+    "generation": 1,
+    "name": "Brock",
+    "category": "gym",
+    "source": "https://github.com/Scotts-Thoughts/pokemon-data/blob/96107bb60fc031b699602483ce67fe201443af1d/trainers/red_blue.js",
+    "sourceId": "BROCK 1",
+    "inferred": [
+      "IVs",
+      "EVs",
+      "missing ability, nature or gender"
+    ],
+    "variants": [
+      {
+        "kind": "original",
+        "team": "Geodude|||-|Tackle,DefenseCurl||||||12|]Onix|||-|Tackle,Screech,Bide||||||14|",
+        "format": "gen1customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "normalized",
+        "levels": {
+          "50": "Geodude|||-|Tackle,DefenseCurl||||||50|]Onix|||-|Tackle,Screech,Bide||||||50|",
+          "75": "Geodude|||-|Tackle,DefenseCurl||||||75|]Onix|||-|Tackle,Screech,Bide||||||75|",
+          "100": "Geodude|||-|Tackle,DefenseCurl|||||||]Onix|||-|Tackle,Screech,Bide|||||||"
+        },
+        "format": "gen1customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "competitive",
+        "team": "Geodude|||-|Tackle,DefenseCurl|||||||]Onix|||-|Tackle,Screech,Bide|||||||",
+        "format": "gen1customgame",
+        "layout": "singles"
+      }
+    ]
+  },
+  {
+    "id": "red_blue-MISTY 1",
+    "region": "Kanto",
+    "game": [
+      "Red / Blue",
+      "Rojo / Azul"
+    ],
+    "generation": 1,
+    "name": "Misty",
+    "category": "gym",
+    "source": "https://github.com/Scotts-Thoughts/pokemon-data/blob/96107bb60fc031b699602483ce67fe201443af1d/trainers/red_blue.js",
+    "sourceId": "MISTY 1",
+    "inferred": [
+      "IVs",
+      "EVs",
+      "missing ability, nature or gender"
+    ],
+    "variants": [
+      {
+        "kind": "original",
+        "team": "Staryu|||-|Tackle,WaterGun||||||18|]Starmie|||-|Tackle,WaterGun,BubbleBeam||||||21|",
+        "format": "gen1customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "normalized",
+        "levels": {
+          "50": "Staryu|||-|Tackle,WaterGun||||||50|]Starmie|||-|Tackle,WaterGun,BubbleBeam||||||50|",
+          "75": "Staryu|||-|Tackle,WaterGun||||||75|]Starmie|||-|Tackle,WaterGun,BubbleBeam||||||75|",
+          "100": "Staryu|||-|Tackle,WaterGun|||||||]Starmie|||-|Tackle,WaterGun,BubbleBeam|||||||"
+        },
+        "format": "gen1customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "competitive",
+        "team": "Staryu|||-|WaterGun,Tackle|||||||]Starmie|||-|BubbleBeam,WaterGun,Tackle|||||||",
+        "format": "gen1customgame",
+        "layout": "singles"
+      }
+    ]
+  },
+  {
+    "id": "red_blue-ERIKA 1",
+    "region": "Kanto",
+    "game": [
+      "Red / Blue",
+      "Rojo / Azul"
+    ],
+    "generation": 1,
+    "name": "Erika",
+    "category": "gym",
+    "source": "https://github.com/Scotts-Thoughts/pokemon-data/blob/96107bb60fc031b699602483ce67fe201443af1d/trainers/red_blue.js",
+    "sourceId": "ERIKA 1",
+    "inferred": [
+      "IVs",
+      "EVs",
+      "missing ability, nature or gender"
+    ],
+    "variants": [
+      {
+        "kind": "original",
+        "team": "Victreebel|||-|RazorLeaf,Wrap,PoisonPowder,SleepPowder||||||29|]Tangela|||-|Constrict,Bind||||||24|]Vileplume|||-|PetalDance,PoisonPowder,MegaDrain,SleepPowder||||||29|",
+        "format": "gen1customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "normalized",
+        "levels": {
+          "50": "Victreebel|||-|RazorLeaf,Wrap,PoisonPowder,SleepPowder||||||50|]Tangela|||-|Constrict,Bind||||||50|]Vileplume|||-|PetalDance,PoisonPowder,MegaDrain,SleepPowder||||||50|",
+          "75": "Victreebel|||-|RazorLeaf,Wrap,PoisonPowder,SleepPowder||||||75|]Tangela|||-|Constrict,Bind||||||75|]Vileplume|||-|PetalDance,PoisonPowder,MegaDrain,SleepPowder||||||75|",
+          "100": "Victreebel|||-|RazorLeaf,Wrap,PoisonPowder,SleepPowder|||||||]Tangela|||-|Constrict,Bind|||||||]Vileplume|||-|PetalDance,PoisonPowder,MegaDrain,SleepPowder|||||||"
+        },
+        "format": "gen1customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "competitive",
+        "team": "Victreebel|||-|RazorLeaf,Wrap,PoisonPowder,SleepPowder|||||||]Tangela|||-|Bind,Constrict|||||||]Vileplume|||-|PetalDance,MegaDrain,PoisonPowder,SleepPowder|||||||",
+        "format": "gen1customgame",
+        "layout": "singles"
+      }
+    ]
+  },
+  {
+    "id": "red_blue-LANCE 1",
+    "region": "Kanto",
+    "game": [
+      "Red / Blue",
+      "Rojo / Azul"
+    ],
+    "generation": 1,
+    "name": "Lance",
+    "category": "elite",
+    "source": "https://github.com/Scotts-Thoughts/pokemon-data/blob/96107bb60fc031b699602483ce67fe201443af1d/trainers/red_blue.js",
+    "sourceId": "LANCE 1",
+    "inferred": [
+      "IVs",
+      "EVs",
+      "missing ability, nature or gender"
+    ],
+    "variants": [
+      {
+        "kind": "original",
+        "team": "Gyarados|||-|DragonRage,Leer,HydroPump,HyperBeam||||||58|]Dragonair|||-|Agility,Slam,DragonRage,HyperBeam||||||56|]Dragonair|||-|Agility,Slam,DragonRage,HyperBeam||||||56|]Aerodactyl|||-|Supersonic,Bite,TakeDown,HyperBeam||||||60|]Dragonite|||-|Agility,Slam,Barrier,HyperBeam||||||62|",
+        "format": "gen1customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "normalized",
+        "levels": {
+          "50": "Gyarados|||-|DragonRage,Leer,HydroPump,HyperBeam||||||50|]Dragonair|||-|Agility,Slam,DragonRage,HyperBeam||||||50|]Dragonair|||-|Agility,Slam,DragonRage,HyperBeam||||||50|]Aerodactyl|||-|Supersonic,Bite,TakeDown,HyperBeam||||||50|]Dragonite|||-|Agility,Slam,Barrier,HyperBeam||||||50|",
+          "75": "Gyarados|||-|DragonRage,Leer,HydroPump,HyperBeam||||||75|]Dragonair|||-|Agility,Slam,DragonRage,HyperBeam||||||75|]Dragonair|||-|Agility,Slam,DragonRage,HyperBeam||||||75|]Aerodactyl|||-|Supersonic,Bite,TakeDown,HyperBeam||||||75|]Dragonite|||-|Agility,Slam,Barrier,HyperBeam||||||75|",
+          "100": "Gyarados|||-|DragonRage,Leer,HydroPump,HyperBeam|||||||]Dragonair|||-|Agility,Slam,DragonRage,HyperBeam|||||||]Dragonair|||-|Agility,Slam,DragonRage,HyperBeam|||||||]Aerodactyl|||-|Supersonic,Bite,TakeDown,HyperBeam|||||||]Dragonite|||-|Agility,Slam,Barrier,HyperBeam|||||||"
+        },
+        "format": "gen1customgame",
+        "layout": "singles"
+      }
+    ]
+  },
+  {
+    "id": "red_blue-GIOVANNI 3",
+    "region": "Kanto",
+    "game": [
+      "Red / Blue",
+      "Rojo / Azul"
+    ],
+    "generation": 1,
+    "name": "Giovanni",
+    "category": "villain",
+    "source": "https://github.com/Scotts-Thoughts/pokemon-data/blob/96107bb60fc031b699602483ce67fe201443af1d/trainers/red_blue.js",
+    "sourceId": "GIOVANNI 3",
+    "inferred": [
+      "IVs",
+      "EVs",
+      "missing ability, nature or gender"
+    ],
+    "variants": [
+      {
+        "kind": "original",
+        "team": "Rhyhorn|||-|Stomp,TailWhip,FuryAttack,HornDrill||||||45|]Dugtrio|||-|Growl,Dig,SandAttack,Slash||||||42|]Nidoqueen|||-|Scratch,TailWhip,BodySlam,PoisonSting||||||44|]Nidoking|||-|Tackle,HornAttack,PoisonSting,Thrash||||||45|]Rhydon|||-|Stomp,TailWhip,Fissure,HornDrill||||||50|",
+        "format": "gen1customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "normalized",
+        "levels": {
+          "50": "Rhyhorn|||-|Stomp,TailWhip,FuryAttack,HornDrill||||||50|]Dugtrio|||-|Growl,Dig,SandAttack,Slash||||||50|]Nidoqueen|||-|Scratch,TailWhip,BodySlam,PoisonSting||||||50|]Nidoking|||-|Tackle,HornAttack,PoisonSting,Thrash||||||50|]Rhydon|||-|Stomp,TailWhip,Fissure,HornDrill||||||50|",
+          "75": "Rhyhorn|||-|Stomp,TailWhip,FuryAttack,HornDrill||||||75|]Dugtrio|||-|Growl,Dig,SandAttack,Slash||||||75|]Nidoqueen|||-|Scratch,TailWhip,BodySlam,PoisonSting||||||75|]Nidoking|||-|Tackle,HornAttack,PoisonSting,Thrash||||||75|]Rhydon|||-|Stomp,TailWhip,Fissure,HornDrill||||||75|",
+          "100": "Rhyhorn|||-|Stomp,TailWhip,FuryAttack,HornDrill|||||||]Dugtrio|||-|Growl,Dig,SandAttack,Slash|||||||]Nidoqueen|||-|Scratch,TailWhip,BodySlam,PoisonSting|||||||]Nidoking|||-|Tackle,HornAttack,PoisonSting,Thrash|||||||]Rhydon|||-|Stomp,TailWhip,Fissure,HornDrill|||||||"
+        },
+        "format": "gen1customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "competitive",
+        "team": "Rhyhorn|||-|Stomp,FuryAttack,TailWhip,HornDrill|||||||]Dugtrio|||-|Dig,Slash,Growl,SandAttack|||||||]Nidoqueen|||-|BodySlam,Scratch,PoisonSting,TailWhip|||||||]Nidoking|||-|Thrash,HornAttack,Tackle,PoisonSting|||||||]Rhydon|||-|Stomp,TailWhip,Fissure,HornDrill|||||||",
+        "format": "gen1customgame",
+        "layout": "singles"
+      }
+    ]
+  },
+  {
+    "id": "yellow-BROCK 1",
+    "region": "Kanto",
+    "game": [
+      "Yellow",
+      "Amarillo"
+    ],
+    "generation": 1,
+    "name": "Brock",
+    "category": "gym",
+    "source": "https://github.com/Scotts-Thoughts/pokemon-data/blob/96107bb60fc031b699602483ce67fe201443af1d/trainers/yellow.js",
+    "sourceId": "BROCK 1",
+    "inferred": [
+      "IVs",
+      "EVs",
+      "missing ability, nature or gender"
+    ],
+    "variants": [
+      {
+        "kind": "original",
+        "team": "Geodude|||-|Tackle||||||10|]Onix|||-|Tackle,Screech,Bind,Bide||||||12|",
+        "format": "gen1customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "normalized",
+        "levels": {
+          "50": "Geodude|||-|Tackle||||||50|]Onix|||-|Tackle,Screech,Bind,Bide||||||50|",
+          "75": "Geodude|||-|Tackle||||||75|]Onix|||-|Tackle,Screech,Bind,Bide||||||75|",
+          "100": "Geodude|||-|Tackle|||||||]Onix|||-|Tackle,Screech,Bind,Bide|||||||"
+        },
+        "format": "gen1customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "competitive",
+        "team": "Geodude|||-|Tackle|||||||]Onix|||-|Tackle,Bind,Screech,Bide|||||||",
+        "format": "gen1customgame",
+        "layout": "singles"
+      }
+    ]
+  },
+  {
+    "id": "yellow-MISTY 1",
+    "region": "Kanto",
+    "game": [
+      "Yellow",
+      "Amarillo"
+    ],
+    "generation": 1,
+    "name": "Misty",
+    "category": "gym",
+    "source": "https://github.com/Scotts-Thoughts/pokemon-data/blob/96107bb60fc031b699602483ce67fe201443af1d/trainers/yellow.js",
+    "sourceId": "MISTY 1",
+    "inferred": [
+      "IVs",
+      "EVs",
+      "missing ability, nature or gender"
+    ],
+    "variants": [
+      {
+        "kind": "original",
+        "team": "Staryu|||-|Tackle,WaterGun||||||18|]Starmie|||-|Tackle,WaterGun,Harden,BubbleBeam||||||21|",
+        "format": "gen1customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "normalized",
+        "levels": {
+          "50": "Staryu|||-|Tackle,WaterGun||||||50|]Starmie|||-|Tackle,WaterGun,Harden,BubbleBeam||||||50|",
+          "75": "Staryu|||-|Tackle,WaterGun||||||75|]Starmie|||-|Tackle,WaterGun,Harden,BubbleBeam||||||75|",
+          "100": "Staryu|||-|Tackle,WaterGun|||||||]Starmie|||-|Tackle,WaterGun,Harden,BubbleBeam|||||||"
+        },
+        "format": "gen1customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "competitive",
+        "team": "Staryu|||-|WaterGun,Tackle|||||||]Starmie|||-|BubbleBeam,WaterGun,Tackle,Harden|||||||",
+        "format": "gen1customgame",
+        "layout": "singles"
+      }
+    ]
+  },
+  {
+    "id": "emerald-265",
+    "region": "Hoenn",
+    "game": [
+      "Emerald",
+      "Esmeralda"
+    ],
+    "generation": 3,
+    "name": "Roxanne",
+    "category": "gym",
+    "source": "https://github.com/Scotts-Thoughts/pokemon-data/blob/96107bb60fc031b699602483ce67fe201443af1d/trainers/emerald.js",
+    "sourceId": "265",
+    "inferred": [
+      "IVs",
+      "EVs",
+      "missing ability, nature or gender"
+    ],
+    "variants": [
+      {
+        "kind": "original",
+        "team": "Geodude|||RockHead|Tackle,DefenseCurl,RockThrow,RockTomb|Serious|||||12|]Geodude|||RockHead|Tackle,DefenseCurl,RockThrow,RockTomb|Serious|||||12|]Nosepass||OranBerry|Sturdy|Block,Harden,Tackle,RockTomb|Serious|||||15|",
+        "format": "gen3customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "normalized",
+        "levels": {
+          "50": "Geodude|||RockHead|Tackle,DefenseCurl,RockThrow,RockTomb|Serious|||||50|]Geodude|||RockHead|Tackle,DefenseCurl,RockThrow,RockTomb|Serious|||||50|]Nosepass||OranBerry|Sturdy|Block,Harden,Tackle,RockTomb|Serious|||||50|",
+          "75": "Geodude|||RockHead|Tackle,DefenseCurl,RockThrow,RockTomb|Serious|||||75|]Geodude|||RockHead|Tackle,DefenseCurl,RockThrow,RockTomb|Serious|||||75|]Nosepass||OranBerry|Sturdy|Block,Harden,Tackle,RockTomb|Serious|||||75|",
+          "100": "Geodude|||RockHead|Tackle,DefenseCurl,RockThrow,RockTomb|Serious||||||]Geodude|||RockHead|Tackle,DefenseCurl,RockThrow,RockTomb|Serious||||||]Nosepass||OranBerry|Sturdy|Block,Harden,Tackle,RockTomb|Serious||||||"
+        },
+        "format": "gen3customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "competitive",
+        "team": "Geodude|||RockHead|RockThrow,RockTomb,Tackle,DefenseCurl|Adamant|4,252,,,,252|||||]Geodude|||RockHead|RockThrow,RockTomb,Tackle,DefenseCurl|Adamant|4,252,,,,252|||||]Nosepass||OranBerry|Sturdy|RockTomb,Tackle,Block,Harden|Adamant|4,252,,,,252|||||",
+        "format": "gen3customgame",
+        "layout": "singles"
+      }
+    ]
+  },
+  {
+    "id": "emerald-770",
+    "region": "Hoenn",
+    "game": [
+      "Emerald",
+      "Esmeralda"
+    ],
+    "generation": 3,
+    "name": "Roxanne",
+    "category": "gym",
+    "appearance": [
+      "Rematch 1",
+      "Revancha 1"
+    ],
+    "source": "https://github.com/Scotts-Thoughts/pokemon-data/blob/96107bb60fc031b699602483ce67fe201443af1d/trainers/emerald.js",
+    "sourceId": "770",
+    "inferred": [
+      "IVs",
+      "EVs",
+      "missing ability, nature or gender"
+    ],
+    "variants": [
+      {
+        "kind": "original",
+        "team": "Golem|||RockHead|Protect,Rollout,Magnitude,Explosion|Serious|||||32|]Kabuto||SitrusBerry|SwiftSwim|SwordsDance,IceBeam,Surf,RockSlide|Serious|||||35|]Onix|||RockHead|IronTail,Explosion,Roar,RockSlide|Serious|||||35|]Nosepass||SitrusBerry|Sturdy|DoubleTeam,Explosion,Protect,RockSlide|Serious|||||37|",
+        "format": "gen3doublescustomgame",
+        "layout": "doubles"
+      },
+      {
+        "kind": "normalized",
+        "levels": {
+          "50": "Golem|||RockHead|Protect,Rollout,Magnitude,Explosion|Serious|||||50|]Kabuto||SitrusBerry|SwiftSwim|SwordsDance,IceBeam,Surf,RockSlide|Serious|||||50|]Onix|||RockHead|IronTail,Explosion,Roar,RockSlide|Serious|||||50|]Nosepass||SitrusBerry|Sturdy|DoubleTeam,Explosion,Protect,RockSlide|Serious|||||50|",
+          "75": "Golem|||RockHead|Protect,Rollout,Magnitude,Explosion|Serious|||||75|]Kabuto||SitrusBerry|SwiftSwim|SwordsDance,IceBeam,Surf,RockSlide|Serious|||||75|]Onix|||RockHead|IronTail,Explosion,Roar,RockSlide|Serious|||||75|]Nosepass||SitrusBerry|Sturdy|DoubleTeam,Explosion,Protect,RockSlide|Serious|||||75|",
+          "100": "Golem|||RockHead|Protect,Rollout,Magnitude,Explosion|Serious||||||]Kabuto||SitrusBerry|SwiftSwim|SwordsDance,IceBeam,Surf,RockSlide|Serious||||||]Onix|||RockHead|IronTail,Explosion,Roar,RockSlide|Serious||||||]Nosepass||SitrusBerry|Sturdy|DoubleTeam,Explosion,Protect,RockSlide|Serious||||||"
+        },
+        "format": "gen3doublescustomgame",
+        "layout": "doubles"
+      }
+    ]
+  },
+  {
+    "id": "emerald-335",
+    "region": "Hoenn",
+    "game": [
+      "Emerald",
+      "Esmeralda"
+    ],
+    "generation": 3,
+    "name": "Wallace",
+    "category": "champion",
+    "source": "https://github.com/Scotts-Thoughts/pokemon-data/blob/96107bb60fc031b699602483ce67fe201443af1d/trainers/emerald.js",
+    "sourceId": "335",
+    "inferred": [
+      "IVs",
+      "EVs",
+      "missing ability, nature or gender"
+    ],
+    "variants": [
+      {
+        "kind": "original",
+        "team": "Wailord|||WaterVeil|RainDance,WaterSpout,DoubleEdge,Blizzard|Serious|||||57|]Tentacruel|||ClearBody|Toxic,HydroPump,SludgeBomb,IceBeam|Serious|||||55|]Ludicolo|||SwiftSwim|GigaDrain,Surf,LeechSeed,DoubleTeam|Serious|||||56|]Whiscash|||Oblivious|Earthquake,Surf,Amnesia,HyperBeam|Serious|||||56|]Gyarados|||Intimidate|DragonDance,Earthquake,HyperBeam,Surf|Serious|||||56|]Milotic||SitrusBerry|MarvelScale|Recover,Surf,IceBeam,Toxic|Serious|||||58|",
+        "format": "gen3customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "normalized",
+        "levels": {
+          "50": "Wailord|||WaterVeil|RainDance,WaterSpout,DoubleEdge,Blizzard|Serious|||||50|]Tentacruel|||ClearBody|Toxic,HydroPump,SludgeBomb,IceBeam|Serious|||||50|]Ludicolo|||SwiftSwim|GigaDrain,Surf,LeechSeed,DoubleTeam|Serious|||||50|]Whiscash|||Oblivious|Earthquake,Surf,Amnesia,HyperBeam|Serious|||||50|]Gyarados|||Intimidate|DragonDance,Earthquake,HyperBeam,Surf|Serious|||||50|]Milotic||SitrusBerry|MarvelScale|Recover,Surf,IceBeam,Toxic|Serious|||||50|",
+          "75": "Wailord|||WaterVeil|RainDance,WaterSpout,DoubleEdge,Blizzard|Serious|||||75|]Tentacruel|||ClearBody|Toxic,HydroPump,SludgeBomb,IceBeam|Serious|||||75|]Ludicolo|||SwiftSwim|GigaDrain,Surf,LeechSeed,DoubleTeam|Serious|||||75|]Whiscash|||Oblivious|Earthquake,Surf,Amnesia,HyperBeam|Serious|||||75|]Gyarados|||Intimidate|DragonDance,Earthquake,HyperBeam,Surf|Serious|||||75|]Milotic||SitrusBerry|MarvelScale|Recover,Surf,IceBeam,Toxic|Serious|||||75|",
+          "100": "Wailord|||WaterVeil|RainDance,WaterSpout,DoubleEdge,Blizzard|Serious||||||]Tentacruel|||ClearBody|Toxic,HydroPump,SludgeBomb,IceBeam|Serious||||||]Ludicolo|||SwiftSwim|GigaDrain,Surf,LeechSeed,DoubleTeam|Serious||||||]Whiscash|||Oblivious|Earthquake,Surf,Amnesia,HyperBeam|Serious||||||]Gyarados|||Intimidate|DragonDance,Earthquake,HyperBeam,Surf|Serious||||||]Milotic||SitrusBerry|MarvelScale|Recover,Surf,IceBeam,Toxic|Serious||||||"
+        },
+        "format": "gen3customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "competitive",
+        "team": "Wailord|||WaterVeil|WaterSpout,DoubleEdge,Blizzard,RainDance|Adamant|4,252,,,,252|||||]Tentacruel|||ClearBody|HydroPump,IceBeam,SludgeBomb,Toxic|Modest|4,,,252,,252|||||]Ludicolo|||SwiftSwim|Surf,GigaDrain,LeechSeed,DoubleTeam|Modest|4,,,252,,252|||||]Whiscash|||Oblivious|HyperBeam,Earthquake,Surf,Amnesia|Adamant|4,252,,,,252|||||]Gyarados|||Intimidate|HyperBeam,Earthquake,Surf,DragonDance|Adamant|4,252,,,,252|||||]Milotic||SitrusBerry|MarvelScale|Surf,IceBeam,Recover,Toxic|Modest|4,,,252,,252|||||",
+        "format": "gen3customgame",
+        "layout": "singles"
+      }
+    ]
+  },
+  {
+    "id": "platinum-267",
+    "region": "Sinnoh",
+    "game": [
+      "Platinum",
+      "Platino"
+    ],
+    "generation": 4,
+    "name": "Cynthia",
+    "category": "champion",
+    "source": "https://github.com/Scotts-Thoughts/pokemon-data/blob/96107bb60fc031b699602483ce67fe201443af1d/trainers/platinum.js",
+    "sourceId": "267",
+    "inferred": [
+      "IVs",
+      "EVs",
+      "missing ability, nature or gender"
+    ],
+    "variants": [
+      {
+        "kind": "original",
+        "team": "Spiritomb|||Pressure|DarkPulse,Psychic,SilverWind,ShadowBall|Timid|||||58|]Roserade|||NaturalCure|EnergyBall,SludgeBomb,Toxic,Extrasensory|Mild|||||58|]Togekiss|||Hustle|AirSlash,AuraSphere,WaterPulse,ShockWave|Hardy|||||60|]Lucario|||Steadfast|AuraSphere,ExtremeSpeed,ShadowBall,StoneEdge|Careful|||||60|]Milotic|||MarvelScale|Surf,IceBeam,MirrorCoat,DragonPulse|Docile|||||58|]Garchomp||SitrusBerry|SandVeil|DragonRush,Earthquake,Flamethrower,GigaImpact|Quirky|||||62|",
+        "format": "gen4customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "normalized",
+        "levels": {
+          "50": "Spiritomb|||Pressure|DarkPulse,Psychic,SilverWind,ShadowBall|Timid|||||50|]Roserade|||NaturalCure|EnergyBall,SludgeBomb,Toxic,Extrasensory|Mild|||||50|]Togekiss|||Hustle|AirSlash,AuraSphere,WaterPulse,ShockWave|Hardy|||||50|]Lucario|||Steadfast|AuraSphere,ExtremeSpeed,ShadowBall,StoneEdge|Careful|||||50|]Milotic|||MarvelScale|Surf,IceBeam,MirrorCoat,DragonPulse|Docile|||||50|]Garchomp||SitrusBerry|SandVeil|DragonRush,Earthquake,Flamethrower,GigaImpact|Quirky|||||50|",
+          "75": "Spiritomb|||Pressure|DarkPulse,Psychic,SilverWind,ShadowBall|Timid|||||75|]Roserade|||NaturalCure|EnergyBall,SludgeBomb,Toxic,Extrasensory|Mild|||||75|]Togekiss|||Hustle|AirSlash,AuraSphere,WaterPulse,ShockWave|Hardy|||||75|]Lucario|||Steadfast|AuraSphere,ExtremeSpeed,ShadowBall,StoneEdge|Careful|||||75|]Milotic|||MarvelScale|Surf,IceBeam,MirrorCoat,DragonPulse|Docile|||||75|]Garchomp||SitrusBerry|SandVeil|DragonRush,Earthquake,Flamethrower,GigaImpact|Quirky|||||75|",
+          "100": "Spiritomb|||Pressure|DarkPulse,Psychic,SilverWind,ShadowBall|Timid||||||]Roserade|||NaturalCure|EnergyBall,SludgeBomb,Toxic,Extrasensory|Mild||||||]Togekiss|||Hustle|AirSlash,AuraSphere,WaterPulse,ShockWave|Hardy||||||]Lucario|||Steadfast|AuraSphere,ExtremeSpeed,ShadowBall,StoneEdge|Careful||||||]Milotic|||MarvelScale|Surf,IceBeam,MirrorCoat,DragonPulse|Docile||||||]Garchomp||SitrusBerry|SandVeil|DragonRush,Earthquake,Flamethrower,GigaImpact|Quirky||||||"
+        },
+        "format": "gen4customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "competitive",
+        "team": "Spiritomb|||Pressure|Psychic,DarkPulse,ShadowBall,SilverWind|Adamant|4,252,,,,252|||||]Roserade|||NaturalCure|SludgeBomb,EnergyBall,Extrasensory,Toxic|Modest|4,,,252,,252|||||]Togekiss|||Hustle|AuraSphere,AirSlash,WaterPulse,ShockWave|Modest|4,,,252,,252|||||]Lucario|||Steadfast|StoneEdge,AuraSphere,ExtremeSpeed,ShadowBall|Modest|4,,,252,,252|||||]Milotic|||MarvelScale|Surf,IceBeam,DragonPulse,MirrorCoat|Modest|4,,,252,,252|||||]Garchomp||SitrusBerry|SandVeil|GigaImpact,DragonRush,Earthquake,Flamethrower|Adamant|4,252,,,,252|||||",
+        "format": "gen4customgame",
+        "layout": "singles"
+      }
+    ]
+  },
+  {
+    "id": "platinum-870",
+    "region": "Sinnoh",
+    "game": [
+      "Platinum",
+      "Platino"
+    ],
+    "generation": 4,
+    "name": "Cynthia",
+    "category": "champion",
+    "appearance": [
+      "Rematch",
+      "Revancha"
+    ],
+    "source": "https://github.com/Scotts-Thoughts/pokemon-data/blob/96107bb60fc031b699602483ce67fe201443af1d/trainers/platinum.js",
+    "sourceId": "870",
+    "inferred": [
+      "IVs",
+      "EVs",
+      "missing ability, nature or gender"
+    ],
+    "variants": [
+      {
+        "kind": "original",
+        "team": "Spiritomb|||Pressure|DarkPulse,Psychic,SilverWind,OminousWind|Mild|||||74|]Roserade|||NaturalCure|EnergyBall,SludgeBomb,ShadowBall,Extrasensory|Sassy|||||74|]Togekiss|||Hustle|AirSlash,AuraSphere,WaterPulse,Psychic|Docile|||||76|]Lucario|||Steadfast|AuraSphere,DragonPulse,Psychic,Earthquake|Naughty|||||76|]Milotic|||MarvelScale|Surf,IceBeam,MirrorCoat,AquaRing|Adamant|||||74|]Garchomp||SitrusBerry|SandVeil|DragonRush,Earthquake,BrickBreak,GigaImpact|Bold|||||78|",
+        "format": "gen4customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "normalized",
+        "levels": {
+          "50": "Spiritomb|||Pressure|DarkPulse,Psychic,SilverWind,OminousWind|Mild|||||50|]Roserade|||NaturalCure|EnergyBall,SludgeBomb,ShadowBall,Extrasensory|Sassy|||||50|]Togekiss|||Hustle|AirSlash,AuraSphere,WaterPulse,Psychic|Docile|||||50|]Lucario|||Steadfast|AuraSphere,DragonPulse,Psychic,Earthquake|Naughty|||||50|]Milotic|||MarvelScale|Surf,IceBeam,MirrorCoat,AquaRing|Adamant|||||50|]Garchomp||SitrusBerry|SandVeil|DragonRush,Earthquake,BrickBreak,GigaImpact|Bold|||||50|",
+          "75": "Spiritomb|||Pressure|DarkPulse,Psychic,SilverWind,OminousWind|Mild|||||75|]Roserade|||NaturalCure|EnergyBall,SludgeBomb,ShadowBall,Extrasensory|Sassy|||||75|]Togekiss|||Hustle|AirSlash,AuraSphere,WaterPulse,Psychic|Docile|||||75|]Lucario|||Steadfast|AuraSphere,DragonPulse,Psychic,Earthquake|Naughty|||||75|]Milotic|||MarvelScale|Surf,IceBeam,MirrorCoat,AquaRing|Adamant|||||75|]Garchomp||SitrusBerry|SandVeil|DragonRush,Earthquake,BrickBreak,GigaImpact|Bold|||||75|",
+          "100": "Spiritomb|||Pressure|DarkPulse,Psychic,SilverWind,OminousWind|Mild||||||]Roserade|||NaturalCure|EnergyBall,SludgeBomb,ShadowBall,Extrasensory|Sassy||||||]Togekiss|||Hustle|AirSlash,AuraSphere,WaterPulse,Psychic|Docile||||||]Lucario|||Steadfast|AuraSphere,DragonPulse,Psychic,Earthquake|Naughty||||||]Milotic|||MarvelScale|Surf,IceBeam,MirrorCoat,AquaRing|Adamant||||||]Garchomp||SitrusBerry|SandVeil|DragonRush,Earthquake,BrickBreak,GigaImpact|Bold||||||"
+        },
+        "format": "gen4customgame",
+        "layout": "singles"
+      },
+      {
+        "kind": "competitive",
+        "team": "Spiritomb|||Pressure|Psychic,DarkPulse,SilverWind,OminousWind|Adamant|4,252,,,,252|||||]Roserade|||NaturalCure|SludgeBomb,EnergyBall,ShadowBall,Extrasensory|Modest|4,,,252,,252|||||]Togekiss|||Hustle|AuraSphere,Psychic,AirSlash,WaterPulse|Modest|4,,,252,,252|||||]Lucario|||Steadfast|Earthquake,AuraSphere,DragonPulse,Psychic|Modest|4,,,252,,252|||||]Milotic|||MarvelScale|Surf,IceBeam,MirrorCoat,AquaRing|Modest|4,,,252,,252|||||]Garchomp||SitrusBerry|SandVeil|GigaImpact,DragonRush,Earthquake,BrickBreak|Adamant|4,252,,,,252|||||",
+        "format": "gen4customgame",
+        "layout": "singles"
+      }
+    ]
+  }
+]

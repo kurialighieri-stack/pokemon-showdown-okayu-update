@@ -13,3 +13,18 @@ class PackagedClient(unittest.TestCase):
   self.assertIn('/showdex/main.js',html);self.assertIn('/okayu/plus-loader.js',html)
  def test_local_data_matches_lock(self):
   for name,expected in json.loads((ROOT/'client-data.lock.json').read_text()).items():self.assertEqual(hashlib.sha256((ASSETS/name.lstrip('/')).read_bytes()).hexdigest(),expected)
+ def test_offline_entry_and_worker_are_packaged(self):
+  html=(ASSETS/'index.html').read_text()
+  self.assertIn('/okayu/offline/client.js',html)
+  offline=ASSETS/'okayu/offline'
+  for name in ['client.js','worker.js','screen.css','trainers.json','formats.json']:self.assertTrue((offline/name).is_file(),name)
+  self.assertGreater(len(json.loads((offline/'trainers.json').read_text())),0)
+  catalog=json.loads((offline/'formats.json').read_text())
+  self.assertTrue({'gen3ou','gen9ou','gen9doublesou','gen9nationaldex','gen9vgc2025regi','gen9randombattle'}<={entry['id'] for entry in catalog})
+ def test_inventory_and_pokemon_icons_are_available_offline(self):
+  for name in ['itemicons-sheet.png','pokemonicons-sheet.png']:
+   self.assertTrue((ASSETS/'sprites'/name).read_bytes().startswith(b'\x89PNG'))
+ def test_battle_audio_fallback_is_packaged(self):
+  self.assertTrue((ASSETS/'audio/okayu-arena.ogg').read_bytes().startswith(b'OggS'))
+  for name in ['battle-extras.js','battle-extras.css']:
+   self.assertTrue((ASSETS/'okayu'/name).is_file(),name)

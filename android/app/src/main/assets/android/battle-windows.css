@@ -1,0 +1,256 @@
+/* Utilities float above the stage. Only opened windows get a header and backdrop. */
+html.okayu-battle body {
+ --battle-window-height:clamp(44px,10dvh,70px);
+ --battle-window-edge:color-mix(in srgb,var(--okayu-theme-banner) 30%,white);
+ --battle-window-paper:color-mix(in srgb,var(--okayu-theme-paper) 52%,white);
+ --battle-window-stripe:color-mix(in srgb,var(--okayu-theme-banner) 68%,var(--okayu-theme-ink));
+}
+html.okayu-battle body :is(#okayu-toolbar,#okayu-combat-menu) .menu-icon {
+ width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;
+ stroke-linecap:round;stroke-linejoin:round;
+}
+html.okayu-battle body #okayu-toolbar button:not([data-okayu-timer]) {
+ display:grid;place-items:center;
+ border:4px solid transparent!important;border-radius:999px!important;
+ background:#fff!important;background-clip:padding-box!important;
+ color:#101014!important;text-shadow:none!important;
+}
+html.okayu-battle body #okayu-toolbar button:is(:active,:focus-visible,[aria-pressed=true]):not(:disabled) {
+ background:#101014!important;background-clip:padding-box!important;color:white!important;
+}
+html.okayu-battle body :is(#okayu-toolbar,#okayu-combat-menu,#okayu-battle-window,#okayu-panel) button:focus-visible {
+ outline:2px solid #227ac1!important;outline-offset:-3px!important;
+}
+html.okayu-battle body #okayu-combat-menu button:not(:is(:active,:focus-visible)) .menu-icon {
+ color:var(--battle-window-stripe);
+}
+html.okayu-battle body #okayu-combat-menu button {
+ border-color:#10101424!important;box-shadow:0 2px 5px #0003!important;
+}
+@media (min-width:1000px) {
+ html.okayu-battle body :is(#okayu-toolbar,#okayu-combat-menu) .menu-icon {width:30px;height:30px}
+ html.okayu-battle body #okayu-toolbar button:not([data-okayu-timer]) {border-width:6px!important}
+}
+
+html.okayu-battle body :is(#okayu-battle-window,#okayu-panel) {
+ --room-banner:var(--okayu-theme-banner);
+ --room-ink:var(--okayu-theme-ink);
+ --room-stripe:var(--battle-window-stripe);
+ --room-edge:var(--battle-window-edge);
+ --room-banner-text:var(--okayu-theme-banner-text,#fff);
+ --room-control:clamp(32px,7.8dvh,54px);
+ --room-gap:clamp(5px,1vw,14px);
+ --room-gutter:clamp(12px,2.4vw,30px);
+}
+html.okayu-battle body #okayu-battle-window {
+ position:fixed;inset:0 0 auto;z-index:4400;
+ height:var(--battle-window-height);min-height:0;box-sizing:border-box;
+}
+html.okayu-battle body #okayu-battle-window[hidden],
+html.okayu-battle body #okayu-battle-window nav[hidden] {display:none}
+.okayu-calc-links {display:flex;gap:var(--room-gap);min-width:0}
+html.okayu-battle body :is(#okayu-battle-window,#okayu-panel) .okayu-room-action:is(:active,:focus-visible) {
+ background:#101014!important;color:white!important;
+}
+html.okayu-battle body #okayu-panel:not([data-page=options]) {
+ inset:var(--battle-window-height) 0 0;
+ border:0;border-radius:0;padding:clamp(12px,2vw,30px);
+ background:var(--battle-window-paper)!important;
+}
+html.okayu-battle body #okayu-panel:is([data-page=rooms],[data-page=hub]) {
+ display:grid;align-content:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;
+}
+html.okayu-battle body #okayu-panel:is([data-page=rooms],[data-page=hub]) button {
+ margin:0;text-align:left;border:1px solid var(--battle-window-edge)!important;
+}
+html.okayu-battle body #okayu-panel:not([data-page=options]) button:is(:active,:focus-visible) {
+ background:#101014!important;color:white!important;
+}
+
+html.okayu-battle body #okayu-panel[data-page=options] {
+ background:var(--battle-window-paper)!important;
+ box-shadow:0 10px 40px #100a1e75;
+}
+html.okayu-battle body #okayu-panel[data-page=options]::before {content:none}
+html.okayu-battle body #okayu-panel[data-page=options] .okayu-room-head {
+ min-height:var(--battle-window-height);box-sizing:border-box;
+}
+html.okayu-battle body #okayu-panel[data-page=options] .okayu-options-list {
+ padding:clamp(8px,1.5dvh,18px) clamp(12px,5vw,75px);
+}
+html.okayu-battle body #okayu-panel[data-page=options] .okayu-option-row {
+ grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);
+ border:1px solid var(--battle-window-edge);
+ background:white!important;border-radius:16px;
+}
+html.okayu-battle body #okayu-panel[data-page=options] .okayu-option-row>span:first-child {
+ background:transparent;padding-inline:0;overflow-wrap:anywhere;
+}
+html.okayu-battle body #okayu-panel[data-page=options] .okayu-option-row select {min-width:0}
+html.okayu-battle body #okayu-panel[data-page=options] footer {
+ background:#19161f!important;border-top:1px solid var(--battle-window-edge);
+}
+html.okayu-battle body #okayu-panel[data-page=options] .okayu-options-list>button {
+ border:1px solid var(--battle-window-edge)!important;
+}
+html.okayu-battle body #okayu-panel[data-page=options] .okayu-options-list>button:is(:active,:focus-visible) {
+ background:#101014!important;color:white!important;
+}
+html.okayu-battle body #room-options[data-okayu-room-popup] {padding:0!important}
+html.okayu-battle body .ps-popup[data-okayu-room-popup]:not(#room-options) {padding:0!important}
+html.okayu-battle[data-okayu-panel=log] body .okayu-active-battle :is(.battle-log,.chat-log-add) {
+ color:var(--okayu-theme-ink)!important;border-color:var(--battle-window-edge)!important;
+ background:var(--battle-window-paper)!important;
+ --pro-color-bg:var(--battle-window-paper);--pro-color-panel:white;
+ --pro-color-text:var(--okayu-theme-ink);--pro-color-muted:var(--okayu-theme-ink);
+}
+html.okayu-battle[data-okayu-panel=log] body .okayu-active-battle .battle-log {
+ inset:calc(var(--battle-window-height) + 8px) 12px 65px!important;border-radius:14px;
+}
+html.okayu-battle[data-okayu-panel=log] body .okayu-active-battle .chat-log-add textarea {
+ color:#101014!important;background:white!important;border:1px solid var(--battle-window-edge)!important;border-radius:12px;
+}
+
+/* Calcdex owns its scroll container. The Android heading sits above it. */
+html.okayu-battle[data-okayu-panel=calc] body :is([data-okayu-calc-host],[class*="Calcdex-module-overlayContainer"]) {
+ background:var(--battle-window-paper)!important;
+}
+html.okayu-battle[data-okayu-panel=calc] body [data-showdex-module=calcdex] {
+ inset:var(--battle-window-height) 0 0!important;
+ height:auto!important;
+ overflow:hidden!important;
+ background:linear-gradient(112deg,var(--okayu-theme-paper) 0 24%,var(--battle-window-paper) 24% 100%)!important;
+ font-family:system-ui,sans-serif!important;color-scheme:light;
+}
+html.okayu-battle[data-okayu-panel=calc] body [data-showdex-module=calcdex]::before {content:none}
+html.okayu-battle body [data-showdex-module=calcdex] [data-pro-calc=overlay-close] {display:none!important}
+html.okayu-battle body [data-showdex-module=calcdex] [data-pro-calc=player-header] {
+ padding-inline:12px!important;
+}
+html.okayu-battle body [data-showdex-module=calcdex] :is(
+ [data-pro-calc=player-header],[data-pro-calc=info],[data-pro-calc=moves],[data-pro-calc=stats],[data-pro-calc=field]
+) {
+ border:1px solid var(--battle-window-edge)!important;
+ border-radius:16px!important;
+ background:white!important;color:var(--okayu-theme-ink)!important;
+ box-shadow:0 2px 7px #201a2c12!important;
+}
+html.okayu-battle body [data-showdex-module=calcdex] :is([data-pro-calc=player-header],[data-pro-calc=field]) {
+ background:color-mix(in srgb,var(--okayu-theme-paper) 64%,white)!important;
+}
+html.okayu-battle body [data-showdex-module=calcdex] :is(
+ [class*="Dropdown-module-singleValue"],[class*="Dropdown-module-placeholder"],[class*="Dropdown-module-input"],
+ [class*="PokeInfo-module-label"],[class*="PokeInfo-module-hpPercentage"],[class*="PokeInfo-module-dim"],
+ [data-pro-calc=field] [class*="TableGrid-module-header"],[class*="PokeMoves-module-headerTitle"]
+) {color:var(--okayu-theme-ink)!important;opacity:1!important}
+html.okayu-battle body [data-showdex-module=calcdex] :is(
+ [class*="PokeInfo-module-label"],[class*="PokeMoves-module-headerTitle"],[data-pro-calc=field] [class*="TableGrid-module-header"]
+) {font-weight:700!important}
+html.okayu-battle body [data-showdex-module=calcdex] :is(
+ [class*="Dropdown-module-control"],[class*="ToggleButton-module-container"]
+) {
+ border:1px solid var(--battle-window-edge)!important;
+ background:white!important;color:#101014!important;
+}
+html.okayu-battle body [data-showdex-module=calcdex] :is(
+ [class*="ToggleButton-module-active"],[class*="Dropdown-module-control"]:has([aria-expanded=true]),
+ [class*="Dropdown-module-option"][aria-selected=true],
+ [class*="ToggleButton-module-container"]:focus-visible
+) {
+ background:#101014!important;color:white!important;
+}
+html.okayu-battle body [data-showdex-module=calcdex] :is(
+ [class*="ToggleButton-module-container"],[class*="Dropdown-module-control"]
+) :is([class*="Button-module-label"],[class*="Dropdown-module-singleValue"],[class*="Dropdown-module-input"]) {
+ color:inherit!important;
+}
+html.okayu-battle body [data-showdex-module=calcdex] :is(button,input,[role=combobox]):focus-visible {
+ outline:2px solid #227ac1!important;outline-offset:1px;
+}
+
+html.okayu-battle body #okayu-panel[data-page=options] {
+ inset:clamp(6px,2dvh,20px) max(12px,calc((100vw - 1060px) / 2))!important;
+ border:1px solid var(--battle-window-edge);
+ border-radius:18px;
+ box-shadow:0 0 0 100vmax #100a1e90,0 8px 24px #100a1e75;
+}
+html.okayu-battle body #okayu-panel[data-page=options] footer button {
+ min-height:var(--room-control)!important;padding:6px 18px!important;
+}
+html.okayu-battle body .ps-popup[data-okayu-room-popup] .okayu-room-heading {
+ color:var(--room-banner-text)!important;
+}
+html.okayu-battle body #tooltipwrapper [data-okayu-move-info] h2 {
+ background:linear-gradient(110deg,var(--okayu-theme-banner) 58%,var(--battle-window-stripe) 58% 65%,#19161f 65%)!important;
+}
+html.okayu-battle[data-okayu-menu=target] body .ps-room.okayu-active-battle .battle-controls {
+ background:color-mix(in srgb,var(--okayu-theme-banner) 76%,var(--okayu-theme-ink))!important;
+ border-radius:16px!important;
+}
+html.okayu-battle body [data-showdex-module=calcdex] [data-pro-calc] :is(
+ [class*="ValueField-module-input"],[class*="ValueField-module-value"],
+ [class*="PokeStats-module-statValue"],[class*="PokeStats-module-boost"]
+) {
+ color:var(--okayu-theme-ink)!important;opacity:1!important;
+}
+html.okayu-battle body [data-showdex-module=calcdex] :is(
+ [data-pro-calc=stats],[data-pro-calc=moves]
+) [class*="TableGrid-module-header"] {
+ background:var(--battle-window-paper)!important;border-radius:8px;
+}
+@media (max-width:999.98px) {
+ html.okayu-battle body [data-showdex-module=calcdex] :is(
+  [class*="Dropdown-module-singleValue"],[class*="Dropdown-module-input"],[class*="Dropdown-module-placeholder"],
+  [class*="PokeMoves-module-headerTitle"],[class*="PokeInfo-module-label"],[class*="PokeMoves-module-damageButtonLabel"],
+  [class*="PokeStats-module-statHeader"],[class*="PokeStats-module-finalStat"],[class*="ValueField-module-input"]
+ ) {font-size:clamp(12px,1.55vw,14px)!important;line-height:1.3!important}
+}
+html.okayu-battle body .ps-room.okayu-active-battle .battle-controls .megaevo-box label.megaevo {
+ --menu-switch-width:34px;
+ --menu-switch-height:20px;
+ background:white!important;color:#101014!important;
+ border-color:var(--battle-window-edge)!important;
+}
+html.okayu-battle body .ps-room.okayu-active-battle .battle-controls .megaevo-box label.megaevo:has(input:checked) {
+ background:#101014!important;color:white!important;
+}
+html.okayu-battle body .ps-room.okayu-active-battle .battle-controls .megaevo-box label.megaevo:has(input:checked) input {
+ box-shadow:0 0 0 1px white!important;
+}
+html.okayu-battle body .ps-popup[data-okayu-room-popup]:not(#room-options) :is(button.button,a.button) {
+ background:white!important;color:#101014!important;
+ border:1px solid var(--battle-window-edge)!important;
+}
+html.okayu-battle body .ps-popup[data-okayu-room-popup]:not(#room-options) :is(button.button,a.button):is(
+ :active,:focus-visible,.cur,[aria-pressed=true]
+) {
+ background:#101014!important;color:white!important;
+}
+
+html.okayu-battle body {
+ --battle-footer-height:clamp(40px,9dvh,66px);
+}
+html.okayu-battle body #okayu-battle-footer {
+ position:fixed;inset:auto 0 0;z-index:4400;height:var(--battle-footer-height);
+ --room-control:clamp(28px,6dvh,48px);--room-gutter:clamp(12px,2.4vw,30px);
+}
+html.okayu-battle body #okayu-battle-footer #okayu-utility-back {
+ position:static;min-height:var(--room-control)!important;
+ padding:.25em .75em!important;font-size:inherit!important;line-height:1.2!important;
+ border-width:1px!important;
+}
+html.okayu-battle body #okayu-battle-window .okayu-calc-links {margin-inline:auto}
+html.okayu-battle body #okayu-panel:not([data-page=options]) {bottom:var(--battle-footer-height)}
+html.okayu-battle[data-okayu-panel=calc] body [data-showdex-module=calcdex] {
+ bottom:var(--battle-footer-height)!important;
+}
+html.okayu-battle[data-okayu-panel=log] body .okayu-active-battle .battle-log {
+ bottom:calc(var(--battle-footer-height) + 65px)!important;
+}
+html.okayu-battle[data-okayu-panel=log] body .okayu-active-battle .chat-log-add {
+ bottom:calc(var(--battle-footer-height) + 8px)!important;
+}
+html.okayu-battle body .ps-popup[data-okayu-room-popup] .okayu-window-footer .okayu-room-action {
+ min-height:var(--room-control)!important;margin:0!important;
+ border:1px solid transparent!important;background:transparent!important;color:white!important;
+}

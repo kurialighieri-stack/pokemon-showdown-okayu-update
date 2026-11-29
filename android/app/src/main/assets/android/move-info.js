@@ -1,12 +1,79 @@
-/* Restyle the original computed tooltip; keep every native field and touch handler. */
+/* Keep the native calculation and open it only on an explicit inspection gesture. */
 (()=>{
+ const holdDelay=500;
+ const selector='.okayu-active-battle button.movebutton[data-tooltip]';
+ const getMove=target=>target?.closest?.(selector);
+ const tooltips=button=>{
+  const root=button?.closest('[id^=room-]');
+  return window.PS?.rooms[root?.id.slice(5)]?.battle?.scene?.tooltips;
+ };
+ let gesture,opened;
+ function close(){
+  if(!window.BattleTooltips?.elem?.hasAttribute('data-okayu-move-info'))return false;
+  BattleTooltips.hideTooltip();
+  if(opened?.getClientRects().length)opened.focus({preventScroll:true});
+  opened=null;
+  return true;
+ }
+ function toggle(button){
+  if(close())return true;
+  if(!getMove(button))return false;
+  const manager=tooltips(button);
+  if(!manager)return false;
+  manager.showTooltip(button);
+  if(BattleTooltips.elem?.hasAttribute('data-okayu-move-info')){
+   manager.lockTooltip();
+   opened=button;
+   return true;
+  }
+  return false;
+ }
+ function finish(){if(gesture)clearTimeout(gesture.timer);gesture=null;}
+ window.okayuMoveInfo={toggle,close};
+ for(const name of ['focus','mouseover','mousedown']){
+  document.addEventListener(name,event=>{if(getMove(event.target))event.stopPropagation();},{capture:true,passive:true});
+ }
+ document.addEventListener('touchstart',event=>{
+  const button=getMove(event.target);
+  if(!button)return;
+  event.preventDefault();
+  event.stopPropagation();
+  finish();
+  if(button.disabled||event.touches.length!==1)return;
+  const {identifier,clientX,clientY}=event.changedTouches[0];
+  gesture={identifier,clientX,clientY,button,started:event.timeStamp};
+  gesture.timer=setTimeout(()=>{
+   gesture.held=true;
+   if(button.isConnected)toggle(button);
+  },holdDelay);
+ },{capture:true,passive:false});
+ document.addEventListener('touchmove',event=>{
+  if(!gesture)return;
+  const point=Array.from(event.changedTouches).find(touch=>touch.identifier===gesture.identifier);
+  if(point&&Math.hypot(point.clientX-gesture.clientX,point.clientY-gesture.clientY)>12)finish();
+ },{capture:true,passive:true});
+ document.addEventListener('touchcancel',finish,true);
+ document.addEventListener('touchend',event=>{
+  const button=getMove(event.target);
+  if(!button)return;
+  event.preventDefault();
+  event.stopPropagation();
+  const current=gesture;
+  finish();
+  if(!current||current.held||current.button!==button)return;
+  const point=Array.from(event.changedTouches).find(touch=>touch.identifier===current.identifier);
+  if(!point||getMove(document.elementFromPoint(point.clientX,point.clientY))!==button)return;
+  if(event.timeStamp-current.started>=holdDelay)toggle(button);
+  else button.click();
+ },{capture:true,passive:false});
+ document.addEventListener('contextmenu',event=>{if(getMove(event.target))event.preventDefault();},true);
  const proto=window.BattleTooltips?.prototype;if(!proto||proto.__okayuMoveInfo)return;proto.__okayuMoveInfo=true;const original=proto.showTooltip;
  proto.showTooltip=function(element){const result=original.apply(this,arguments),card=BattleTooltips.elem;if(!card||!card.matches('.tooltip-move,.tooltip-zmove,.tooltip-maxmove')||card.dataset.okayuMoveInfo)return result;
   card.dataset.okayuMoveInfo='true';const heading=card.querySelector(':scope>h2');if(!heading)return result;
   const stats=document.createElement('div'),description=document.createElement('div');stats.className='okayu-move-stats';description.className='okayu-move-description';let details=false;
   for(const node of [...card.childNodes]){if(node===heading)continue;if(node.nodeType===1&&node.classList.contains('tooltip-section'))details=true;(details?description:stats).append(node);}
   const pp=element.querySelector('.pp');if(pp){const value=document.createElement('span');value.className='okayu-tooltip-pp';value.textContent=pp.textContent.trim();heading.append(value);}
-  const close=document.createElement('button');close.type='button';close.className='okayu-tooltip-close';close.textContent='← Cerrar';close.setAttribute('aria-label','Cerrar información del movimiento');close.onclick=event=>{event.preventDefault();event.stopPropagation();BattleTooltips.hideTooltip();};
-  card.append(stats,description,close);card.addEventListener('click',event=>event.stopPropagation());return result;
+  const dismiss=document.createElement('button');dismiss.type='button';dismiss.className='okayu-tooltip-close';const tr=window.okayuRoomSurfaces.phrase;dismiss.textContent='← '+tr('Close','Cerrar');dismiss.setAttribute('aria-label',tr('Close move information','Cerrar información del movimiento'));dismiss.onclick=event=>{event.preventDefault();event.stopPropagation();close();};
+  card.append(stats,description,dismiss);card.addEventListener('click',event=>event.stopPropagation());return result;
  };
 })();

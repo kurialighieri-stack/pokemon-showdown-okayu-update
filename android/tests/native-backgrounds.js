@@ -1,6 +1,45 @@
-(async()=>{const wait=ms=>new Promise(r=>setTimeout(r,ms)),ids=[999981,999982,999983].map(n=>'battle-gen9customgame-'+n);if(Object.values(PS.rooms).some(r=>!['battle-gen9customgame-999992',...ids].includes(r.id)&&r.side&&r.battle&&!r.battle.ended))throw Error('Live battle active');PS.connection.send=()=>{};const choices=[];
- for(const id of ids){PS.receive('>'+id+'\n'+['|init|battle','|title|Background rotation test','|gametype|singles','|player|p1|Test A|1','|player|p2|Test B|2','|gen|9','|tier|[Gen 9] Custom Game','|start','|switch|p1a: Milotic|Milotic, L50|100/100','|switch|p2a: Pikachu|Pikachu, L50|100/100','|turn|1'].join('\n'));PS.focusRoom(id);await wait(250);PS.rooms[id].battle.seekTurn(Infinity);await wait(100);const scene=PS.rooms[id].battle.scene,bg=scene.$bg[0];okayuBackgrounds.apply(scene);if(!bg.dataset.okayuBackground)throw Error('Background not selected');choices.push(bg.dataset.okayuBackground);}
- if(new Set(choices).size!==3)throw Error('Three new battles did not rotate all backgrounds: '+choices);
- for(let i=0;i<ids.length;i++){const scene=PS.rooms[ids[i]].battle.scene;scene.updateGen();if(scene.$bg[0].dataset.okayuBackground!==choices[i])throw Error('Replay background changed');}
- const images=[];for(const name of okayuBackgrounds.files){const response=await fetch('/plus/bg/'+name);if(!response.ok)throw Error('Missing '+name);const bitmap=await createImageBitmap(await response.blob());if(bitmap.width<1||bitmap.height<1)throw Error('Invalid image '+name);images.push({name,width:bitmap.width,height:bitmap.height});bitmap.close();}
- for(const id of ids)PS.leave(id);return {rotation:choices,stableOnReplay:true,decodedImages:images};})()
+(async()=>{
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ if(Object.values(PS.rooms).some(room=>room.side&&room.battle&&!room.battle.ended))throw Error('Live battle active');
+ const choices=[];
+ const base=Date.now()*10;
+ const ids=okayuBackgrounds.files.map((_,i)=>'battle-gen9customgame-'+(base+i));
+ const send=PS.connection.send;
+ PS.connection.send=()=>{};
+ try {
+  for(const id of ids){
+   PS.receive('>'+id+'\n'+[
+    '|init|battle','|title|Background rotation test','|gametype|singles',
+    '|player|p1|Test A|1','|player|p2|Test B|2','|gen|9','|tier|[Gen 9] Custom Game',
+    '|start','|switch|p1a: Manaphy|Manaphy, L50|100/100',
+    '|switch|p2a: Toxapex|Toxapex, L50|100/100','|turn|1',
+   ].join('\n'));
+   PS.focusRoom(id);
+   await wait(180);
+   PS.rooms[id].battle.seekTurn(Infinity);
+   const scene=PS.rooms[id].battle.scene;
+   const bg=scene.$bg[0];
+   okayuBackgrounds.apply(scene);
+   if(!bg.dataset.okayuBackground)throw Error('Background not selected');
+   const choice=bg.dataset.okayuBackground;
+   choices.push(choice);
+   scene.updateGen();
+   if(bg.dataset.okayuBackground!==choice)throw Error('Replay background changed');
+   PS.leave(id);
+  }
+  if(new Set(choices).size!==okayuBackgrounds.files.length)throw Error('Incomplete rotation: '+choices);
+  const images=await Promise.all(okayuBackgrounds.files.map(async name=>{
+   const response=await fetch('/plus/bg/'+name);
+   if(!response.ok)throw Error('Missing '+name);
+   const bitmap=await createImageBitmap(await response.blob());
+   const image={name,width:bitmap.width,height:bitmap.height};
+   bitmap.close();
+   return image;
+  }));
+  return {rotation:choices,stableOnReplay:true,decodedImages:images};
+ } finally {
+  for(const id of ids)if(PS.rooms[id])PS.leave(id);
+  PS.connection.send=send;
+  PS.focusRoom('');
+ }
+})()

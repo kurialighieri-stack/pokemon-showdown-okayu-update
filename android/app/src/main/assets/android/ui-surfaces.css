@@ -14,18 +14,13 @@ html.okayu-battle body :is(.okayu-paper-surface,[data-showdex-module="calcdex"])
 /* Full-screen options; labels sit on a themed diagonal, controls on paper. */
 html.okayu-battle body #okayu-panel[data-page="options"] {isolation:isolate}
 html.okayu-battle body #okayu-panel[data-page="options"]::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--okayu-theme-banner);clip-path:polygon(0 0,43% 0,31% 100%,0 100%)}
-html.okayu-battle body #okayu-panel[data-page="options"] h2 {font-size:24px;font-weight:600;padding:10px 5vw;color:#fff;text-shadow:0 1px 2px #0003}
+html.okayu-battle body #okayu-panel[data-page="options"] h2 {font-size:24px;font-weight:600;padding:10px 5vw;color:var(--okayu-theme-banner-text,#fff);text-shadow:0 1px 2px #0003}
 html.okayu-battle body #okayu-panel[data-page="options"] .okayu-options-list {padding:0 5vw 12px}
 html.okayu-battle body #okayu-panel[data-page="options"] .okayu-option-row {grid-template-columns:minmax(180px,.8fr) minmax(200px,1.2fr);min-height:56px;padding:3px 12px;margin:4px 0;background:transparent!important;color:var(--okayu-theme-ink)!important}
 html.okayu-battle body #okayu-panel[data-page="options"] .okayu-option-row>span:first-child {background:var(--okayu-theme-paper);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600}
-html.okayu-battle body #okayu-panel[data-page="options"] :is(select,footer button,.okayu-options-list>button) {appearance:none;background:#fff!important;background-image:none!important;color:#101014!important;border:0!important;border-radius:999px!important;box-shadow:0 2px 6px #0001!important;text-shadow:none!important;font-size:14px!important;min-height:48px!important;padding:10px 20px!important;line-height:20px!important}
-html.okayu-battle body #okayu-panel[data-page="options"] select {appearance:auto;padding-right:12px!important}
+html.okayu-battle body #okayu-panel[data-page="options"] :is(footer button,.okayu-options-list>button) {appearance:none;background:#fff!important;background-image:none!important;color:#101014!important;border:0!important;border-radius:999px!important;box-shadow:0 2px 6px #0001!important;text-shadow:none!important;font-size:14px!important;min-height:48px!important;padding:10px 20px!important;line-height:20px!important}
 html.okayu-battle body #okayu-panel[data-page="options"] footer {background:transparent!important;padding:4px 5vw 8px;z-index:1}
 html.okayu-battle body #okayu-panel[data-page="options"] .okayu-option-control {min-height:48px;gap:8px}
-html.okayu-battle body #okayu-panel[data-page="options"] input[type="checkbox"] {appearance:none!important;position:relative!important;width:50px!important;height:28px!important;min-height:28px!important;flex:0 0 50px;border:0!important;border-radius:999px!important;background:#888!important;background-image:none!important;box-shadow:none!important;margin:10px 0!important;cursor:pointer}
-html.okayu-battle body #okayu-panel[data-page="options"] input[type="checkbox"]::after {content:"";position:absolute;left:4px;top:4px;width:20px;height:20px;background:#fff;border-radius:50%}
-html.okayu-battle body #okayu-panel[data-page="options"] input[type="checkbox"]:checked {background:#101014!important}
-html.okayu-battle body #okayu-panel[data-page="options"] input[type="checkbox"]:checked::after {left:26px}
 html.okayu-battle body #okayu-panel[data-page="options"] input[type="range"] {appearance:none!important;background:transparent!important;min-height:48px!important;accent-color:#101014}
 html.okayu-battle body #okayu-panel[data-page="options"] input[type="range"]::-webkit-slider-runnable-track {height:6px;border-radius:999px;background:var(--okayu-theme-banner)}
 html.okayu-battle body #okayu-panel[data-page="options"] input[type="range"]::-webkit-slider-thumb {appearance:none;width:16px;height:26px;margin-top:-10px;border-radius:999px;background:#101014;border:2px solid white}
@@ -155,11 +150,8 @@ html.okayu-battle body .ps-room:not(.okayu-active-battle):not([data-okayu-calc-h
  html.okayu-battle body #okayu-team-detail {bottom:90px}
  html.okayu-battle body .okayu-team-move {min-height:66px;font-size:21px;padding:15px 21px}
  html.okayu-battle body #okayu-panel[data-page="options"] .okayu-option-row {min-height:84px}
- html.okayu-battle body #okayu-panel[data-page="options"] :is(select,footer button,.okayu-options-list>button) {min-height:72px!important;font-size:21px!important;line-height:30px!important;padding:15px 30px!important}
+ html.okayu-battle body #okayu-panel[data-page="options"] :is(footer button,.okayu-options-list>button) {min-height:72px!important;font-size:21px!important;line-height:30px!important;padding:15px 30px!important}
  html.okayu-battle body #okayu-panel[data-page="options"] .okayu-option-row>span:first-child {font-size:21px;padding:13.5px 24px}
- html.okayu-battle body #okayu-panel[data-page="options"] input[type="checkbox"] {width:75px!important;flex-basis:75px;height:42px!important;min-height:42px!important}
- html.okayu-battle body #okayu-panel[data-page="options"] input[type="checkbox"]::after {width:30px;height:30px;top:6px;left:6px}
- html.okayu-battle body #okayu-panel[data-page="options"] input[type="checkbox"]:checked::after {left:39px}
  html.okayu-battle body #okayu-panel[data-page="options"] output {font-size:18px;padding:10px;min-width:84px}
  html.okayu-battle body [data-showdex-module="calcdex"] [class*="Dropdown-module-control"] {min-height:60px!important;font-size:21px!important}
  html.okayu-battle body [data-showdex-module="calcdex"] [data-pro-calc="overlay-close"] {width:72px!important;height:72px!important;min-width:72px!important;font-size:24px!important}
@@ -193,7 +185,6 @@ html.okayu-battle body .ps-room:not(.okayu-active-battle):not([data-okayu-calc-h
  html.okayu-battle body #tooltipwrapper .okayu-tooltip-close {min-height:72px;font-size:21px;line-height:30px;padding:12px 24px}
  html.okayu-battle body .ps-popup:not(#room-options) {width:min(840px,90vw)!important;font-size:21px!important;line-height:30px!important;padding:24px!important}
  html.okayu-battle body .ps-popup:not(#room-options) :is(button,.button) {min-height:72px!important;font-size:21px!important;line-height:30px!important;padding:13.5px 27px!important;margin:6px!important}
- html.okayu-battle body #okayu-native-options-back {min-height:72px;font-size:24px;padding:12px 36px}
  html.okayu-battle body #okayu-narration {height:162px!important;max-height:162px;font-size:27px!important;line-height:36px!important;padding:21px 42px!important}
  html.okayu-battle[data-okayu-viewing="true"] body .ps-room.okayu-active-battle .battle-controls {bottom:186px!important;max-height:calc(100vh - 294px)!important}
  html.okayu-battle body .ps-room.okayu-active-battle .battle .turn {font-size:calc(27px / var(--okayu-scale))!important;line-height:calc(36px / var(--okayu-scale))!important;padding:calc(7.5px / var(--okayu-scale)) calc(18px / var(--okayu-scale))!important}
@@ -223,7 +214,7 @@ html.okayu-battle body .ps-room:not(.okayu-active-battle):not([data-okayu-calc-h
  html.okayu-battle body .ps-room.okayu-active-battle .battle-controls .movemenu button.movebutton {font-size:24px!important;line-height:33px!important}
  html.okayu-battle body .ps-room.okayu-active-battle .battle-controls .movemenu button.movebutton .okayu-move-effect {font-size:18px!important;line-height:21px!important}
  html.okayu-battle body #okayu-panel[data-page="options"] .okayu-option-row>span:first-child {font-size:24px}
- html.okayu-battle body #okayu-panel[data-page="options"] :is(select,footer button,.okayu-options-list>button) {font-size:24px!important}
+ html.okayu-battle body #okayu-panel[data-page="options"] :is(footer button,.okayu-options-list>button) {font-size:24px!important}
  html.okayu-battle body #okayu-narration {font-size:33px!important;line-height:42px!important}
  html.okayu-battle body #okayu-team-detail p {font-size:24px;line-height:33px}
  html.okayu-battle body #tooltipwrapper [data-okayu-move-info] p {font-size:24px!important;line-height:33px!important}
@@ -294,4 +285,16 @@ html.okayu-battle body .ps-room:not(.okayu-active-battle):not([data-okayu-calc-h
 @media (min-width:1000px) {
  html.okayu-battle[data-okayu-menu="ended"]:not([data-okayu-viewing="true"]) body .ps-room.okayu-active-battle .battle-controls .inline-controls :is(button,.button) {display:block!important}
  html.okayu-battle[data-okayu-menu="ended"]:not([data-okayu-viewing="true"]) body .ps-room.okayu-active-battle .battle-controls .inline-controls small {display:block}
+}
+
+html.okayu-battle body .ps-room.okayu-active-battle .movemenu .okayu-battle-type-icon {
+ position:absolute;left:14px;bottom:4px;width:11px;height:11px;object-fit:contain;
+}
+html.okayu-battle body .ps-room.okayu-active-battle .battle-controls .movemenu button.movebutton:has(.okayu-battle-type-icon) :is(small.type,.okayu-move-effect) {
+ left:29px!important;
+}
+.okayu-team-type-icon {width:1em;height:1em;object-fit:contain;vertical-align:middle;margin-inline-end:.25em}
+@media (min-width:1000px) {
+ html.okayu-battle body .ps-room.okayu-active-battle .movemenu .okayu-battle-type-icon {left:21px;bottom:6px;width:17px;height:17px}
+ html.okayu-battle body .ps-room.okayu-active-battle .battle-controls .movemenu button.movebutton:has(.okayu-battle-type-icon) :is(small.type,.okayu-move-effect) {left:43px!important}
 }

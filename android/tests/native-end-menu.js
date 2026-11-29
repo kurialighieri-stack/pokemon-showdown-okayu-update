@@ -1,1 +1,17 @@
-(async()=>{const wait=ms=>new Promise(r=>setTimeout(r,ms)),room=PS.rooms['battle-gen9customgame-999992'];room.battle.ended=true;room.update();await wait(200);const root=document.querySelector('.okayu-active-battle'),buttons=[...root.querySelectorAll('.battle-controls button,.battle-controls a.button')].filter(b=>b.getBoundingClientRect().height>0);if(document.documentElement.dataset.okayuMenu!=='ended')throw Error('End menu phase');if(buttons.length<3)throw Error('Native end controls missing');const results=buttons.map(b=>{const s=getComputedStyle(b),r=b.getBoundingClientRect();if(s.backgroundImage!=='none'||parseFloat(s.borderTopLeftRadius)<24||r.height<47.9)throw Error('End action is not a capsule: '+b.textContent);return {text:b.textContent.trim(),height:r.height,radius:s.borderTopLeftRadius};});if(innerWidth>=1000){const controls=root.querySelector('.battle-controls').getBoundingClientRect();for(const hp of root.querySelectorAll('.phd-row pokemon-hp')){const h=hp.getBoundingClientRect();if(controls.left<h.right-1&&controls.right>h.left+1&&controls.top<h.bottom-1&&controls.bottom>h.top+1)throw Error('End menu covers HP card');}if(innerWidth>=1370){const scroller=root.querySelector('.battle-controls');scroller.scrollTop=scroller.scrollHeight;await wait(30);const last=buttons.at(-1).getBoundingClientRect(),hp=root.querySelector('.phd-row.player').getBoundingClientRect();if(Math.abs(last.bottom-hp.bottom)>2)throw Error('End menu not aligned with allied cards');}}return {nativeEndMenu:true,pillButtons:results};})()
+(async()=>{
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const room=PS.rooms['battle-gen9customgame-999992'];
+ room.battle.ended=true;room.update();await wait(220);
+ const root=document.querySelector('.okayu-active-battle'),dock=document.querySelector('#okayu-replay-dock');
+ if(document.documentElement.dataset.okayuMenu!=='ended'||dock.hidden)throw Error('Playback dock did not appear when the battle ended');
+ if(!dock.querySelector('[data-replay-command="/play"]')||!dock.querySelector('[data-replay-command="/ffto +1"]'))throw Error('Replay commands missing');
+ const actions=[...root.querySelectorAll('.battle-controls button,.battle-controls a.button')].filter(b=>b.getClientRects().length);
+ if(!actions.some(button=>button.dataset.cmd==='/close'))throw Error('Native end action missing');
+ const rect=dock.getBoundingClientRect(),end=root.querySelector('.battle-controls').getBoundingClientRect();
+ if(rect.left<end.right&&rect.right>end.left&&rect.top<end.bottom&&rect.bottom>end.top)throw Error('Playback dock overlaps the end actions');
+ document.getElementById('okayu-replay-toggle').click();
+ if(!dock.hidden)throw Error('Touch did not hide the end replay dock');
+ okayuGamepad.input('playstation','previousPokemon');
+ if(dock.hidden)throw Error('L2 did not restore the end replay dock');
+ return {ended:true,playback:true,nativeEndActions:actions.length};
+})()

@@ -1,0 +1,85 @@
+/* Explicit battle overlays use the same themed paper and focus states as Okayu's windows. */
+:is(#okayu-pokemon-inspect,#okayu-replay-dock,#okayu-replay-toggle)[hidden],
+#okayu-pokemon-inspect [hidden],#okayu-replay-dock [hidden] {display:none!important}
+#okayu-pokemon-inspect {
+ position:fixed;inset:clamp(55px,16dvh,108px) 10px auto;z-index:4480;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;pointer-events:none;
+}
+.okayu-inspect-sheet {
+ min-width:0;max-height:min(64dvh,470px);overflow:auto;pointer-events:auto;
+ border:1px solid #fff9;border-radius:17px;
+ box-shadow:0 5px 25px #120f1f66;background:var(--okayu-theme-banner,#805099);
+ color:var(--okayu-theme-banner-text,#fff);font:600 clamp(11px,2.5dvh,21px)/1.2 system-ui;
+}
+.okayu-inspect-sheet[data-inspect-side="ally"] {grid-column:1;width:min(100%,520px)}
+.okayu-inspect-sheet[data-inspect-side="opponent"] {grid-column:2;justify-self:end;width:min(100%,520px)}
+.okayu-inspect-title {
+ padding:.35em .6em;display:flex;align-items:center;justify-content:space-between;gap:.4em;
+ position:sticky;top:0;z-index:1;background:var(--okayu-theme-banner,#805099);
+}
+.okayu-inspect-title h2 {margin:0;font:750 1.18em system-ui}
+.okayu-inspect-title .okayu-battle-extra-button {min-height:36px;min-width:36px;padding:4px}
+.okayu-inspect-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,114px),1fr));align-items:start;gap:.45em;padding:0 .5em .6em}
+.okayu-inspect-card {min-width:0;padding:.36em;border-radius:12px;background:#20122933}
+.okayu-inspect-heading {display:flex;align-items:center;gap:.25em;margin:0 0 .32em}
+.okayu-inspect-heading h3 {min-width:0;overflow-wrap:anywhere;margin:0;font-size:1.04em}
+.okayu-inspect-heading small {margin-inline-start:auto;white-space:nowrap}
+.okayu-inspect-sprite {display:inline-block;flex:0 0 40px;width:40px;height:30px;image-rendering:pixelated}
+.okayu-inspect-item {display:inline-block;flex:0 0 24px;width:24px;height:24px;image-rendering:pixelated}
+.okayu-inspect-types,.okayu-inspect-moves {display:flex;gap:.19em;flex-wrap:wrap}
+.okayu-inspect-pill {
+ display:flex;align-items:center;gap:.28em;margin:0 0 .26em;
+ min-width:0;padding:.18em .42em;border-radius:999px;background:#fff;color:#17131c;
+ min-height:1.45em;overflow-wrap:anywhere;
+}
+.okayu-inspect-pill .okayu-inspect-label {font-size:.82em;flex-shrink:0}
+.okayu-inspect-pill strong {min-width:0}
+.okayu-inspect-pill :is(img,svg) {display:block;width:1.05em;height:1.05em;flex:none}
+.okayu-inspect-types img {
+ width:1.35em;height:1.35em;padding:.18em;box-sizing:border-box;
+ border:1px solid var(--okayu-move-color,#85788f);border-radius:50%;
+ background:#292331;object-fit:contain;
+}
+
+.okayu-battle-extra-button {
+ display:inline-flex;align-items:center;justify-content:center;gap:.3em;
+ border:1px solid #ffffffa0;border-radius:999px;background:#fff;color:#18131f;
+ min-height:40px;padding:5px 9px;font:700 clamp(11px,2.5dvh,16px)/1.05 system-ui;
+ box-shadow:0 2px 7px #19132966;cursor:pointer;
+}
+.okayu-battle-extra-button:is(:focus-visible,[data-okayu-pad-focus]) {color:#fff;background:#141219;outline:2px solid #fff}
+.okayu-battle-extra-button:disabled {opacity:.54}
+.okayu-battle-extra-button svg,.okayu-inspect-pill svg {
+ width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
+}
+html.okayu-battle {
+ --okayu-replay-width:min(420px,35vw);
+ --okayu-replay-top:clamp(102px,24dvh,156px);
+}
+#okayu-replay-dock {
+ position:fixed;z-index:5050;top:calc(var(--okayu-replay-top) + 48px);right:12px;
+ width:var(--okayu-replay-width);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;
+}
+#okayu-replay-dock button {min-height:44px;display:flex;flex-direction:column;overflow-wrap:anywhere;padding:4px;white-space:normal}
+#okayu-replay-dock button:nth-child(n+6) {grid-column:span 2;min-height:34px;flex-direction:row}
+#okayu-replay-toggle {position:fixed;z-index:5050;top:var(--okayu-replay-top);right:12px;min-height:42px}
+html.okayu-battle[data-okayu-replay-available] .okayu-active-battle .battle-controls :is(
+ [data-cmd="/play"],[data-cmd="/pause"],[data-cmd^="/ffto"],[data-cmd="/switchsides"]
+) {display:none!important}
+html.okayu-battle[data-okayu-replay-available][data-okayu-viewing=true] .okayu-active-battle .battle-controls {display:none!important}
+#okayu-replay-dock[data-replay-player] {top:auto;right:auto;left:12px;bottom:clamp(98px,28dvh,195px)}
+@media(min-width:1000px){
+ html.okayu-battle {--okayu-replay-width:min(615px,35vw)}
+ #okayu-replay-dock:not([data-replay-player]) {top:calc(var(--okayu-replay-top) + 59px)}
+ #okayu-replay-dock button {min-height:61px}
+ #okayu-replay-dock button:nth-child(n+6) {min-height:42px}
+ #okayu-replay-toggle {min-height:52px}
+}
+
+@media(max-width:999px){
+ #okayu-replay-dock button[data-replay-command="/play"] span:not(.okayu-pad-glyph) {display:none}
+}
+@media(max-width:740px){
+ #okayu-replay-dock button:nth-child(-n+5) span:not(.okayu-pad-glyph) {display:none}
+ #okayu-replay-dock button:nth-child(-n+5) > svg {width:1.35em;height:1.35em}
+}

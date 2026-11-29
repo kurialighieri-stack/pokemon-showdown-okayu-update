@@ -1,0 +1,13 @@
+# Editor visual en Android
+
+La sala `team-<key>` identifica el equipo. `TeamRoom.getTeam()` resuelve la entrada de `PS.teams` y `TeamPanel.save` persiste los cambios del editor. `TeamEditorState` conserva el formato, el Dex, los sets, el buscador y el foco interno. La integración Android se empaqueta junto al cliente fijado. No requiere modificar su archivo fuente ni volver a implementar el formato de equipos.
+
+La primera fase acota la presentación a la sala editable. La superficie usa los tokens de cada tema y los controles nativos siguen montados. El botón Atrás vuelve desde el formulario o buscador mediante su control original y desde el equipo mediante el enlace de Equipos. El sistema Android gestiona primero el teclado. Las ventanas emergentes conservan su capa superior.
+
+La navegación visual conserva la selección por objeto mientras el set siga en el equipo. La ficha comparte un visor entre General, Estadísticas y Movimientos. Detalles usa los controles por generación de Showdown. Las listas y formularios tienen zonas propias de desplazamiento dentro del marco fijo. El radar usa el orden PS, Ataque, Defensa, Velocidad, Defensa Especial y Ataque Especial, con un máximo visual común de 750. Los valores exactos se presentan en texto y se calculan con `TeamEditorState.getStat`.
+
+Entrenamiento usa un borrador de EV, IV y naturaleza en formatos con presupuesto estándar. El límite por estadística es 252 EV y el total es 510. Se admiten restos exactos y se conservan los IV de cero. Aplicar empaqueta el mismo set y llama al guardado de la sala. En formatos con reglas diferentes se abre el formulario original. La búsqueda, el orden y la legalidad de los candidatos siguen saliendo del Dex de Showdown.
+
+Los resultados de especie, movimiento, objeto y habilidad piden confirmación antes de delegar en el control original. Naturaleza y teratipo se construyen con las opciones nativas del formato. El teclado permite recorrer controles con las flechas fuera de los campos de texto. En Android, la cruceta cambia de pestaña en horizontal y de Pokémon en vertical. El stick izquierdo mueve el foco dentro de la pestaña actual. También se admiten botones superiores para las pestañas y gatillos para cambiar de Pokémon.
+
+La distribución adopta las doce funciones del plan mediante vistas propias y controles reutilizados. Conserva las operaciones nativas de copiar y mover, importar y exportar y la edición especial por formato. El recorrido físico se realizó con toque sobre un teléfono. La navegación de mando se verificó con acciones simuladas en la WebView. Quedan pendientes los mandos físicos y la validación exhaustiva de formatos.

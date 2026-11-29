@@ -156,7 +156,6 @@ html.okayu-battle .battle .messagebar {visibility:hidden!important;pointer-event
 .okayu-option-control {display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0}
 .okayu-option-control select {min-height:44px;width:100%;border-radius:22px;padding:6px 12px;background:#352c43;color:#f6e8f1;border:0;font-size:16px}
 .okayu-option-control input[type="range"] {width:100%;min-height:44px;accent-color:#cbb6e2;touch-action:pan-x}
-.okayu-option-control input[type="checkbox"] {width:24px;height:24px;margin:10px;accent-color:#8d709f}
 .okayu-option-control output {min-width:76px;text-align:right;font-size:14px}
 #okayu-panel[data-page="options"] footer {padding:4px 6vw 8px;display:flex;justify-content:flex-end;background:#211d2c}
 #okayu-panel[data-page="options"] footer button,.okayu-options-list>button {border:0;border-radius:24px;background:#352c43;color:#f6e8f1;min-height:44px;padding:8px 24px;font-size:16px}
@@ -204,8 +203,6 @@ html.okayu-battle:is([data-okayu-menu="pokemon"],[data-okayu-menu="forced"]) .sw
 .okayu-team-health {display:block;font-size:10px!important;line-height:11px!important;color:inherit!important}
 
 #okayu-narration {left:12px;transform:none;width:min(720px,62vw,calc(100vw - clamp(220px,34vw,340px) - 36px))}
-#okayu-native-options-back {position:fixed;right:12px;bottom:8px;z-index:4000;min-height:44px;padding:8px 24px;border:0;border-radius:24px;background:#352c43;color:#f6e8f1;font-size:16px}
-#okayu-native-options-back[hidden] {display:none}
 html.okayu-battle #room-options {padding-bottom:68px!important}
 .okayu-team-move {align-items:center}
 .okayu-team-move>span:first-child {flex:1;min-width:0}

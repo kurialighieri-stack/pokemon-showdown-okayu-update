@@ -65,8 +65,8 @@ Los fixtures y sus resultados no contienen cuentas reales. Las capturas del tel�
 
 ## Rotación y créditos para prototype.1
 
-- `backgrounds-test.cjs`: ciclo de tres fondos, persistencia entre instancias, almacenamiento malformado y fallback determinista cuando el almacenamiento falla.
-- `native-backgrounds.js`: `battle-stadium.png` → `final-stadium.png` → `new-save.png` en tres combates nuevos; reaplicar la escena conserva la elección. Los tres PNG se decodificaron en WebView a 800 × 480.
+- `backgrounds-test.cjs`: ciclo de diez fondos, compatibilidad con asignaciones anteriores, selección aleatoria de Inicio, persistencia entre instancias, almacenamiento malformado y fallback determinista cuando el almacenamiento falla.
+- `native-backgrounds.js`: comprueba el ciclo completo de diez fondos, la estabilidad al reaplicar la escena y la decodificación de todos los recursos en WebView.
 - `native-credits.js`: aviso local con GAME FREAK, The Pokémon Company, proyecto no oficial sin ánimo de lucro y asistencia de IA; vuelta de Créditos a Opciones correcta.
 - Compilación/lint correctos; 3 pruebas de integridad Android y 60 pruebas del gestor ejecutadas (10 casos dependientes de otro entorno omitidos en Linux). Los checks de fuente para GitHub no sustituyen la validación física ni la matriz pendiente.
 
@@ -84,3 +84,34 @@ Los fixtures y sus resultados no contienen cuentas reales. Las capturas del tel�
 - Por petición posterior, el ajuste de tablas de Calcdex también se aplica al teléfono, conservando su tipografía y los tamaños de combate. `native-calcdex-tables.js` comprueba separación de movimientos/estadísticas y contención del texto en 52 celdas de dos calculadores; pasó a 640 × 360, 800 × 360 y 960 × 540, además de tableta.
 
 - `native-phone-home.js`: cabecera horizontal, anchura completa de Inicio, formularios originales sin recortes y ninguna modificación de la preferencia `onepanel`, a 640 × 360, 800 × 360 y 960 × 540. La adaptación se limita a Inicio; no altera decisiones ni tamaños del combate.
+
+## Pantallas complementarias de Android
+
+- Clasificación, Combates, Salas, Recursos, Torneos, Amigos y páginas de servidor reutilizan los paneles de Showdown con cabecera y colores del tema. Las conversaciones conservan el registro, la lista de usuarios y el compositor originales.
+- `native-room-surfaces.js` comprueba seis destinos, cinco diálogos, el ancho de las cabeceras y el cierre de Showdown+ en el móvil a 862 × 405 y con viewport emulado de 640 × 360. La prueba de almacenamiento de Showdown+ intercepta la escritura y conserva las preferencias del dispositivo.
+- Los formularios de cuenta y el contenido variable de las páginas del servidor siguen sujetos a su disponibilidad en Showdown.
+
+
+## Mandos de Android
+
+- Se comprobaron las indicaciones de Switch, Xbox, PlayStation y genérico inyectando acciones normalizadas en la WebView del móvil. Se probaron Inicio, los desplegables y la restitución del foco a 862 × 405, 640 × 360 y 1408 × 880. Las dos últimas áreas se emularon.
+- Con el equipo de novena generación se verificaron cruceta y stick por separado en el editor. La batalla simulada de dobles cubrió selección de Pokémon, Calcdex y cierre de ventanas sin enviar decisiones.
+- Pendiente la prueba física de cada familia por Bluetooth y USB. No había mandos conectados durante esta verificación.
+
+## Combate offline
+
+- El APK se probó en el teléfono a 862 × 405 dp y con viewport emulado de 640 × 360 dp. Aquamarine llegó a la selección inicial de dobles, seleccionó objetivo, teracristalizó, mostró resultados y guardó el historial. Se verificó que la partida local no enviara comandos de su sala a la conexión oficial. Se usaron entradas de mando simuladas.
+- En el emulador Android, con modo avión, Wi‑Fi desactivado y sin red predeterminada, se arrancó la aplicación, se jugó un turno aleatorio y se llegó a resultados. La hoja de objetos cargó a 384 px en ese mismo recorrido. También se verificó en el emulador una victoria por resolución del turno, con el servidor oficial desconectado.
+- Se guardaron y leyeron ocho recursos Showdown+ de Manaphy. Se verificaron el sprite frontal y trasero de la caché en combate, los iconos locales de objetos y Pokémon y el recurso alternativo para una especie sin sprite instalado. Un paquete multimedia corrupto fue rechazado y se conservó el paquete válido previo.
+- El APK de depuración creció aproximadamente 2,2 MiB respecto del APK anterior. Una muestra del proceso de aplicación durante un combate en el teléfono registró 384 331 KiB de PSS. Las pruebas de latencia son mediciones de escenarios puntuales y no sustituyen la caracterización térmica ni de memoria prolongada.
+- Queda pendiente verificar mandos físicos de las tres familias y completar la revisión en una tableta física. Windows y Linux quedaron fuera de esta integración y de la matriz de pruebas por el alcance acordado.
+
+### Descarga automática de sprites
+
+- En el teléfono con internet, un combate local de equipo guardado contra rival generado descargó el sprite de Forretress y añadió 19 animaciones a la caché de Showdown+. Se comprobó el icono alternativo ante un error de imagen.
+- En el emulador, con modo avión y sin red predeterminada, un combate local pasó al segundo turno con iconos locales y terminó sin incorporar sprites nuevos a la caché.
+
+### Reglamentos de combate local
+
+- El selector respondió a entradas de mando simuladas y se probó en el teléfono a 862 × 405 dp y con viewport emulado de 640 × 360 dp. Se comprobó la búsqueda de OU de Gen 3, el filtro por generación, el retorno del foco y el Dinamax en una partida local con Aquamarine.
+- El simulador ejecutó Megaevolución, movimiento Z, Dinamax y Teracristalización en una sola partida individual de Sin restricciones, y Dinamax y Teracristalización en el mismo turno de dobles. Las pruebas de Gen 9 OU y Anything Goes comprueban que los reglamentos originales conservan sus restricciones y mecánicas.

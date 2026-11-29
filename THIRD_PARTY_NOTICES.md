@@ -30,3 +30,10 @@ El directorio `android/` publica adaptadores propios y deltas aplicados durante 
 - Gradle Wrapper: Gradle, Inc., Apache-2.0; se incluye el wrapper de Gradle 8.11.1. El ZIP de distribución se valida por SHA-256 y no se almacena en el repositorio.
 - Fondos Showdown+: `battle-stadium.png`, `final-stadium.png` y `new-save.png`, importados localmente del complemento. Su procedencia y SHA-256 están en `android/backgrounds.lock.json`. El archivo upstream [LICENSE](https://github.com/JxstMichie/PokemonShowdownPlus/blob/main/LICENSE) excluye imágenes y renders de la licencia del código; publicar este adaptador no concede permisos sobre esos recursos. El APK de prueba conserva sus avisos y atribuciones, sin presentar estos créditos como permiso de los titulares.
 - Los temas Okayu, Raora, Ceci, Gura, Bae y Amelia son paletas originales inspiradas en personajes, sin incorporar ilustraciones de ellos ni implicar afiliación.
+
+## Combate offline de Android
+
+- [`@pkmn/sim` y `@pkmn/randoms`](https://github.com/pkmn/ps), pkmn y colaboradores, MIT. Incluyen extracciones de componentes MIT de [Pokémon Showdown](https://github.com/smogon/pokemon-showdown).
+- [`@smogon/calc`](https://github.com/smogon/damage-calc), Honko, Austin, Kris y colaboradores, MIT.
+- El catálogo inicial acredita a [Scotts-Thoughts y colaboradores de Pokémon Data](https://github.com/Scotts-Thoughts/pokemon-data). Los registros enlazan a la revisión y al archivo de procedencia. Las marcas de la interfaz identifican valores inferidos y variantes adaptadas.
+- Hojas de [iconos de objetos](https://play.pokemonshowdown.com/sprites/itemicons-sheet.png) y [Pokémon](https://play.pokemonshowdown.com/sprites/pokemonicons-sheet.png) del cliente Pokémon Showdown. Se empaquetan como recursos gráficos de referencia para el modo sin conexión y se conservan sus atribuciones.

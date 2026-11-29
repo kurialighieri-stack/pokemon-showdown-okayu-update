@@ -1,0 +1,179 @@
+html[data-okayu-home] {
+ --home-ink:var(--okayu-theme-ink,#211d2c);
+ --home-color:var(--okayu-theme-banner,#8d709f);
+ --home-stripe:color-mix(in srgb,var(--home-color) 65%,var(--home-ink));
+ --home-paper:var(--okayu-theme-paper,#eee8f3);
+ --home-edge:color-mix(in srgb,var(--home-color) 25%,white);
+ --home-gap:clamp(5px,1.3dvh,14px);
+ --home-pad:clamp(11px,2.5vw,42px);
+}
+html[data-okayu-home] #header {
+ background:linear-gradient(108deg,var(--home-stripe),var(--home-ink)) !important;
+}
+#header img.logo {
+ content:url('/okayu/okayu-icon.png');object-fit:contain;
+}
+html[data-okayu-home] #header .maintabbarbottom {background:var(--home-stripe)!important}
+html[data-okayu-home] #header .home-li .roomtab[aria-selected=true] {
+ background:#fff !important;color:var(--home-ink)!important;border-color:var(--home-edge)!important;
+ border-radius:12px 12px 3px 3px;font-weight:750;text-shadow:none!important;
+}
+html[data-okayu-home] #room- {overflow:hidden!important}
+html[data-okayu-home] #room- div.mainmenu:has(>.mainmenu-left) {
+ position:relative;display:grid!important;
+ grid-template-columns:minmax(0,31fr) minmax(0,69fr);
+ grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto;
+ grid-template-areas:"nav hero" "nav match" "bottom bottom";
+ gap:var(--home-gap);
+ width:100%!important;height:100%;min-height:0!important;max-width:none!important;
+ margin:0!important;padding:var(--home-gap) 0 0!important;box-sizing:border-box;
+ background:linear-gradient(109deg,var(--home-color) 0 27%,var(--home-stripe) 27% 31%,
+  white 31% 33%,var(--home-paper) 60% 100%)!important;
+ color:var(--home-ink);font:550 clamp(12px,2.8dvh,26px)/1.2 system-ui,sans-serif;
+}
+html[data-okayu-home] #room- .mainmenu-left {display:contents!important}
+html[data-okayu-home] #room- .mainmenu-left > div.menugroup:not(:has(.blocklink,.error)),
+html[data-okayu-home] #room- .mainmenu-right {display:none!important}
+html[data-okayu-home] #room- .menu-icon {
+ width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;
+ stroke-linecap:round;stroke-linejoin:round;
+}
+.okayu-home-nav {
+ grid-area:nav;display:grid;grid-template-rows:repeat(10,minmax(0,1fr));
+ gap:clamp(3px,1dvh,11px);min-height:0;padding:var(--home-gap) var(--home-gap) var(--home-gap) var(--home-pad);
+}
+.okayu-home-control {
+ display:inline-flex;align-items:center;justify-content:center;min-width:0;gap:.46em;
+ font:inherit;font-weight:690;color:var(--home-ink);background:white;border:1px solid var(--home-edge);
+ border-radius:999px;padding:.2em .74em;cursor:pointer;
+}
+.okayu-home-control:focus-visible {outline:2px solid #26669a;outline-offset:2px}
+.okayu-home-nav>.okayu-home-control {
+ position:relative;justify-content:flex-start;border-radius:15px 6px 15px 6px;
+ box-shadow:0 3px 7px #21182524;text-align:left;
+}
+.okayu-home-nav>.okayu-home-control span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.okayu-home-nav>.okayu-home-current {
+ border-color:white;background:var(--home-ink);color:#fff;
+ box-shadow:0 0 0 1px white,0 0 8px var(--okayu-theme-accent,#f18abf);
+}
+.okayu-home-current::before {
+ content:'';position:absolute;left:-.42em;width:.47em;height:.47em;background:var(--home-ink);
+ border-top:2px solid white;border-right:2px solid white;transform:rotate(45deg);
+}
+.okayu-home-hero {
+ grid-area:hero;min-height:0;position:relative;display:flex;align-items:flex-end;justify-content:flex-end;
+ box-sizing:border-box;margin:0 var(--home-pad) 0 var(--home-gap);overflow:hidden;
+ border:2px solid white;border-radius:clamp(16px,4dvh,36px) 10px clamp(16px,4dvh,36px) 10px;
+ background:linear-gradient(100deg,#10213a10,#10213a33),var(--home-hero-image, none) center top / cover,var(--home-stripe);
+ box-shadow:0 4px 10px #23183135;
+}
+.okayu-home-hero-banner {
+ display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.25em .5em;
+ width:max-content;max-width:88%;padding:.55em .8em .58em 1.05em;
+ background:color-mix(in srgb,var(--home-ink) 91%,transparent);color:white;
+ border-radius:21px 0 0 0;
+}
+.okayu-home-hero-banner h1 {margin:0;font-size:clamp(18px,4.7dvh,47px);font-weight:850;line-height:1.05}
+.okayu-home-hero-banner p {grid-column:2;margin:0;font-size:.85em}
+html[data-okayu-home] #room- .mainmenu-left > form.menugroup,
+html[data-okayu-home] #room- .mainmenu-left > .menugroup:has(.error) {
+ grid-area:match;align-self:stretch;min-width:0;min-height:0;box-sizing:border-box;
+ width:auto!important;height:auto!important;
+ display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+ grid-template-rows:auto auto minmax(0,1fr);align-content:center;align-items:center;
+ gap:clamp(3px,.95dvh,10px) clamp(8px,2.4vw,35px);
+ margin:0 var(--home-pad) 0 var(--home-gap)!important;padding:clamp(7px,1.8dvh,20px)!important;
+ background:color-mix(in srgb,var(--home-paper) 32%,white)!important;
+ border:1px solid var(--home-edge)!important;box-shadow:0 4px 9px #211a2824!important;
+ border-radius:clamp(14px,3.4dvh,32px)!important;color:var(--home-ink);
+}
+html[data-okayu-home] #room- form.menugroup > p {margin:0!important;min-width:0}
+html[data-okayu-home] #room- form.menugroup > p:has(button[name=format]) {grid-area:1/1}
+html[data-okayu-home] #room- form.menugroup > p:has(button[name=team]) {grid-area:2/1/4/2}
+html[data-okayu-home] #room- form.menugroup .label {
+ display:block!important;color:var(--home-ink)!important;text-shadow:none!important;font-size:1em!important;font-weight:750;
+}
+html[data-okayu-home] #room- form.menugroup .label br {display:none}
+html[data-okayu-home] #room- form.menugroup :is(.select,.button) {
+ min-width:0!important;width:100%!important;height:auto!important;margin:.12em 0 0!important;
+ padding:.25em .65em!important;min-height:clamp(23px,5.9dvh,46px)!important;
+ font:650 1em/1.2 system-ui,sans-serif!important;text-shadow:none!important;box-sizing:border-box!important;
+ border:1px solid var(--home-edge)!important;border-radius:999px!important;
+ background:#fff!important;color:var(--home-ink)!important;box-shadow:none!important;
+}
+html[data-okayu-home] #room- form.menugroup .select {overflow:hidden;text-align:left}
+html[data-okayu-home] #room- form.menugroup .teamselect .team {padding:0!important;margin:0!important;min-height:0!important}
+html[data-okayu-home] #room- form.menugroup .teamselect strong {font-size:inherit!important}
+html[data-okayu-home] #room- form.menugroup .teamselect small {
+ display:flex!important;gap:1px;width:100%;overflow:hidden;min-height:24px;margin:2px 0 0!important;
+}
+html[data-okayu-home] #room- form.menugroup .teamselect .picon {flex:0 1 40px;min-width:20px}
+html[data-okayu-home] #room- form.menugroup > button.mainmenu,
+html[data-okayu-home] #room- form.menugroup > p:has(>button[type=submit]) {grid-area:1/2/3/3}
+html[data-okayu-home] #room- form.menugroup > p:has(>p>button[data-href=battleoptions]) {display:contents}
+html[data-okayu-home] #room- form.menugroup p:has(>button[data-href=battleoptions]),
+html[data-okayu-home] #room- form.menugroup > p.buttonbar {grid-area:3/2}
+html[data-okayu-home] #room- form.menugroup button.mainmenu {
+ background:var(--home-stripe)!important;color:var(--okayu-theme-banner-text,#fff)!important;min-height:clamp(35px,11dvh,85px)!important;
+ border-radius:15px 6px 15px 6px!important;font-size:clamp(15px,4dvh,36px)!important;
+}
+html[data-okayu-home] #room- form.menugroup button.mainmenu :is(br,small) {display:none!important}
+html[data-okayu-home] #room- form.menugroup button.mainmenu:disabled {opacity:.73}
+html[data-okayu-home] #room- form.menugroup button[data-href=battleoptions] {font-size:.92em!important}
+html[data-okayu-home] #room- .mainmenu-left > .menugroup:has(.blocklink) {
+ grid-area:hero;z-index:2;justify-self:start;align-self:start;margin:4px calc(var(--home-gap) + 4px)!important;
+ max-height:45%;max-width:60%;overflow:auto;background:var(--home-ink)!important;color:white;
+ border-radius:8px;padding:4px 8px;
+}
+html[data-okayu-home] #room- .mainmenu-left > .menugroup:has(.blocklink) a {color:white!important}
+.okayu-home-footer {
+ grid-area:bottom;align-self:stretch;display:flex;align-items:center;gap:var(--home-gap);
+ padding:3px var(--home-pad);background:var(--home-ink);min-height:clamp(28px,7dvh,55px);
+}
+.okayu-home-footer .okayu-home-control {background:transparent;border-color:transparent;color:white}
+html[data-okayu-home] #room- .mainmenu-footer {
+ grid-area:bottom;align-self:center;justify-self:end;z-index:1;margin:0 8px 0 0!important;padding:0!important;
+ max-width:53%!important;max-height:100%;overflow:auto;white-space:nowrap;scrollbar-width:none;
+}
+html[data-okayu-home] #room- .mainmenu-footer > small {display:flex!important;flex-wrap:nowrap!important;gap:2px!important}
+html[data-okayu-home] #room- .mainmenu-footer > small > a {
+ flex:none;background:transparent!important;color:white!important;border:0!important;box-shadow:none!important;padding:.16em .3em!important;
+}
+html[data-okayu-home] #room- .mainmenu-mini-windows {display:none!important}
+html[data-okayu-home] #room-[data-okayu-home-notices] .mainmenu-mini-windows {
+ display:block!important;box-sizing:border-box;position:absolute!important;inset:5px 5px 37px auto!important;z-index:15;
+ width:min(95%,430px)!important;max-height:calc(100% - 42px);overflow:auto!important;
+ background:var(--home-paper);border:1px solid var(--home-edge);border-radius:14px;padding:30px 6px 6px;
+}
+.okayu-home-notice-close {display:none}
+#room-[data-okayu-home-notices] .okayu-home-notice-close {
+ display:flex;position:absolute;z-index:16;right:12px;top:9px;
+}
+@media(max-width:730px){
+ .okayu-home-nav {padding-left:10px}
+ .okayu-home-nav>.okayu-home-control {gap:.33em;padding-inline:.46em;font-size:.92em}
+ .okayu-home-footer .okayu-home-control {font-size:.9em;padding-inline:.3em}
+ html[data-okayu-home] #room- .mainmenu-footer > small > a {font-size:11px!important}
+}
+html[data-okayu-home] #room- .mainmenu-left > form.menugroup,
+html[data-okayu-home] #room- .mainmenu-left > .menugroup:has(.error) {
+ max-width:none!important;color:var(--home-ink)!important;
+}
+html[data-okayu-home] #room- form.menugroup .teamselect .team {
+ width:100%!important;max-width:none!important;min-width:0!important;background:transparent!important;
+ border:0!important;box-shadow:none!important;text-align:left;
+}
+html[data-okayu-home] #room- form.menugroup .teamselect strong {
+ color:var(--home-ink)!important;text-shadow:none!important;padding:0!important;
+}
+html[data-okayu-home] #room- .mainmenu-footer {
+ position:static!important;background:transparent!important;
+}
+
+html[data-okayu-home][data-okayu-light-banner] #header {
+ background:linear-gradient(108deg,var(--pro-color-raised),var(--home-ink))!important;
+}
+html[data-okayu-home][data-okayu-light-banner] #room- form.menugroup button.mainmenu {
+ background:var(--home-color)!important;
+}

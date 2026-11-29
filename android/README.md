@@ -13,13 +13,20 @@ Desarrollado con asistencia de IA; véase ../AI_DISCLOSURE.md. **No es todavía 
 - Preferencias nativas privadas, compartir, apertura de enlaces HTTPS y código de selector de documentos/importación/exportación. Los flujos de documentos todavía requieren validación manual.
 - Respeto de barras/cutouts/IME, cierre de utilidades con Atrás y recuperación básica de navegación. No se promete conexión permanente en segundo plano.
 
+## Mandos
+
+- Switch usa **A** para confirmar y **B** para volver. Xbox usa **A/B** y PlayStation, **×/○**. Las indicaciones aparecen al usar un mando y se retiran al tocar la pantalla o desconectarlo.
+- En las fichas del editor, la cruceta cambia de pestaña con izquierda/derecha y de Pokémon con arriba/abajo. El stick izquierdo recorre los controles de la pestaña activa. En el resto de la app, la cruceta y el stick permiten mover el foco.
+- Los botones superiores cambian de pestaña o sección. En combate recorren las herramientas flotantes. Los gatillos cambian de Pokémon en el editor. Al confirmar un campo de texto se usa el teclado de Android.
+- Calcdex, las salas y los diálogos muestran la acción de salida en una barra negra inferior. Sobre el escenario de combate siguen flotando los iconos.
+
 ## Compilar
 
 Requiere Node 24, Python 3.10+, JDK **17**, SDK Android plataforma 35 / build-tools 35.0.0. El wrapper fija Gradle 8.11.1 con SHA-256. Si abres el proyecto en Android Studio, selecciona JDK 17 para Gradle: el JBR 25 incluido en Studio no es el JDK del proyecto.
 
 1. Obtén la distribución original Pro 1.2.0 y prepara la instalación local con los módulos Okayu/idiomas/Showdown+. Su XPI se importa mediante el gestor habitual. No se distribuyen estos recursos con el código Android.
 2. Extrae `resources/app/build/upstream/pokemon-showdown-client-source.zip` en una carpeta de trabajo. Copia `android/client-package-lock.json` como `package-lock.json` allí y ejecuta `npm ci --ignore-scripts` y `node build`. No modifiques los fuentes del cliente.
-3. Ejecuta `python3 android/tools/prepare-client.py --source /ruta/al/cliente --pro /ruta/Pro/resources/app`. Se comprueba el archivo fuente original, los fuentes TS y los hashes de datos fijados en `client-data.lock.json`. Los recursos generados quedan ignorados por Git. Un cambio de datos remoto detiene el empaquetado en lugar de aceptarlo silenciosamente.
+3. Instala las dependencias fijadas del módulo offline con `npm --prefix offline ci --ignore-scripts`. Ejecuta `python3 android/tools/prepare-client.py --source /ruta/al/cliente --pro /ruta/Pro/resources/app`. Se comprueba el archivo fuente original, los fuentes TS y los hashes de datos fijados en `client-data.lock.json`. Los recursos generados quedan ignorados por Git. Un cambio de datos remoto detiene el empaquetado en lugar de aceptarlo silenciosamente.
 4. Configura `android/local.properties` con `sdk.dir=/ruta/al/SDK` y `JAVA_HOME` apuntando a JDK 17. Ejecuta `cd android && ./gradlew :app:assembleDebug :app:lintDebug`.
 5. Resultado: `android/app/build/outputs/apk/debug/app-debug.apk`. El build verifica todos los hashes del manifiesto de recursos. La firma de depuración se mantiene fuera del repositorio. Se distribuye como pre-release experimental firmada con la misma clave de depuración; no es la firma definitiva de una versión estable.
 
@@ -57,7 +64,7 @@ Los movimientos de daño muestran la eficacia calculada por `BattleTooltips.getM
 
 ## Rotación de fondos
 
-Cada combate moderno nuevo utiliza el siguiente fondo de la secuencia `battle-stadium.png` → `final-stadium.png` → `new-save.png`. La asignación por identificador se guarda únicamente en el almacenamiento privado del WebView, para conservarla al abrir su replay o reiniciar la aplicación. El cambio sucede al crear el combate, no durante un turno. Fondos especiales y generaciones antiguas conservan el comportamiento original. Si el almacenamiento está bloqueado o lleno, se utiliza una selección determinista por identificador.
+Cada combate moderno nuevo utiliza el siguiente fondo del catálogo de diez escenarios. Incluye los tres fondos originales de Showdown+ y siete imágenes aportadas para Okayu, empaquetadas en WebP. La tarjeta de Combate rápido elige aleatoriamente del mismo catálogo al abrir la app o regresar a Inicio y evita repetir el escenario inmediatamente anterior. La asignación por identificador se guarda únicamente en el almacenamiento privado del WebView, para conservarla al abrir su replay o reiniciar la aplicación. El cambio sucede al crear el combate, no durante un turno. Fondos especiales y generaciones antiguas conservan el comportamiento original. Si el almacenamiento está bloqueado o lleno, se utiliza una selección determinista por identificador.
 
 Los tres recursos ya deben existir en el Showdown+ importado localmente: el empaquetado verifica sus hashes de `backgrounds.lock.json` y falla si faltan o difieren. No se descargan dinámicamente ni se añaden al repositorio. `node android/tools/backgrounds-test.cjs` prueba el ciclo, persistencia y fallos de almacenamiento; `native-backgrounds.js` verifica las tres imágenes en WebView.
 
@@ -70,3 +77,7 @@ Las reglas de ampliación se activan desde 1000 CSS px. En tableta, controles de
 Calcdex apila movimientos y estadísticas en teléfono y tableta, con columnas propias para cada tamaño y salida accesible. En el teléfono también se utiliza la cabecera horizontal de la tableta en Inicio, con el menú a ancho completo. Se conservan las preferencias y los controles originales.
 
 Pruebas específicas: `native-tablet-ui.js`, `native-tablet-menus.js`, `native-calcdex-tables.js` y `native-phone-ui.js`. Para emular otro viewport en el dispositivo de pruebas: `CDP_PORT=9224 CDP_VIEWPORT=800x360 node android/tools/cdp.cjs android/tests/native-calcdex-tables.js`. No ejecutar fixtures con una batalla real activa; reiniciar al finalizar.
+
+## Combate offline
+
+El modo local se abre desde **Inicio → Combate offline**. El motor y los generadores se ejecutan en un Web Worker. Consulta [el módulo offline](../offline/README.md) para ver el catálogo, los recursos descargables por el usuario y la estructura de las pruebas.

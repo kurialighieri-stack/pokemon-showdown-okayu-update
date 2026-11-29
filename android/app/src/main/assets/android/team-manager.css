@@ -1,0 +1,109 @@
+* {box-sizing:border-box}
+button,input,select {font:inherit;color:inherit}
+button {cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible {outline:2px solid #2879b5;outline-offset:2px}
+.manager {
+ --ink:var(--okayu-theme-ink,#211d2c);
+ --banner:var(--okayu-theme-banner,#8d709f);
+ --paper:var(--okayu-theme-paper,#eee8f3);
+ --accent:var(--okayu-theme-accent,#f18abf);
+ --stripe:color-mix(in srgb,var(--banner) 68%,var(--ink));
+ --tint:color-mix(in srgb,var(--paper) 62%,white);
+ --edge:color-mix(in srgb,var(--banner) 25%,white);
+ --gap:clamp(5px,1.1dvh,13px);
+ --side:clamp(9px,2vw,30px);
+ display:grid;
+ grid-template-columns:minmax(0,23fr) minmax(0,21fr) minmax(0,56fr);
+ grid-template-rows:auto minmax(0,1fr) auto;
+ height:100dvh;overflow:hidden;color:var(--ink);
+ background:linear-gradient(107deg,var(--banner) 0 22%,var(--stripe) 22% 26%,var(--tint) 26% 47%,var(--paper) 47% 100%);
+ font:500 clamp(13px,2.95dvh,26px)/1.2 system-ui,sans-serif;
+}
+.menu-icon {width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.manager-header {
+ grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr) minmax(0,.34fr);
+ align-items:center;gap:var(--gap);padding:clamp(8px,2dvh,22px) var(--side);
+}
+.manager-header h1 {margin:0;display:flex;align-items:center;gap:.4em;font-size:clamp(21px,5dvh,50px);color:var(--okayu-theme-banner-text,#fff);font-weight:850}
+.manager-header h1 .menu-icon {height:1.38em;width:1.38em}
+.manager-search,.manager-select,.manager-input,.manager-button {
+ border:1px solid var(--edge);border-radius:999px;background:white;min-width:0;padding:.38em .68em;
+}
+.manager-search {display:flex;align-items:center;gap:.45em}
+.manager-search input {width:100%;min-width:0;border:0;outline:none;background:transparent}
+.manager-search:focus-within {outline:2px solid #2879b5}
+.manager-header>.manager-select {background:var(--ink);color:white;border-color:transparent}
+.manager-button {display:flex;align-items:center;justify-content:center;gap:.42em;font-weight:680;min-height:clamp(27px,6.8dvh,60px)}
+.manager-button span {min-width:0;overflow:hidden;text-overflow:ellipsis}
+.manager-navigation,.manager-filters {
+ min-width:0;min-height:0;display:flex;flex-direction:column;gap:var(--gap);
+ padding:var(--gap) .4em var(--gap) var(--side);
+}
+.manager-navigation .manager-button {justify-content:flex-start;box-shadow:0 3px 8px #14111c21}
+.manager-navigation .current {background:var(--ink);color:white;border-color:white}
+.manager-emblem {
+ margin-top:auto;color:#ffffff32;pointer-events:none;display:flex;
+ justify-content:center;overflow:hidden;transform:rotate(-17deg);
+}
+.manager-emblem .menu-icon {width:min(100%,36dvh);height: min(36dvh,150px);stroke-width:1.1}
+.manager-filters {padding-left:.65em;background:color-mix(in srgb,var(--paper) 60%,transparent)}
+.manager-filter-top .manager-select {width:100%}
+.manager-filter-list {min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;align-content:start;gap:2px}
+.manager-filters .manager-button {justify-content:flex-start;text-align:left}
+.manager-filters .folder,.manager-filters .filter-action {background:transparent;border-color:transparent;box-shadow:none}
+.manager-filters .folder[aria-pressed=true] {background:var(--edge);border-color:var(--banner)}
+.manager-filters .filter-action {font-size:.86em}
+.manager-list {min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:var(--gap) var(--side) calc(var(--gap)*2) .8em;scrollbar-width:thin}
+.manager-team {
+ position:relative;isolation:isolate;display:block;text-align:left;width:100%;min-width:0;
+ padding:.42em .73em .5em 1em;margin-bottom:var(--gap);
+ overflow:hidden;border:2px solid white;border-radius:clamp(12px,2.2dvh,24px);
+ background:linear-gradient(110deg,var(--banner) 0 4%,white 4% 70%,var(--tint) 100%);
+ box-shadow:0 3px 8px #211b2d25;
+}
+.manager-team[data-selected] {border-color:var(--stripe);box-shadow:0 0 0 1px var(--accent),0 3px 8px #211b2d25}
+.manager-team>.menu-icon {position:absolute;right:-.6em;bottom:-1.1em;z-index:-1;height:5.3em;width:5.3em;color:var(--edge);transform:rotate(-16deg)}
+.manager-team-title {display:flex;align-items:center;gap:.5em;min-width:0}
+.manager-team-title strong {
+ display:flex;align-items:center;gap:.25em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+ max-width:55%;background:var(--ink);color:white;padding:.28em .6em;border-radius:6px 6px 14px 6px;
+ font-size:1.1em;font-weight:810;
+}
+.manager-team-title strong .menu-icon {color:#ffe399}
+.format-chip {background:var(--edge);border-radius:999px;padding:.28em .55em;white-space:nowrap;max-width:28%;overflow:hidden;text-overflow:ellipsis;font-size:.76em;font-weight:700}
+.member-count {white-space:nowrap;margin-left:auto;font-size:.76em}
+.manager-portraits {display:flex;align-items:center;gap:clamp(1px,.5vw,10px);min-height:36px;padding-top:.15em;width:min(95%,420px)}
+.manager-portrait {flex:1;min-width:0;display:grid;justify-items:center}
+.pokemon-icon {display:inline-block;width:40px;height:30px;image-rendering:pixelated}
+.manager-empty {padding:1em}
+.manager-footer {grid-column:1/-1;display:flex;justify-content:flex-end;gap:var(--gap);align-items:center;padding:4px var(--side);background:var(--ink)}
+.manager-footer .manager-button {background:transparent;color:white;border-color:transparent;min-height:clamp(28px,7dvh,58px)}
+.manager-footer .create {margin-right:auto;background:white;color:var(--ink);border-color:white}
+.manager-dialog {
+ background:var(--tint);color:var(--ink);width:min(90vw,440px);max-height:88dvh;padding:1em;
+ border:1px solid var(--edge);border-radius:18px;overflow:auto;
+}
+.manager-dialog::backdrop {background:#140f1e8c}
+.manager-dialog[open] {display:grid;gap:var(--gap)}
+.manager-dialog h2 {margin:0 0 .2em}
+@media (min-height:520px) {
+ .manager-portraits {min-height:clamp(54px,9dvh,110px)}
+ .pokemon-icon {transform:scale(1.45)}
+}
+@media (max-width:700px) {
+ .manager {grid-template-columns:minmax(0,20fr) minmax(0,23fr) minmax(0,57fr)}
+ .manager-navigation {padding-left:6px}
+ .manager-header {grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.65fr)}
+ .manager-team {padding-left:.68em}
+ .manager-portraits {width:100%}
+ .manager-portrait {overflow:hidden}
+ .manager-team-title {gap:.3em}
+ .member-count {font-size:.7em}
+}
+.manager-card {position:relative;min-width:0;margin-bottom:var(--gap)}
+.manager-card .manager-team {margin-bottom:0}
+.manager-card .manager-portraits {width:min(calc(100% - 2.45em),420px)}
+.manager-card-options {
+ position:absolute;right:.45em;bottom:.42em;display:grid;place-items:center;
+ width:2.15em;height:2.15em;border:1px solid var(--edge);border-radius:50%;background:#fff;color:var(--ink);
+}

@@ -1,0 +1,541 @@
+/* Scoped to the editable Android team room. All fields belong to Showdown. */
+html[data-okayu-teambuilder]:not(.okayu-battle) .ps-room[data-okayu-editor] {
+ position: fixed !important;
+ inset: 0 !important;
+ display: block !important;
+ width: 100% !important;
+ height: 100% !important;
+ max-width: none !important;
+ margin: 0 !important;
+ z-index: 13;
+ overflow: auto !important;
+ overflow-x: hidden !important;
+ box-sizing: border-box;
+ color: var(--okayu-theme-ink);
+ background: linear-gradient(115deg, var(--okayu-theme-paper) 46%,
+  color-mix(in srgb, var(--okayu-theme-banner) 26%, var(--okayu-theme-paper)) 46%) !important;
+}
+[data-okayu-editor] :is(.teameditor,.team-pad,.set-list,.set-form,.team-focus-editor) {
+ width: auto !important;
+ min-width: 0 !important;
+ max-width: none !important;
+ box-sizing: border-box;
+}
+[data-okayu-editor] .team-pad {padding: 10px 16px !important}
+[data-okayu-editor] :is(.team-focus-editor,.set-list,.set-stats-form,.set-details-form,.set-import-form,.set-searchresults) {
+ color: var(--okayu-theme-ink) !important;
+}
+[data-okayu-editor] .team-focus-editor {padding-bottom: 58px}
+[data-okayu-editor] .team-focus-editor .home-li {
+ position: fixed !important;
+ inset: auto auto 4px 12px;
+ z-index: 5;
+}
+[data-okayu-editor] .team-focus-editor .home-li::before {
+ content: "";
+ position: fixed;
+ inset: auto 0 0;
+ height: 56px;
+ background: var(--pro-color-bg);
+ z-index: -1;
+ pointer-events: none;
+}
+[data-okayu-editor] :is(.button,.textbox,.select,.option) {
+ border: 1px solid color-mix(in srgb, var(--okayu-theme-banner) 65%, var(--okayu-theme-ink)) !important;
+ border-radius: 24px !important;
+ background: var(--okayu-theme-paper) !important;
+ color: var(--okayu-theme-ink) !important;
+ text-shadow: none !important;
+ box-shadow: none !important;
+ box-sizing: border-box;
+ min-height: 48px;
+}
+[data-okayu-editor] :is(.button,.textbox,.select,.option):focus-visible {
+ outline: 3px solid var(--okayu-theme-ink);
+ outline-offset: 2px;
+}
+[data-okayu-editor] .button.cur {
+ background: var(--okayu-theme-ink) !important;
+ color: var(--okayu-theme-paper) !important;
+}
+[data-okayu-editor] .tabbar {display: flex; flex-wrap: wrap; gap: 5px; height: auto !important}
+[data-okayu-editor] .tabbar li {float: none !important}
+[data-okayu-editor] .tabbar .picontab {max-width: 128px; overflow-wrap: anywhere}
+[data-okayu-editor] .set-form {padding: 8px; margin-bottom: 10px; border-radius: 18px; background: var(--okayu-theme-paper)}
+[data-okayu-editor] .set-form table {
+ display: grid;
+ grid-template-columns: minmax(96px, .8fr) repeat(3,minmax(0,1fr));
+ gap: 8px;
+ width: 100% !important;
+ min-width: 0 !important;
+ border: 0 !important;
+ background-color: transparent !important;
+}
+[data-okayu-editor] .set-form :is(tbody,tr) {display: contents}
+[data-okayu-editor] .set-form td {display: block; width: auto !important; min-width: 0; padding: 0 !important}
+[data-okayu-editor] .set-pokemon {grid-row: span 2}
+[data-okayu-editor] .set-moves {grid-row: span 2}
+[data-okayu-editor] .set-stats {grid-row: span 2}
+[data-okayu-editor] .set-form .textbox {max-width: 100%; width: 100% !important}
+[data-okayu-editor] .set-form .set-nickname {position: static !important; width: auto !important; max-width: 280px}
+[data-okayu-editor] .set-form .label {color: inherit !important}
+[data-okayu-editor] .set-searchresults {max-width: 100%; overflow: auto}
+[data-okayu-editor] .set-searchresults :is(.result,.resultheader) {
+ background: var(--okayu-theme-paper) !important;
+ color: var(--okayu-theme-ink) !important;
+}
+@media (max-width: 650px) {
+ [data-okayu-editor] .set-form table {grid-template-columns: repeat(2,minmax(0,1fr))}
+ [data-okayu-editor] .set-form td {grid-row: auto}
+}
+/* The stock list starts at a fixed offset from the compact desktop form. */
+[data-okayu-editor] .team-focus-editor,
+[data-okayu-editor] .set-searchresults {
+ position: relative !important;
+ inset: auto !important;
+ background: transparent !important;
+}
+[data-okayu-editor] .set-searchresults {padding: 0 16px}
+[data-okayu-editor] .set-searchresults .dexlist {min-width: 0 !important}
+[data-okayu-editor] .team-focus-top {height: auto !important; overflow: visible !important}
+
+/* Use the battle party selector's actual theme color against white. */
+html[data-okayu-teambuilder]:not(.okayu-battle) .ps-room[data-okayu-editor] {
+ background: linear-gradient(115deg, var(--okayu-theme-banner) 36%,
+  color-mix(in srgb, var(--okayu-theme-banner) 78%, black) 36% 39%, white 39%) !important;
+}
+[data-okayu-editor] :is(.button,.textbox,.select,.option) {
+ background: white !important;
+ color: #17151a !important;
+ border: 1px solid #17151a !important;
+ box-shadow: 0 2px 5px #0003 !important;
+}
+[data-okayu-editor] :is(.button.cur,.textbox.cur,.option.cur) {
+ background: #17151a !important;
+ color: white !important;
+ outline: 2px solid white;
+ outline-offset: -3px;
+}
+[data-okayu-editor] .set-form,
+[data-okayu-editor] :is(.set-stats-form,.set-details-form,.set-import-form,.set-searchresults) {
+ background: white !important;
+}
+[data-okayu-editor] .okayu-editor-nav {
+ margin: 12px 16px;
+ display: grid;
+ gap: 8px;
+}
+[data-okayu-editor] .okayu-editor-nav[hidden] {display: none}
+[data-okayu-editor] :is(.okayu-editor-roster,.okayu-editor-actions) {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 8px;
+}
+[data-okayu-editor] .okayu-editor-nav button {padding-inline: 16px}
+[data-okayu-editor] .set-list .set-form:not([data-okayu-selected]) {display: none}
+[data-okayu-editor][data-okayu-team-page="pokemon"] .set-list .set-form table {
+ grid-template-columns: minmax(130px, 1fr) repeat(2,minmax(0,1fr));
+}
+[data-okayu-editor][data-okayu-team-page="pokemon"][data-okayu-team-tab="general"] .set-list :is(.set-moves,.set-stats),
+[data-okayu-editor][data-okayu-team-page="pokemon"][data-okayu-team-tab="moves"] .set-list :is(.set-details,.set-ability,.set-item,.set-stats,.set-nickname) {
+ display: none;
+}
+[data-okayu-editor][data-okayu-team-page="pokemon"][data-okayu-team-tab="moves"] .set-list .set-moves {
+ grid-column: span 2;
+}
+[data-okayu-editor] .okayu-editor-roster .button {display: inline-flex; align-items: center; gap: 4px}
+[data-okayu-editor] .okayu-roster-icon {display: inline-block; width: 40px; height: 30px; flex: none}
+
+/* Override the shared Pro button skin only within the visual editor. */
+html[data-okayu-teambuilder] body .ps-room[data-okayu-editor] :is(.button,.option,.textbox,.select) {
+ background: white !important;
+ color: #17151a !important;
+ border: 1px solid #17151a !important;
+ border-radius: 999px !important;
+ box-shadow: 0 2px 5px #0003 !important;
+}
+html[data-okayu-teambuilder] body .ps-room[data-okayu-editor] :is(.button,.option,.textbox).cur {
+ background: #17151a !important;
+ color: white !important;
+}
+[data-okayu-editor][data-okayu-team-page="pokemon"]:has(.set-list) > .team-pad:first-of-type,
+[data-okayu-editor][data-okayu-team-page="pokemon"]:has(.set-list) .teameditor > .tabbar {
+ display: none !important;
+}
+
+[data-okayu-editor] .okayu-team-choice {
+ box-sizing: border-box;
+ width: min(84vw, 680px);
+ max-height: 88dvh;
+ padding: 16px;
+ border: 1px solid #17151a;
+ border-radius: 24px;
+ background: white;
+ color: #17151a;
+ overflow: auto;
+}
+[data-okayu-editor] .okayu-team-choice::backdrop {background: #17151aa8}
+[data-okayu-editor] .okayu-team-choice h2 {margin: 0 0 12px}
+[data-okayu-editor] .okayu-team-choice-list {
+ display: grid;
+ grid-template-columns: repeat(auto-fit,minmax(min(150px,100%),1fr));
+ gap: 8px;
+}
+[data-okayu-editor] .okayu-team-choice footer {
+ position: sticky;
+ bottom: -16px;
+ display: flex;
+ justify-content: space-between;
+ padding: 12px 0;
+ margin-top: 8px;
+ background: white;
+}
+[data-okayu-editor] .okayu-team-choice .button {padding-inline: 16px; white-space: normal}
+
+/* Independent scroll regions keep the room frame and picker controls stationary. */
+html[data-okayu-teambuilder]:not(.okayu-battle) .ps-room[data-okayu-editor] {
+ display: grid !important;
+ grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+ grid-template-rows: auto auto minmax(0, 1fr);
+ overflow: hidden !important;
+}
+[data-okayu-editor] > .okayu-editor-nav {grid-area: 1 / 1 / 2 / -1; margin: 8px 12px}
+[data-okayu-editor] > .team-pad {grid-area: 2 / 1 / 3 / -1}
+[data-okayu-editor] > .teameditor {
+ grid-area: 3 / 1 / 4 / 2;
+ overflow: auto;
+ overscroll-behavior: contain;
+ min-height: 0;
+}
+[data-okayu-editor] > .okayu-editor-preview {
+ grid-area: 3 / 2 / 4 / 3;
+ padding: 8px 18px;
+ min-height: 0;
+ overflow: auto;
+ overscroll-behavior: contain;
+ background: #fff;
+ color: #17151a;
+ text-align: center;
+ overflow-wrap: anywhere;
+}
+[data-okayu-editor] .okayu-editor-preview h2 {margin: 4px 0}
+[data-okayu-editor] .okayu-editor-preview img {
+ width: min(76%, 230px);
+ height: clamp(72px, 26dvh, 240px);
+ object-fit: contain;
+}
+[data-okayu-editor] .okayu-editor-preview canvas {width: min(100%, 122px); height: auto}
+[data-okayu-editor][data-okayu-team-tab="stats"] .okayu-editor-preview img {height: 72px}
+[data-okayu-editor]:has(.team-focus-editor) > .teameditor,
+[data-okayu-editor]:not(:has(.okayu-editor-preview)) > .teameditor,
+[data-okayu-editor]:has(.teameditor-text) > .teameditor {grid-column: 1 / -1}
+[data-okayu-editor]:has(.team-focus-editor) > :is(.team-pad,.okayu-editor-preview),
+[data-okayu-editor]:has(.teameditor-text) > .okayu-editor-preview {display: none !important}
+[data-okayu-editor]:has(.team-focus-editor) > .teameditor {overflow: hidden}
+[data-okayu-editor]:has(.team-focus-editor) .teameditor > .tabbar {display: none}
+[data-okayu-editor] .team-focus-editor {
+ height: 100%;
+ box-sizing: border-box;
+ overflow: auto;
+}
+[data-okayu-editor] .team-focus-editor:has(.set-searchresults) {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+ grid-template-rows: minmax(0,1fr);
+ overflow: hidden;
+ column-gap: 10px;
+}
+[data-okayu-editor] .team-focus-editor:has(.set-searchresults) > div:first-child {overflow: auto}
+[data-okayu-editor] .team-focus-editor .set-searchresults {min-height: 0; overflow: auto; padding: 0 8px}
+[data-okayu-editor] .set-searchresults .result a {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ white-space: normal;
+ min-height: 48px;
+ height: auto;
+}
+[data-okayu-editor] .set-searchresults .result a .col {
+ width: auto;
+ max-width: 100%;
+ flex: 0 1 auto;
+ overflow-wrap: anywhere;
+}
+[data-okayu-editor] .set-searchresults .result a .desccol {flex-basis: 100%}
+[data-okayu-editor] .set-list .set-form table {grid-template-columns: repeat(2,minmax(0,1fr))}
+[data-okayu-editor] .set-list .set-form td {grid-row: auto}
+[data-okayu-editor][data-okayu-team-page="pokemon"] .set-list .set-form table {
+ grid-template-columns: repeat(2,minmax(0,1fr));
+}
+[data-okayu-editor][data-okayu-team-tab="moves"] .set-list .set-moves {grid-column: 1 / -1}
+[data-okayu-editor] .okayu-training {
+ width: min(96vw, 800px);
+ max-height: 96dvh;
+ grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+ gap: 6px 12px;
+}
+[data-okayu-editor] .okayu-training[open] {display: grid}
+[data-okayu-editor] .okayu-training :is(h2,p,progress) {grid-column: 1; margin: 0; width: 100%}
+[data-okayu-editor] .okayu-training > .button {grid-column: 1}
+[data-okayu-editor] .okayu-training-grid {
+ grid-area: 1 / 2 / 5 / 3;
+ display: grid;
+ grid-template-columns: minmax(40px,1fr) repeat(2,minmax(70px,2fr)) minmax(32px,1fr);
+ gap: 3px 6px;
+ align-items: center;
+ text-align: center;
+}
+[data-okayu-editor] .okayu-stepper {display: flex; gap: 2px; min-width: 0}
+[data-okayu-editor] .okayu-stepper :is(input,button) {min-width: 0; min-height: clamp(32px, 9dvh, 48px); padding: 0 4px}
+[data-okayu-editor] .okayu-stepper input {width: 100%; text-align: center}
+[data-okayu-editor] .okayu-training footer {grid-column: 1 / -1; margin: 0; padding: 4px 0}
+[data-okayu-editor] .okayu-move-summary {list-style: none; padding: 0; text-align: left}
+[data-okayu-editor] .okayu-move-summary li {padding: 6px 0; border-top: 1px solid #17151a33}
+[data-okayu-editor] .okayu-move-summary small {display: block}
+[data-okayu-editor] .okayu-training-presets {grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap}
+[data-okayu-editor] .okayu-team-choice:not(.okayu-training)[open] {
+ display: grid;
+ grid-template-rows: auto minmax(0,1fr) auto;
+ overflow: hidden;
+}
+[data-okayu-editor] .okayu-team-choice-list {overflow: auto; padding: 3px; overscroll-behavior: contain}
+[data-okayu-editor] .okayu-team-choice footer {position: static}
+[data-okayu-editor] .okayu-training progress {accent-color: var(--okayu-theme-banner)}
+
+/* Remove the original fixed card heights before laying out touch fields. */
+html[data-okayu-teambuilder] body .ps-room[data-okayu-editor] .set-form table {
+ height: auto !important;
+ align-items: start;
+ background: transparent !important;
+ border: 0 !important;
+}
+html[data-okayu-teambuilder] body .ps-room[data-okayu-editor] .set-form :is(td,.set-nickname,.border-collapse,.sprite-inner,.moverow) {
+ height: auto !important;
+ min-height: 0;
+ position: static !important;
+ margin: 0 !important;
+ padding: 0 !important;
+ background: transparent !important;
+ border: 0 !important;
+}
+html[data-okayu-teambuilder] body .ps-room[data-okayu-editor] .set-form .set-nickname {
+ width: 100% !important;
+ max-width: none !important;
+ margin-top: 8px !important;
+}
+html[data-okayu-teambuilder] body .ps-room[data-okayu-editor] .set-form .label {
+ display: block;
+ height: auto !important;
+ font-size: 13px !important;
+ color: #17151a !important;
+}
+[data-okayu-editor] .set-form .set-pokemon .label span {visibility: visible}
+[data-okayu-editor] .set-form .textbox::placeholder {color: #59515d !important}
+[data-okayu-editor] .set-form :is(.detailcell,.itemicon) {float: none}
+[data-okayu-editor] .set-form .detailcell {display: inline-block; margin: 2px}
+[data-okayu-editor] .set-form .set-details button {height: auto !important}
+[data-okayu-editor] .set-form .set-moves .moverow + .moverow {margin-top: 4px !important}
+[data-okayu-editor][data-okayu-team-page="pokemon"][data-okayu-team-tab="stats"] .set-list .set-form {
+ display: none;
+}
+[data-okayu-editor][data-okayu-team-page="pokemon"] .set-list ~ .team-pad,
+[data-okayu-editor][data-okayu-team-page="pokemon"] .teameditor:has(.set-list) > .team-pad:not(.set-list) {display: none}
+
+[data-okayu-editor] .team-focus-editor:has(.set-searchresults) > div:first-child > .team-pad {display: none}
+[data-okayu-editor] .team-focus-editor:has(.set-searchresults) {
+ background: color-mix(in srgb,var(--okayu-theme-banner) 28%,white) !important;
+}
+[data-okayu-editor] .okayu-picker-context {
+ margin: 8px 12px;
+ padding: 8px 12px;
+ border-radius: 14px;
+ font-weight: 700;
+ background: white;
+ color: #17151a;
+ overflow-wrap: anywhere;
+}
+html[data-okayu-teambuilder] body .ps-room[data-okayu-editor] .set-searchresults .result a {
+ box-sizing: border-box;
+ display: flex;
+ align-items: center;
+ gap: 4px 10px;
+ padding: 7px 10px;
+ margin-bottom: 4px;
+ border: 1px solid #17151a;
+ border-radius: 18px;
+ background: #fff !important;
+ color: #17151a !important;
+}
+html[data-okayu-teambuilder] body .ps-room[data-okayu-editor] .set-searchresults .result a:is(.cur,[aria-selected="true"],:focus-visible) {
+ background: #17151a !important;
+ color: white !important;
+}
+html[data-okayu-teambuilder] body .ps-room[data-okayu-editor] .set-searchresults .result a :is(.col,em) {
+ color: inherit !important;
+ position: static !important;
+ height: auto;
+ line-height: 1.25;
+}
+[data-okayu-editor] .set-searchresults .result a :is(.movedesccol,.itemdesccol,.abilitydesccol) {flex-basis: 100%}
+[data-okayu-editor] .team-focus-editor > div:first-child {overflow-x: hidden !important}
+[data-okayu-editor][data-okayu-team-page="pokemon"]:not([data-okayu-set-actions]) .set-list .set-form > div:first-child {display: none}
+[data-okayu-editor] .okayu-editor-roster {
+ flex-wrap: nowrap;
+ overflow-x: auto;
+ scrollbar-width: none;
+ padding: 2px;
+}
+[data-okayu-editor] .okayu-editor-roster > button {flex: none}
+[data-okayu-editor] .okayu-editor-actions {gap: 5px}
+[data-okayu-editor] .okayu-editor-actions > button {padding-inline: 10px}
+[data-okayu-editor] .okayu-training[open] {
+ height: min(96dvh, 540px);
+ grid-template-rows: auto auto auto minmax(0,1fr) auto auto;
+ overflow: hidden;
+}
+[data-okayu-editor] .okayu-training-grid {overflow: auto; min-height: 0; overscroll-behavior: contain}
+[data-okayu-editor] .okayu-training > .button {align-self: start}
+@media (max-height: 390px) {
+ [data-okayu-editor] .okayu-training[open] {padding: 8px; row-gap: 3px}
+ [data-okayu-editor] .okayu-training :is(footer,.okayu-training-presets) .button {min-height: 40px}
+ [data-okayu-editor] .okayu-training-grid {row-gap: 2px}
+}
+
+/* Each tab owns its controls. Native forms remain mounted for their handlers. */
+[data-okayu-editor] .set-form > div:first-child {display: none !important}
+[data-okayu-editor][data-okayu-team-tab="actions"] .set-list .set-form[data-okayu-selected] > div:first-child {
+ display: flex !important;
+ flex-wrap: wrap;
+ gap: 10px;
+}
+[data-okayu-editor][data-okayu-team-tab="actions"] .set-list .set-form > :is(table,.set-nickname),
+[data-okayu-editor][data-okayu-team-tab="actions"] .set-list > p,
+[data-okayu-editor][data-okayu-team-page="team"] .set-list .set-form,
+[data-okayu-editor][data-okayu-team-tab="moves"] .set-list .set-pokemon,
+[data-okayu-editor][data-okayu-team-page="pokemon"] .set-list > p:has([name="addpokemon"]),
+[data-okayu-editor]:has(.set-details-form) .team-focus-editor > div:first-child > .team-pad,
+[data-okayu-editor] .set-details-form .pad > p:has(input[name="nickname"]) {
+ display: none !important;
+}
+[data-okayu-editor] .set-details-form {
+ box-sizing: border-box;
+ height: calc(100% - 56px);
+ min-height: 0;
+ overflow: hidden;
+}
+[data-okayu-editor]:has(.set-details-form) .team-focus-editor {
+ display: grid;
+ grid-template-rows: auto minmax(0,1fr);
+ overflow: hidden;
+}
+[data-okayu-editor]:has(.set-details-form) .set-details-form {height: 100%}
+[data-okayu-editor] .set-details-form > .pad {
+ display: grid;
+ grid-template-columns: repeat(3,minmax(0,1fr));
+ align-content: start;
+ gap: 8px 12px;
+ padding: 10px 14px;
+}
+[data-okayu-editor] .set-details-form > .pad > p {margin: 0; min-width: 0}
+[data-okayu-editor] .set-details-form :is(.label,.labeled) {position: static; min-width: 0}
+[data-okayu-editor] .set-details-form input[name="level"] {width: 100% !important}
+[data-okayu-editor] .set-details-form p:has(input[name="level"]) > small {display: block; margin-top: 4px}
+[data-okayu-editor] .set-details-form .labeled {display: flex; flex-wrap: wrap; gap: 4px}
+[data-okayu-editor] > .okayu-editor-preview {overflow: hidden}
+[data-okayu-editor][data-okayu-team-tab="moves"] .set-list .set-moves {grid-column: 1 / -1}
+[data-okayu-editor][data-okayu-team-page="pokemon"][data-okayu-team-tab="general"] .set-list .set-form {margin: 0}
+[data-okayu-editor][data-okayu-team-tab="stats"] .okayu-training[open] {
+ position: static;
+ grid-area: 3 / 1 / 4 / -1;
+ width: calc(100% - 24px);
+ height: calc(100% - 12px);
+ max-height: none;
+ margin: 0 12px 12px;
+ z-index: 2;
+}
+[data-okayu-editor][data-okayu-team-tab="stats"]:has(.okayu-training[open]) > :is(.teameditor,.okayu-editor-preview) {
+ visibility: hidden;
+}
+[data-okayu-editor][data-okayu-team-tab="stats"] .okayu-training h2 {font-size: 18px}
+[data-okayu-editor][data-okayu-team-tab="stats"] .okayu-training-grid :is(input,button) {min-height: 28px}
+[data-okayu-editor][data-okayu-team-tab="stats"] .okayu-training :is(footer,.okayu-training-presets) .button {min-height: 34px}
+[data-okayu-editor] > .teameditor {overflow: hidden}
+[data-okayu-editor]:has(:is(.teameditor-text,.set-import-form)) > .teameditor {overflow: auto}
+
+/* Details uses the same themed diagonal as the team editor. */
+[data-okayu-editor] .team-focus-editor:has(.set-details-form),
+[data-okayu-editor] .set-details-form {
+ background: linear-gradient(112deg, var(--okayu-theme-banner) 33%,
+  color-mix(in srgb,var(--okayu-theme-banner) 75%,#17151a) 33% 37%, #fff 37%) !important;
+}
+[data-okayu-editor] .set-details-form .resultheader {
+ background: #17151a !important;
+ border: 0 !important;
+ color: white !important;
+ padding: 5px 16px;
+}
+[data-okayu-editor] .set-details-form .resultheader h3 {color: inherit !important; margin: 0}
+[data-okayu-editor] .set-details-form > .pad {
+ grid-template-columns: repeat(3,minmax(0,1fr));
+ gap: clamp(6px, 2dvh, 14px);
+ padding: clamp(8px, 2.5dvh, 20px);
+}
+[data-okayu-editor] .set-details-form > .pad > p {
+ box-sizing: border-box;
+ border-radius: 16px;
+ padding: 7px 10px;
+ background: white;
+ color: #17151a;
+ border: 1px solid #17151a;
+ box-shadow: 0 2px 5px #17151a25;
+}
+[data-okayu-editor] .set-details-form > .pad > p:has(input[name="gender"]) {grid-column: span 2}
+[data-okayu-editor] .set-details-form .label {
+ display: block;
+ margin: 0;
+ color: #17151a !important;
+ font-weight: 700;
+}
+[data-okayu-editor] .set-details-form .label > :is(select,input,.showdown-pro-number-control),
+[data-okayu-editor] .set-details-form .labeled {margin-top: 4px}
+html:root.showdown-new-client[data-okayu-teambuilder] body .ps-room[data-okayu-editor] .set-details-form .showdown-pro-number-control {
+ display: block !important;
+ position: static !important;
+ width: min(100%, 90px);
+ height: auto !important;
+}
+html:root.showdown-new-client[data-okayu-teambuilder] body .ps-room[data-okayu-editor] .set-details-form .showdown-pro-number-stepper {display: none !important}
+html[data-okayu-teambuilder] [data-okayu-editor] .set-details-form :is(input[type="number"],select) {
+ position: static !important;
+ display: block;
+ box-sizing: border-box;
+ min-height: 34px !important;
+ height: 34px !important;
+ max-width: 100%;
+ padding: 0 8px !important;
+ background: white !important;
+ color: #17151a !important;
+ border: 1px solid #17151a !important;
+}
+[data-okayu-editor] .set-details-form p > small {font-size: 11px; line-height: 1.2}
+[data-okayu-editor] .set-details-form .labeled > label {
+ display: inline-flex;
+ align-items: center;
+ min-height: 30px;
+ gap: 4px;
+ margin: 0;
+ padding: 0 7px;
+ background: white;
+ color: #17151a;
+ border: 1px solid #17151a;
+ border-radius: 999px;
+}
+[data-okayu-editor] .set-details-form .labeled > label:has(input:checked) {
+ background: #17151a;
+ color: white;
+}
+@media (max-height: 390px) {
+ [data-okayu-editor] .set-details-form .resultheader {padding-block: 0}
+ [data-okayu-editor] .set-details-form > .pad {padding-block: 6px; row-gap: 6px}
+ [data-okayu-editor] .set-details-form > .pad > p {padding-block: 5px}
+}

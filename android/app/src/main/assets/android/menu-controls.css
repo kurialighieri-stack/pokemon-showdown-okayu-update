@@ -1,0 +1,208 @@
+/* Native Android menu controls retain their original input and event handlers. */
+:root {
+ --menu-ink:#101014;
+ --menu-edge:color-mix(in srgb,var(--okayu-theme-banner,#78658a) 32%,white);
+ --menu-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23101014' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ --menu-chevron-selected:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ --menu-control-height:32px;
+ --menu-switch-width:42px;
+ --menu-switch-height:24px;
+ --menu-switch-inset:3px;
+}
+@media (min-width:1000px) {
+ :root {
+  --menu-control-height:42px;
+  --menu-switch-width:54px;
+  --menu-switch-height:30px;
+ }
+ #okayu-panel[data-page=options] {
+  --menu-control-height:72px;
+  --menu-switch-width:75px;
+  --menu-switch-height:42px;
+  --menu-switch-inset:6px;
+ }
+}
+#okayu-panel[data-page=options] {--menu-option-select-height: max(48px,var(--menu-control-height))}
+
+:is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) :is(
+ select:not([multiple]):not([size]),button.select,button[data-href$="formatdropdown"],button[data-href$="teamdropdown"]
+):not([hidden]) {
+ appearance:none;
+ box-sizing:border-box;
+ max-width:100%;
+ min-height:var(--menu-option-select-height,var(--menu-control-height));
+ padding-inline:.8em 2.2em!important;
+ border:1px solid var(--menu-edge)!important;
+ border-radius:999px!important;
+ background:#fff var(--menu-chevron) no-repeat right .8em center / .9em!important;
+ color:var(--menu-ink)!important;
+ box-shadow:0 2px 5px #17142216!important;
+ text-shadow:none!important;
+ cursor:pointer;
+}
+:is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) select:not([multiple]):not([size]) {text-overflow:ellipsis}
+:is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) :is(
+ button.select,button[data-href$="formatdropdown"],button[data-href$="teamdropdown"]
+)::after {content:none!important;display:none!important}
+:is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) :is(
+ button.select,button[data-href$="formatdropdown"],button[data-href$="teamdropdown"]
+)::before {content:none!important;display:none!important}
+:is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) :is(
+ select:not([multiple]):not([size]),button.select,button[data-href$="formatdropdown"],button[data-href$="teamdropdown"]
+):not(:disabled):is(:active,:focus-visible,:open,.cur,[data-okayu-expanded],[aria-expanded=true]) {
+ background:var(--menu-ink) var(--menu-chevron-selected) no-repeat right .8em center / .9em!important;
+ color:white!important;
+}
+:is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) :is(select,button.select):disabled {
+ opacity:.7;cursor:default;
+}
+html:root[data-okayu-home] body #room- form.menugroup .select {
+ padding-inline-end:2em!important;
+ background:#fff var(--menu-chevron) no-repeat right .65em center / .85em!important;
+}
+html:root[data-okayu-home] body #room- form.menugroup .select:not(:disabled):is(:active,:focus-visible,[data-okayu-expanded]) {
+ background:var(--menu-ink) var(--menu-chevron-selected) no-repeat right .65em center / .85em!important;
+ color:white!important;
+}
+html:root[data-okayu-home] body #room- form.menugroup .select[data-okayu-expanded] :is(.team,strong) {
+ color:inherit!important;
+}
+
+:is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) :is(input[type=checkbox]:not(.battle-controls *),label.megaevo > input[type=checkbox]) {
+ appearance:none!important;
+ position:relative;
+ display:inline-block;
+ box-sizing:border-box;
+ width:var(--menu-switch-width)!important;
+ height:var(--menu-switch-height)!important;
+ min-height:0!important;
+ flex:0 0 var(--menu-switch-width);
+ margin:0 .35em;
+ border:0!important;
+ border-radius:999px!important;
+ color:white;
+ background:#727179!important;
+ box-shadow:none!important;
+ vertical-align:middle;
+ cursor:pointer;
+}
+:is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) :is(input[type=checkbox]:not(.battle-controls *),label.megaevo > input[type=checkbox])::before {
+ content:none!important;
+}
+:is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) :is(input[type=checkbox]:not(.battle-controls *),label.megaevo > input[type=checkbox])::after {
+ content:""!important;
+ position:absolute;
+ inset:var(--menu-switch-inset) auto auto var(--menu-switch-inset);
+ width:calc(var(--menu-switch-height) - 2 * var(--menu-switch-inset));
+ height:calc(var(--menu-switch-height) - 2 * var(--menu-switch-inset));
+ border:0!important;transform:none!important;
+ border-radius:50%;
+ background:white;
+ pointer-events:none;
+}
+:is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) :is(input[type=checkbox]:not(.battle-controls *),label.megaevo > input[type=checkbox]):checked {
+ background:var(--menu-ink)!important;
+}
+:is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) :is(input[type=checkbox]:not(.battle-controls *),label.megaevo > input[type=checkbox]):checked::after {
+ inset-inline-start:calc(var(--menu-switch-width) - var(--menu-switch-height) + var(--menu-switch-inset));
+}
+:is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) input[type=checkbox]:disabled {
+ opacity:.5;cursor:default;
+}
+:is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) :is(
+ input[type=checkbox],select,button.select,button[data-href$="dropdown"]
+):focus-visible {
+ outline:2px solid #176aa5!important;
+ outline-offset:2px;
+}
+
+html body .ps-popup[data-okayu-room-popup] label.checkbox:has(>input[type=checkbox]) {
+ display:flow-root;
+ box-sizing:border-box;
+ padding:.32em .65em;
+ min-height:var(--menu-control-height);
+ border:1px solid var(--menu-edge);
+ border-radius:14px;
+ background:white;
+ line-height:1.45;
+ cursor:pointer;
+}
+html:root body :is(#ps-frame,.ps-frame) .ps-popup[data-okayu-room-popup] label.checkbox > input[type=checkbox] {
+ float:inline-end;
+ margin:0 0 0 .7em;
+}
+html body .ps-popup[data-okayu-room-popup] p:has(>label.checkbox>input[type=checkbox]) {margin:.3em 0}
+html body .ps-popup[data-okayu-room-popup] label.optlabel > select {margin-block:.12em}
+html body .okayu-plus-option:has(>input[type=checkbox]) {cursor:pointer}
+#preview .field > input[type=checkbox] {justify-self:end}
+
+html:root body :is(#room-formatdropdown,#room-teamdropdown) :is(button.option,button.team,button.button) {
+ border:1px solid var(--menu-edge)!important;
+ border-radius:999px!important;
+ background:white!important;
+ color:var(--menu-ink)!important;
+ box-shadow:0 2px 4px #17142212!important;
+ text-shadow:none!important;
+}
+html:root body :is(#room-formatdropdown,#room-teamdropdown) :is(button.option,button.team,button.button):is(
+ .cur,.disabled,[aria-selected=true],[aria-pressed=true],:focus-visible,:active
+) {
+ background:var(--menu-ink)!important;
+ color:white!important;
+}
+
+/* Keyboard and controller focus stay visible even on an already selected pill. */
+:is(html:root body :is(#ps-frame,.ps-frame,#okayu-plus-options),#preview) :is(
+ button.pill,button.tab,button.okayu-home-control,button.okayu-room-action,
+ .manager-filters button.folder,.manager-navigation button
+):not(:disabled):is([aria-pressed=true],[aria-current=page],.current,:active,:focus-visible) {
+ background:var(--menu-ink)!important;
+ color:white!important;
+}
+:is(html:root body :is(#ps-frame,.ps-frame,#okayu-plus-options),#preview) :is(
+ button.pill,button.tab,button.okayu-home-control,button.okayu-room-action,
+ .manager-filters button.folder,.manager-navigation button,
+ #room-formatdropdown .option,#room-teamdropdown .team
+):focus-visible {
+ outline:2px solid #176aa5!important;
+ outline-offset:2px;
+}
+:is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) select:not([multiple]) option {
+ background:white!important;
+ color:var(--menu-ink)!important;
+}
+:is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) select:not([multiple]) option:checked {
+ background:var(--menu-ink)!important;
+ color:white!important;
+}
+
+@supports (appearance:base-select) {
+ :is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) select:not([multiple]):not([size]),
+ :is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) select:not([multiple]):not([size])::picker(select) {
+  appearance:base-select!important;
+ }
+ :is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) select:not([multiple]):not([size])::picker-icon {
+  content:none!important;display:none!important;
+ }
+ :is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) select:not([multiple]):not([size])::picker(select) {
+  padding:4px;
+  background:white!important;
+  color:var(--menu-ink)!important;
+  border:1px solid var(--menu-edge)!important;
+  border-radius:16px!important;
+  max-width:calc(100vw - 16px);
+  max-height:min(320px,60dvh)!important;
+  overflow:auto;
+ }
+ :is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) select:not([multiple]):not([size]) option {
+  border-radius:999px;
+  padding:.4em .7em;
+  white-space:normal;
+ }
+ :is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) select:not([multiple]):not([size]) option:is(:focus-visible,:active) {
+  background:var(--menu-ink)!important;color:white!important;
+ }
+ :is(html:root body :is(#ps-frame,.ps-frame,#okayu-panel,#okayu-plus-options),#preview) select:not([multiple]):not([size]) option::checkmark {
+  color:inherit!important;
+ }
+}

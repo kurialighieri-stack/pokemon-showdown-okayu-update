@@ -1,0 +1,290 @@
+/* Shared presentation for Android's native directories, rooms and dialogs. */
+html body :is(.ps-room[data-okayu-room-surface],.ps-popup[data-okayu-room-popup]) {
+ --room-ink:var(--okayu-theme-ink,#211d2c);
+ --room-tint:var(--okayu-theme-paper,#eee8f3);
+ --room-banner:var(--okayu-theme-banner,#8d709f);
+ --room-banner-text:var(--okayu-theme-banner-text,#fff);
+ --room-edge:color-mix(in srgb,var(--room-banner) 24%,white);
+ --room-stripe:color-mix(in srgb,var(--room-banner) 68%,var(--room-ink));
+ --room-gutter:clamp(10px,2vw,25px);
+ --room-gap:clamp(6px,1.3dvh,14px);
+ --room-control:clamp(32px,7.3dvh,48px);
+ --room-header-height:clamp(43px,9dvh,72px);
+ --room-paper:color-mix(in srgb,var(--room-tint) 56%,white);
+ color:var(--room-ink)!important;
+ background:var(--room-paper)!important;
+ box-sizing:border-box;
+ scrollbar-width:thin;scrollbar-color:var(--room-edge) transparent;
+}
+html[data-okayu-room-active] #header {
+ background:linear-gradient(110deg,var(--pro-color-raised),var(--okayu-theme-ink))!important;
+}
+html body .ps-room[data-okayu-room-surface]:not([data-okayu-room-surface=chat]) {
+ background:linear-gradient(120deg,var(--room-tint),var(--room-paper) 70%)!important;
+ font-size:clamp(13px,2.65dvh,22px);
+}
+.okayu-room-head {
+ position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;
+ min-height:var(--room-header-height);min-width:0;gap:var(--room-gap);
+ padding:5px var(--room-gutter);
+ background:linear-gradient(108deg,var(--room-banner) 63%,var(--room-stripe) 63% 69%,var(--room-ink) 69%);
+ color:var(--room-banner-text);box-shadow:0 3px 8px #20142429;
+}
+.okayu-room-title {display:flex;align-items:center;gap:.55em;min-width:0}
+.okayu-room-title>div {min-width:0}
+.okayu-room-heading,.okayu-room-title p {
+ margin:0;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+html body .okayu-room-head .okayu-room-heading {
+ color:inherit!important;margin:0!important;text-shadow:none!important;
+ font:800 clamp(17px,4.1dvh,35px)/1.08 system-ui,sans-serif;
+}
+.okayu-room-title p {font-size:.82em;margin-top:2px}
+.okayu-room-head .menu-icon {
+ flex:none;width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:1.8;
+ stroke-linejoin:round;stroke-linecap:round;
+}
+.okayu-room-title>.menu-icon {width:clamp(22px,4.8dvh,36px);height:clamp(22px,4.8dvh,36px)}
+.okayu-room-action {
+ display:inline-flex;align-items:center;gap:.35em;flex:none;min-height:var(--room-control);
+ border:1px solid var(--room-edge);border-radius:999px;background:#fff;color:var(--room-ink);
+ font:650 .9em/1.2 system-ui,sans-serif;padding:3px .7em;cursor:pointer;
+}
+html body :is(.ps-room[data-okayu-room-surface],.ps-popup[data-okayu-room-popup]) :is(
+ button.button,a.button,input.button,button.select,select.select,.textbox
+) {
+ color:var(--room-ink)!important;
+ background-color:#fff!important;background-image:none!important;text-shadow:none!important;
+ border:1px solid var(--room-edge)!important;border-radius:12px!important;
+ box-shadow:none!important;min-height:var(--room-control);max-width:100%;
+}
+html body :is(.ps-room[data-okayu-room-surface],.ps-popup[data-okayu-room-popup]) :is(
+ button[type=submit],.button.cur,.blocklink.cur,.select.cur
+) {
+ background:var(--room-ink)!important;color:white!important;border-color:var(--room-stripe)!important;
+}
+html body :is(.ps-room[data-okayu-room-surface],.ps-popup[data-okayu-room-popup]) :is(button,input,select,a,textarea):focus-visible {
+ outline:2px solid #1674ad!important;outline-offset:2px;
+}
+html body :is(.ps-room[data-okayu-room-surface],.ps-popup[data-okayu-room-popup]) :is(.label,.optlabel,.checkbox) {
+ color:var(--room-ink)!important;text-shadow:none!important;
+}
+html body .ps-room[data-okayu-room-surface]:not([data-okayu-room-surface=chat]) > :is(.pad,.page-html-container,.ladder) {
+ max-width:1250px;min-width:0;margin:0 auto;padding:var(--room-gap) var(--room-gutter)!important;
+}
+html body .ps-room[data-okayu-room-surface] :is(.roomlist,.ladder,.page-html-container) {min-width:0}
+html body .ps-room[data-okayu-room-surface] .blocklink {
+ border:1px solid var(--room-edge)!important;border-left:4px solid var(--room-banner)!important;
+ border-radius:12px!important;background:#fff!important;color:var(--room-ink)!important;
+ text-shadow:none!important;box-shadow:0 2px 5px #2b20300d!important;
+ margin:0 0 5px!important;padding:7px 10px!important;min-width:0;overflow-wrap:anywhere;
+}
+html body .ps-room[data-okayu-room-surface] .blocklink.cur {background:var(--room-ink)!important;color:white!important}
+html body .ps-room[data-okayu-room-surface] .blocklink :is(strong,small,em) {color:inherit!important}
+html body .ps-room[data-okayu-room-surface] .blocklink small {opacity:.85}
+html body .ps-room[data-okayu-room-surface=directory] .roomlist {
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));
+ gap:var(--room-gap);align-items:start;margin:0 0 var(--room-gap)!important;
+}
+html body .ps-room[data-okayu-room-surface=directory] .roomlist>h2 {grid-column:1/-1}
+html body .ps-room[data-okayu-room-surface] :is(.roomlist>h2,.ladder>h2,.page-html-container h2) {
+ color:var(--room-ink)!important;margin:.45em 0 .15em;font-weight:790;text-shadow:none!important;
+}
+html body .ps-room[data-okayu-room-surface=directory] .roomcounters,
+html body .ps-room[data-okayu-room-surface=battle-list] .roomlist {
+ background:color-mix(in srgb,var(--room-tint) 35%,white);
+ border:1px solid var(--room-edge);border-radius:16px;padding:var(--room-gap);
+}
+html body .ps-room[data-okayu-room-surface=battle-list] .roomlist {
+ max-width:none!important;
+}
+html body .ps-room[data-okayu-room-surface=battle-list] > .pad > [name=closeRoom] {
+ margin-right:var(--room-gap);
+}
+html body .ps-room[data-okayu-room-surface]:has(> .page-html-container .folderpane) {
+ flex-wrap:wrap;align-content:start;
+}
+html body .ps-room[data-okayu-room-surface]:has(> .page-html-container .folderpane) > .okayu-room-head {
+ flex:0 0 100%;box-sizing:border-box;height:var(--room-header-height);
+}
+html body .ps-room[data-okayu-room-surface] .page-html-container > div > :is(.folderpane,.teampane) {
+ height:calc(100% - var(--room-header-height));box-sizing:border-box;
+}
+html body .ps-room[data-okayu-room-surface] .page-html-container > div > .folderpane {
+ flex:0 0 clamp(145px,26%,245px);
+}
+html body .ps-room[data-okayu-room-surface=battle-list] .roomlist:has(> form.search) {
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ align-items:end;gap:var(--room-gap);
+}
+html body .ps-room[data-okayu-room-surface=battle-list] .roomlist:has(> form.search) > :is(:first-child,.list) {
+ grid-column:1/-1;
+}
+html body .ps-room[data-okayu-room-surface=battle-list] .roomlist > :is(p,form.search) {margin:0}
+html body .ps-room[data-okayu-room-surface=battle-list] .roomlist .list {
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:var(--room-gap);
+}
+html body .ps-room[data-okayu-room-surface=battle-list] .roomlist .list>p {grid-column:1/-1}
+html body .ps-room[data-okayu-room-surface=battle-list] .roomlist .list .blocklink {display:block}
+html body .ps-room:is([data-okayu-room-surface=rank],[data-okayu-room-surface=event],
+ [data-okayu-room-surface=social],[data-okayu-room-surface=library]) :is(.page-html-container,.ladder) {
+ overflow:auto;background:color-mix(in srgb,var(--room-tint) 30%,white);border-radius:14px;
+}
+html body .ps-room[data-okayu-room-surface] :is(.ladder table,.page-html-container table) {
+ border-spacing:0;background:#fff;color:var(--room-ink);border:1px solid var(--room-edge);
+ border-radius:12px;width:100%;
+}
+html body .ps-room[data-okayu-room-surface] :is(.ladder table,.page-html-container table) th {
+ background:var(--room-ink);color:white;text-align:left;
+}
+html body .ps-room[data-okayu-room-surface] :is(.ladder table,.page-html-container table) :is(th,td) {
+ padding:6px 9px;border-color:var(--room-edge);
+}
+html body .ps-room[data-okayu-room-surface] :is(.ladder table,.page-html-container table) tr:nth-child(even) td {
+ background:var(--room-paper);
+}
+html body .ps-room[data-okayu-room-surface=library] :is(.commandlist,details) {
+ margin-bottom:var(--room-gap);border:1px solid var(--room-edge);border-radius:12px;
+ background:white;padding:.5em .75em;color:var(--room-ink);
+}
+html body .ps-room[data-okayu-room-surface=chat] .chat-log {
+ background:var(--room-paper)!important;color:var(--room-ink)!important;
+}
+html body .ps-room[data-okayu-room-surface=chat] .chat-log-add {
+ background:var(--room-tint)!important;border-top:1px solid var(--room-edge)!important;
+}
+html body .ps-room[data-okayu-room-surface=chat] .chatbox textarea {
+ background:white!important;color:var(--room-ink)!important;border:1px solid var(--room-edge)!important;border-radius:10px;
+}
+html body .ps-room[data-okayu-room-surface=chat] .userlist {
+ background:color-mix(in srgb,var(--room-tint) 80%,white)!important;color:var(--room-ink)!important;
+ border-right:1px solid var(--room-edge)!important;
+}
+html body .ps-room[data-okayu-room-surface=chat] .userlist-count {
+ background:var(--room-banner)!important;color:var(--room-banner-text)!important;
+}
+html body .ps-room[data-okayu-room-surface=chat] .userlist li button {
+ color:var(--room-ink)!important;text-shadow:none!important;
+}
+html body .ps-room[data-okayu-room-surface=chat] .chatbox .username {color:var(--room-ink)!important}
+html body .ps-popup[data-okayu-room-popup] {
+ border:1px solid var(--room-edge)!important;border-radius:15px!important;
+ box-shadow:0 5px 20px #21162c45!important;padding:0 0 5px!important;
+ max-width:calc(100vw - 12px)!important;max-height:calc(100dvh - 14px)!important;
+ overflow:auto!important;
+}
+html body .ps-popup[data-okayu-room-popup=plain] {padding:5px 9px!important}
+html body .ps-popup[data-okayu-room-popup] .okayu-room-head {
+ min-height:38px;padding:4px 8px;
+}
+html body .ps-popup[data-okayu-room-popup] .okayu-room-heading {font-size:clamp(14px,3.3dvh,23px)}
+html body .ps-popup[data-okayu-room-popup] .okayu-room-title>.menu-icon {width:20px;height:20px}
+html body .ps-popup[data-okayu-room-popup] .okayu-room-head .okayu-room-action {min-height:27px}
+html body .ps-popup[data-okayu-room-popup] > :is(.pad,.form) {padding:8px 12px!important}
+html body .ps-popup[data-okayu-room-popup] .buttonbar {display:flex;flex-wrap:wrap;gap:5px}
+html body .ps-popup[data-okayu-room-popup] input:is([type=checkbox],[type=radio],[type=range]) {accent-color:var(--room-stripe)}
+@media (max-width:720px) {
+ html body .ps-room[data-okayu-room-surface] .roomlist .blocklink {padding:5px 7px!important}
+ html body .ps-room[data-okayu-room-surface] :is(.ladder table,.page-html-container table) :is(th,td) {padding:5px 6px}
+}
+html body :is(.ps-room[data-okayu-room-surface],.ps-popup[data-okayu-room-popup]) {
+ --pro-color-bg:var(--room-paper);
+ --pro-color-panel:#fff;
+ --pro-color-raised:var(--room-tint);
+ --pro-color-border:var(--room-edge);
+ --pro-color-text:var(--room-ink);
+ --pro-color-muted:var(--room-ink);
+ --pro-color-accent:color-mix(in srgb,var(--room-banner) 38%,var(--room-ink));
+ --pro-color-ink:var(--room-ink);
+ --pro-color-shadow:transparent;
+ color-scheme:light;
+}
+html:root.dark body :is(#room-ladder,[id^="room-ladder-"]) .ladder > ul button[name="selectFormat"].button {
+ background:white!important;color:var(--room-ink)!important;text-shadow:none!important;
+ border:1px solid var(--room-edge)!important;border-left:3px solid var(--room-banner)!important;
+ box-shadow:0 2px 5px #2b203016!important;border-radius:12px!important;
+}
+html:root.dark body :is(#room-ladder,[id^="room-ladder-"]) .ladder > ul button[name="selectFormat"].button:is(:hover,:focus-visible) {
+ background:var(--room-tint)!important;
+}
+html body .ps-room[data-okayu-room-surface] :is(.roomlist,.page-html-container,.ladder) :is(h1,h2,h3,h4) {
+ color:var(--room-ink)!important;text-shadow:none!important;
+}
+html body #okayu-plus-options {
+ position:fixed;inset:0;margin:auto;width:min(92vw,650px);height:max-content;
+ max-height:90dvh!important;
+}
+#okayu-plus-options::backdrop {background:#150e1ac2}
+.okayu-plus-options-list {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--room-gap);padding:var(--room-gap);
+}
+.okayu-plus-option {
+ display:flex;justify-content:space-between;align-items:center;gap:.55em;
+ padding:.45em .65em;min-height:var(--room-control);font-size:clamp(12px,2.65dvh,17px);
+ background:white;border:1px solid var(--room-edge);border-radius:12px;
+}
+.okayu-plus-option :is(select,input) {max-width:55%;font:inherit}
+.okayu-plus-option input[type=number] {width:4em}
+.okayu-plus-options-status {margin:0 var(--room-gap);min-height:1.2em;font-size:.85em}
+@media (max-width:680px){
+ .okayu-plus-options-list {gap:5px}
+ .okayu-plus-option {flex-wrap:wrap}
+ .okayu-plus-option :is(select,input) {max-width:100%}
+}
+
+.okayu-window-footer {
+ --window-footer-height:clamp(38px,7.5dvh,64px);
+ box-sizing:border-box;min-height:var(--window-footer-height);
+ display:flex;align-items:center;justify-content:flex-end;
+ padding:3px var(--room-gutter,12px);background:#101014;color:white;
+}
+.okayu-window-footer[hidden] {display:none!important}
+.okayu-window-footer .okayu-room-action {
+ background:transparent!important;color:white!important;border:1px solid transparent!important;
+}
+.okayu-window-footer .okayu-room-action:is(:active,:focus-visible) {
+ background:#101014!important;color:white!important;border-color:white!important;
+}
+.okayu-window-footer .menu-icon {
+ width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;
+ stroke-linecap:round;stroke-linejoin:round;
+}
+html body :is(.ps-room[data-okayu-room-surface],.ps-popup[data-okayu-room-popup]) {
+ --window-footer-height:clamp(38px,7.5dvh,64px);
+}
+html body :is(.ps-room[data-okayu-room-surface],.ps-popup[data-okayu-room-popup]) > .okayu-window-footer {
+ position:sticky;bottom:0;z-index:5;flex:0 0 100%;clear:both;
+}
+html body .ps-room[data-okayu-room-surface]:not([data-okayu-room-surface=chat]) {
+ padding-bottom:var(--window-footer-height)!important;
+ scroll-padding-bottom:var(--window-footer-height);
+}
+html body .ps-room[data-okayu-room-surface]:not([data-okayu-room-surface=chat]) > .okayu-window-footer {
+ position:fixed;inset:auto 0 0;
+}
+html body .ps-room[data-okayu-room-surface] .page-html-container > div > :is(.folderpane,.teampane) {
+ height:calc(100% - var(--room-header-height) - var(--window-footer-height));box-sizing:border-box;
+}
+html body .ps-room[data-okayu-room-surface=chat] > .okayu-window-footer {
+ position:absolute;inset:auto 0 0;
+}
+html body .ps-room[data-okayu-room-surface=chat] :is(.chat-log,.chat-log-add,.userlist) {
+ margin-bottom:var(--window-footer-height);
+}
+html body .ps-popup[data-okayu-room-popup] > .okayu-window-footer {margin-bottom:-5px}
+html body .ps-popup[data-okayu-room-popup=plain] > .okayu-window-footer {margin-inline:-9px}
+/* On the compact Android layout Showdown offsets modal content from the top.
+   Center the bounded popup so both sticky controls are within the safe viewport. */
+html:not(.okayu-battle) body .ps-overlay > .ps-popup[data-okayu-room-popup]:not(#room-formatdropdown) {
+ position:fixed!important;inset:auto!important;left:50%!important;top:50%!important;
+ transform:translate(-50%,-50%)!important;margin:0!important;
+ max-height:calc(100dvh - 14px)!important;
+}
+
+/* The editor is mounted outside Showdown's frame. Its native modal must sit above it. */
+html body:has([data-okayu-live-team]) .ps-overlay {z-index:1000!important}
+html body .ps-popup[data-okayu-validation-result] > form.pad > p:first-child {
+ margin:4px 0;padding:12px;border:1px solid var(--room-edge);
+ border-radius:12px;background:white;font-size:clamp(14px,3.2dvh,20px);line-height:1.45;
+}
+html body .ps-popup[data-okayu-validation-result] > form.pad .buttonbar {display:none}
