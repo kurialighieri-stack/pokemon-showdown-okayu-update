@@ -101,7 +101,10 @@ IVs: 0 Atk
   const room=await until(()=>offline()?.request?.requestType==='team'&&offline(),'Saved-team doubles did not reach preview');
   assert(room.request.side.pokemon.length===6,'Aquamarine lost members');
   assert((room.request.side.pokemon[0].details||'').includes('Manaphy'),'Wrong fielded team');
-  PS.send('/choose team 123456',room.id);
+  for(let i=1;i<=room.request.side.pokemon.length&&!room.choices.isDone()&&room.request.requestType==='team';i++){
+   const lead=await until(()=>document.querySelector('.okayu-active-battle .switchmenu [data-cmd="/switch '+i+'"]'),'Lead button missing');
+   lead.click();
+  }
   await until(()=>room.request?.active?.length===2,'Doubles did not reach move selection');
   await until(()=>document.documentElement.dataset.okayuMenu==='main','Native combat menu did not mount');
   const roomImages=()=>[...document.getElementById('room-'+room.id)?.querySelectorAll('.battle img') || []];

@@ -42,7 +42,22 @@ html body #okayu-plus-options[open] {
 }
 #okayu-plus-options .okayu-plus-options-list {min-height:0;align-content:start;overflow:auto}
 
-/* The HP lanes adapt horizontally to the action column. Their vertical rules stay in the battle HUD. */
+/* Reserve the widest action column in every phase, including while it is hidden. */
+.okayu-active-battle[data-okayu-moemon-field] {
+ --okayu-moemon-main-width:clamp(170px,23.8vw,255px);
+ --okayu-moemon-moves-width:clamp(214px,29.75vw,306px);
+ --okayu-moemon-rail-width:48px;
+}
+.okayu-active-battle[data-okayu-moemon-field] .innerbattle::before {
+ content:"";position:absolute;visibility:hidden;pointer-events:none;
+ width:max(calc(var(--okayu-moemon-main-width) + 12px),
+  calc(var(--okayu-moemon-moves-width) + 22px + var(--okayu-moemon-rail-width)));
+}
+html.okayu-battle[data-okayu-menu="moves"] body .ps-room.okayu-active-battle[data-okayu-moemon-field] .battle-controls {
+ width:var(--okayu-moemon-moves-width)!important;
+}
+
+/* The position overrides only translate the cards horizontally. */
 .okayu-active-battle[data-okayu-moemon-field] .phd-row.player pokemon-hp {
  translate:var(--okayu-moemon-card-x,0px) 0;
 }
@@ -55,13 +70,18 @@ html.okayu-battle body .okayu-active-battle[data-okayu-moemon-field] .phd-row.en
 html.okayu-battle body #okayu-choice-strip[data-okayu-moemon-compact] #okayu-choice-back {min-height:34px}
 
 @media (min-width:1000px) {
- html.okayu-battle[data-okayu-menu="moves"] body .ps-room.okayu-active-battle[data-okayu-moemon-field] .battle-controls {
-  width:clamp(125px,calc(100vw - 1104px),459px)!important;
+ .okayu-active-battle[data-okayu-moemon-field] {
+  --okayu-moemon-main-width:clamp(255px,35.7vw,382.5px);
+  --okayu-moemon-moves-width:clamp(125px,calc(100vw - 1104px),459px);
+  --okayu-moemon-rail-width:68px;
  }
 }
 
 
 @media (min-width:1000px) and (max-width:1150px) {
+ .okayu-active-battle[data-okayu-moemon-field] {
+  --okayu-moemon-main-width:clamp(150px,calc(100vw - 880px),270px);
+ }
  html.okayu-battle:has(.okayu-active-battle[data-okayu-moemon-field]) #okayu-combat-menu {
   width:clamp(150px,calc(100vw - 880px),270px);
  }
@@ -87,8 +107,21 @@ html.okayu-battle body #okayu-choice-strip[data-okayu-moemon-compact] #okayu-cho
 }
 
 @media (max-width:720px) {
- html.okayu-battle[data-okayu-menu="moves"] body .ps-room.okayu-active-battle[data-okayu-moemon-field][data-okayu-doubles="true"] .battle-controls {
-  width:clamp(124px,calc(100vw - 516px),214px)!important;
+ .okayu-active-battle[data-okayu-moemon-field] {--okayu-moemon-rail-width:23px}
+ .okayu-active-battle[data-okayu-moemon-field][data-okayu-doubles="true"] {
+  --okayu-moemon-main-width:128px;
+  --okayu-moemon-moves-width:clamp(124px,calc(100vw - 516px),214px);
+ }
+ html.okayu-battle:has(.okayu-active-battle[data-okayu-moemon-field][data-okayu-doubles="true"]) body #okayu-combat-menu {
+  width:128px;
+ }
+ html.okayu-battle body .ps-room.okayu-active-battle[data-okayu-moemon-field] .movemenu .megaevo-box {gap:4px}
+ .okayu-active-battle[data-okayu-moemon-field] .innerbattle::after {
+  content:"";position:absolute;visibility:hidden;pointer-events:none;
+  width:calc(var(--okayu-moemon-moves-width) + 22px + var(--okayu-moemon-rail-width));
+ }
+ .okayu-active-battle[data-okayu-moemon-field] .innerbattle::before {
+  width:max(calc(var(--okayu-moemon-main-width) + 12px),calc(var(--okayu-moemon-moves-width) + 16px));
  }
  html.okayu-battle[data-okayu-menu="moves"] body .ps-room.okayu-active-battle[data-okayu-moemon-field][data-okayu-doubles="true"] .movemenu button.movebutton {
   padding-right:52px!important;
@@ -97,13 +130,20 @@ html.okayu-battle body #okayu-choice-strip[data-okayu-moemon-compact] #okayu-cho
   width:46px!important;font-size:13px!important;
  }
  html.okayu-battle[data-okayu-menu="moves"] body .ps-room.okayu-active-battle[data-okayu-moemon-field][data-okayu-doubles="true"] .okayu-move-effect {
-  right:49px!important;
+  right:46px!important;
+ }
+ html.okayu-battle[data-okayu-menu="moves"] body .ps-room.okayu-active-battle[data-okayu-moemon-field][data-okayu-doubles="true"]
+ .movemenu button.movebutton:has(.okayu-battle-type-icon) .okayu-move-effect {
+  left:24px!important;
+ }
+ html.okayu-battle[data-okayu-menu="moves"] body .ps-room.okayu-active-battle[data-okayu-moemon-field][data-okayu-doubles="true"] .okayu-battle-type-icon {
+  left:10px;
  }
 }
 
 
 @media (min-width:721px) and (max-width:999px) {
- html.okayu-battle[data-okayu-menu="moves"] body .ps-room.okayu-active-battle[data-okayu-moemon-field][data-okayu-stacked-mechanics] .battle-controls {
-  width:clamp(155px,calc(100vw - 655px),234px)!important;
+ .okayu-active-battle[data-okayu-moemon-field] {
+  --okayu-moemon-moves-width:clamp(155px,calc(100vw - 675px),234px);
  }
 }

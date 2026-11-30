@@ -165,6 +165,9 @@ html.okayu-battle #tooltipwrapper:has(.tooltip-move,.tooltip-zmove,.tooltip-maxm
 html.okayu-battle #tooltipwrapper:has(.tooltip-move,.tooltip-zmove,.tooltip-maxmove) .tooltipinner {position:static!important;width:100%!important}
 html.okayu-battle #tooltipwrapper :is(.tooltip-move,.tooltip-zmove,.tooltip-maxmove) {position:relative!important;display:grid!important;grid-template-columns:minmax(110px,.65fr) minmax(140px,1.35fr);grid-template-rows:auto minmax(0,1fr) auto;width:100%!important;max-width:none!important;max-height:calc(100vh - var(--okayu-hud-bottom) - 100px * var(--okayu-scale))!important;box-sizing:border-box;overflow:hidden!important;background:#f6e8f1!important;color:#211d2c!important;border:0!important;border-radius:18px!important;box-shadow:0 2px 6px #0006!important;padding:0!important}
 html.okayu-battle [data-okayu-move-info] h2 {grid-column:1/-1;position:relative;min-height:40px;margin:0!important;padding:8px 82px 8px 12px!important;box-sizing:border-box;background:#16121d!important;color:#fff!important;font-size:16px!important;line-height:20px!important;border:0!important}
+html.okayu-battle .okayu-tooltip-move-badge {display:inline-flex;align-items:center;gap:.4em;margin-inline-end:.6em;font-size:.78em;white-space:nowrap}
+html.okayu-battle .okayu-tooltip-type-icon {width:1em;height:1em;object-fit:contain;vertical-align:middle}
+html.okayu-battle .okayu-tooltip-category-icon {width:1.7em;height:auto;image-rendering:pixelated}
 html.okayu-battle .okayu-tooltip-pp {position:absolute;right:12px;top:12px;font-size:18px;color:#fff!important}
 html.okayu-battle .okayu-move-stats,html.okayu-battle .okayu-move-description {padding:10px 12px;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;min-height:0;color:#211d2c!important}
 html.okayu-battle .okayu-move-stats {grid-column:1;grid-row:2;border-right:1px solid #cabbd0}

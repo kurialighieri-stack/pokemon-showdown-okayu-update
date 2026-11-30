@@ -56,7 +56,7 @@
   const offset=bar?bar.left-raw.left+bar.width/2-halfPanel:0;
   const boxAt=center=>({left:center-halfPanel-offset,right:center+halfPanel-offset,top:raw.top,bottom:raw.bottom});
   const translate=left=>(left-raw.left+previousX)/scale;
-  return {raw,halfPanel,offset,boxAt,translate};
+  return {raw,halfPanel,offset,boxAt,translate,center:raw.left-previousX+halfPanel+offset};
  }
 
  function rivalPlacements(sprite,panel,size,desired,field,obstacles,scale){
@@ -99,22 +99,21 @@
  }
 
  function dockMechanics(root){
-  if(document.documentElement.dataset.okayuMenu!=='moves')return [];
+  if(document.documentElement.dataset.okayuMenu!=='moves')return;
   const menu=root.querySelector('.movemenu');
   const rail=menu?.querySelector('.megaevo-box');
   const moves=[...(menu?.querySelectorAll('button.movebutton')||[])].map(button=>rect(button)).filter(Boolean);
-  const area=rect(menu);
-  if(!area||!moves.length)return [];
   const labels=rail?.querySelectorAll(':scope > label');
-  if(!labels?.length)return [area];
+  if(!moves.length||!labels?.length)return;
   const first=moves[0],last=moves.at(-1);
   const height=last.bottom-first.top;
-  const size=Math.min(innerWidth<=720?36:Math.max(48,Math.min(innerHeight*.07,68)),
+  const compact=innerWidth<=720&&root.hasAttribute('data-okayu-moemon-field');
+  const size=Math.min(compact?23:innerWidth<=720?36:Math.max(48,Math.min(innerHeight*.07,68)),
    Math.max(28,Math.floor((height-gap*(labels.length-1))/labels.length)));
   rail.style.setProperty('--okayu-mechanic-size',size+'px');
   rail.style.setProperty('--okayu-mechanics-right',innerWidth-first.left+gap+'px');
-  rail.style.setProperty('--okayu-mechanics-top',Math.max(first.top,(first.top+last.bottom-rail.offsetHeight)/2)+'px');
-  return [area,rect(rail)].filter(Boolean);
+  const top=compact?last.bottom-rail.offsetHeight:(first.top+last.bottom-rail.offsetHeight)/2;
+  rail.style.setProperty('--okayu-mechanics-top',Math.max(first.top,top)+'px');
  }
 
  function layoutMoemon(root,room,geometry,choiceStrip){
@@ -126,21 +125,24 @@
   const sprites=[...near,...far];
   const hasMoemon=sprites.some(sprite=>sprite.sp?.okayuMoemon);
   root.toggleAttribute('data-okayu-moemon-field',hasMoemon);
-  const manyMechanics=document.documentElement.dataset.okayuMenu==='moves'&&
-   root.querySelectorAll('.movemenu .megaevo-box > label').length>1;
-  root.toggleAttribute('data-okayu-stacked-mechanics',manyMechanics);
-  const moveControls=dockMechanics(root);
+  dockMechanics(root);
   const row=root.querySelector('.phd-row.player');
   if(!hasMoemon){
    choiceStrip?.removeAttribute('data-okayu-moemon-compact');
    if(previous){moemonAnchors.delete(scene);scene.rebuildTooltips?.();}
    return;
   }
-  const stage=rect(root.querySelector('.innerbattle'));
+  const stageNode=root.querySelector('.innerbattle');
+  const stage=rect(stageNode,true);
   if(!stage)return;
   const scale=geometry.scale;
-  const controls=[rect(document.querySelector('#okayu-combat-menu')),rect(document.querySelector('#okayu-context-back')),
-   ...moveControls,rect(root.querySelector('.switchmenu'))];
+  const height=parseFloat(document.documentElement.style.getPropertyValue('--okayu-view-height'))||innerHeight;
+  const actionWidth=parseFloat(getComputedStyle(stageNode,'::before').width)||0;
+  const enemyHud=rect(root.querySelector('.phd-row.enemy'),true);
+  const actionLane={left:innerWidth-actionWidth,right:innerWidth,
+   top:Math.max((enemyHud?.bottom||0)+2,height-(innerWidth>=1000?500:330)),bottom:height};
+  const railWidth=parseFloat(getComputedStyle(stageNode,'::after').width)||0;
+  const railLane={left:innerWidth-railWidth,right:innerWidth,top:height-166,bottom:height};
   const hud=rect(row,true);
   const units=sprite=>{
    const box=scene.pos({x:sprite.x,y:sprite.y,z:sprite.z},sprite.sp);
@@ -156,10 +158,10 @@
    const card={left:displayed.left-x,top:displayed.top,bottom:displayed.bottom,width};
    return [{sprite,panel,card,size:units(sprite)}];
   }).sort((a,b)=>a.card.left-b.card.left);
-  const laneRight=(top,bottom)=>Math.min(innerWidth-gap,...controls.filter(box=>box&&box.top<bottom+gap&&box.bottom>top-gap).map(box=>box.left-gap));
+  const laneRight=(top,bottom)=>actionLane.top<bottom+gap&&actionLane.bottom>top-gap?
+   actionLane.left-gap:innerWidth-gap;
   if(allies.length){
-   const compactMoves=allies.length===2&&innerWidth<=720&&moveControls.length>1;
-   const right=Math.min(laneRight(hud.top,hud.bottom),compactMoves?innerWidth-245:innerWidth);
+   const right=laneRight(hud?.top??height,hud?.bottom??height);
    const naturalWidth=allies.reduce((total,{card})=>total+card.width,0);
    const laneGap=Math.min(gap,Math.max(0,(right-gap-naturalWidth)/Math.max(1,allies.length-1)));
    let left=0;
@@ -174,11 +176,14 @@
   }
   const enemyPanels=new Set(far.filter(sprite=>sprite.sp?.okayuMoemon).map(sprite=>sprite.__phdPanel).filter(Boolean));
   const obstacles=[
-   ...controls,rect(document.querySelector('#okayu-toolbar')),rect(root.querySelector('.battle .turn')),
-   rect(root.querySelector('.phd-team.enemy')),
+   actionLane,...(railWidth?[railLane]:[]),rect(root.querySelector('.phd-team.enemy'),true),
    ...sprites.map(sprite=>sprite.__phdPanel||sprite.$statbar?.[0])
     .filter(panel=>!enemyPanels.has(panel)).map(panel=>rect(panel,true)),
-   ...sprites.filter(sprite=>!sprite.sp?.okayuMoemon).map(sprite=>rect(sprite.$el?.[0])),
+   ...sprites.filter(sprite=>sprite.sp&&!sprite.sp.okayuMoemon).map(sprite=>{
+    const {left,top,width,height}=scene.pos({x:sprite.x,y:sprite.y,z:sprite.z},sprite.sp);
+    return {left:stage.left+left*scale,top:stage.top+top*scale,
+     right:stage.left+(left+width)*scale,bottom:stage.top+(top+height)*scale};
+   }),
   ].filter(Boolean);
   const next=new Map();
   const mark=(sprite,box,factor)=>next.set(sprite.sp,{
@@ -202,14 +207,15 @@
    mark(sprite,box,factor);
    obstacles.push(box);
   }
-  const field={left:gap,top:gap,right:innerWidth-gap,bottom:Math.min(innerHeight-gap,hud?.top||innerHeight-gap)};
-  const rivals=far.flatMap((sprite,index)=>{
+  const field={left:gap,top:gap,right:innerWidth-gap,bottom:Math.min(height-gap,hud?.top||height-gap)};
+  const rivals=far.flatMap(sprite=>{
    if(!sprite.sp?.okayuMoemon)return [];
    const size=units(sprite);
-   const card=rect(sprite.__phdPanel||sprite.$statbar?.[0],true);
-   const center=far.length===2?innerWidth*(index===0?.62:.34):card?(card.left+card.right)/2:innerWidth*.6;
+   const card=sprite.__phdPanel&&enemyCardGeometry(sprite.__phdPanel,scale);
+   const slot=battle.farSide.active.findIndex(p=>p?.sprite===sprite);
+   const center=battle.gameType==='doubles'?innerWidth*(slot===0?.62:.34):card?.center??innerWidth*.6;
    const desired={left:center-size.width/2,
-    top:card?card.bottom+gap:innerHeight*.24};
+    top:card?card.raw.bottom+gap:height*.24};
    return [{sprite,size,desired}];
   });
   const candidates=(factor)=>rivals.map(({sprite,size,desired})=>{
@@ -295,8 +301,8 @@
     top:anchor.bottom+dy-(height+rest.height*anchor.factor)/2};
   },
   refresh(root,room,geometry,choiceStrip){
-   layoutMoemon(root,room,geometry,choiceStrip);
    root.dataset.okayuDoubles=String(room.battle.gameType==='doubles');
+   layoutMoemon(root,room,geometry,choiceStrip);
    // Place active status chips against the measured HP cards, not desktop offsets.
    if(innerWidth>=1000){const layer=root.querySelector('.phd-layer');if(layer){const frame=layer.getBoundingClientRect(),active=new Set();for(const side of [room.battle.nearSide,room.battle.farSide])for(const pokemon of side.active||[]){const sprite=pokemon?.sprite,card=sprite?.__phdPanel,chip=sprite?.__phdChips;if(!card||!chip)continue;active.add(chip);if(!chip.hasAttribute('data-okayu-active-hud'))chip.setAttribute('data-okayu-active-hud','');const box=card.getBoundingClientRect(),left=(box.left+box.width/2-frame.left)/geometry.scale-chip.offsetWidth/2,top=side===room.battle.farSide?(box.bottom-frame.top+6)/geometry.scale:(box.top-frame.top-6)/geometry.scale-chip.offsetHeight;for(const [key,value] of [['--okayu-chip-left',left+'px'],['--okayu-chip-top',top+'px']])if(chip.style.getPropertyValue(key)!==value)chip.style.setProperty(key,value);}for(const chip of root.querySelectorAll('.phd-chips[data-okayu-active-hud]'))if(!active.has(chip))chip.removeAttribute('data-okayu-active-hud');}}
    if(room.battle.gameType!=='doubles')return;

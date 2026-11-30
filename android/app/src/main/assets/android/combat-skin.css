@@ -37,6 +37,12 @@ html.okayu-battle[data-okayu-menu="target"] body .ps-room.okayu-active-battle .b
 html.okayu-battle[data-okayu-menu="target"] body .ps-room.okayu-active-battle .battle-controls .switchmenu button {min-height:62px!important;padding:10px 16px!important;font-size:16px!important;line-height:22px!important;overflow:visible!important}
 html.okayu-battle[data-okayu-menu="target"] body .ps-room.okayu-active-battle .battle-controls .switchmenu button::after {background:#101014;color:#fff;position:absolute;right:8px;bottom:-10px;padding:2px 16px;min-width:80px;font-size:11px;line-height:16px;transform:skew(-12deg);border-radius:2px}
 html.okayu-battle[data-okayu-menu="target"] body .ps-room.okayu-active-battle .battle-controls .switchmenu button:is([aria-disabled="true"],.disabled) {opacity:.4!important}
+html.okayu-battle[data-okayu-menu="target"] body .ps-room.okayu-active-battle .switchmenu button:has(.okayu-target-details) {
+ display:flex!important;align-items:center;gap:4px;
+}
+.okayu-target-details {display:grid;min-width:0;line-height:1.15}
+.okayu-target-name {min-width:0;overflow:hidden;text-overflow:ellipsis}
+.okayu-target-effect {display:block;color:inherit;font-size:clamp(11px,.78em,18px);font-weight:600;white-space:normal}
 html.okayu-battle body #okayu-narration {background:rgba(16,16,20,.95);color:#fff;border-radius:8px;font-size:17px;box-shadow:var(--game-shadow)}
 @media(max-height:360px){html.okayu-battle body #okayu-combat-menu{gap:4px}html.okayu-battle body #okayu-combat-menu button{min-height:48px;padding:8px 20px}html.okayu-battle body .ps-room.okayu-active-battle .battle-controls .movemenu{gap:6px!important}html.okayu-battle body .ps-room.okayu-active-battle .battle-controls .movemenu button.movebutton{height:48px!important;min-height:48px!important}}
 /* The transformation control is an independent capsule, never a scroll box. */

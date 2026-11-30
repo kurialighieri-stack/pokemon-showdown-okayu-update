@@ -213,7 +213,7 @@ Ability: Pressure
     await until(() => current().rqid > request || events.some(event => event.type === 'result'));
   };
   await until(() => current()?.teamPreview);
-  await choose('team 12345');
+  await choose('team 1, 2, 3, 4, 5');
   assert.ok(current().active[0].canMegaEvo);
   await choose('move 1 mega');
   assert.ok(line('|-mega|p1a: Charizard|'));
@@ -307,7 +307,7 @@ Ability: Flash Fire
   await battle.start({game: 'doubles', mode: 'custom', ruleset: 'okayufree', difficulty: 'easy',
     player: {name: 'Test', team: player}, opponent: {name: 'CPU', team: manaphy}}, [1, 2, 3, 4]);
   await until(() => current()?.teamPreview);
-  battle.command({type: 'choose', request: current().rqid, choice: 'team 12'});
+  battle.command({type: 'choose', request: current().rqid, choice: 'team 1, 2'});
   await until(() => current()?.active?.length === 2);
   battle.command({type: 'choose', request: current().rqid, choice: 'move 1 terastallize, move 1 2 dynamax'});
   const saw = text => events.some(event => event.text?.includes(text));

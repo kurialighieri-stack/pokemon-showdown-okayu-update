@@ -20,7 +20,20 @@
  function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;sync();});}}
  function updateTimer(){if(!active||!bar)return;const room=PS.rooms[active],root=document.getElementById('room-'+active),button=bar.querySelector('[data-okayu-timer]');if(!room||!button)return;const local=!!window.okayuOffline?.active(active);button.hidden=local;if(local)return;const running=!!room.battle.kickingInactive,native=root?.querySelector('[data-href="battletimer"]');let text='—';if(running){const remaining=room.battle.kickingInactive;text=typeof remaining==='number'?Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0'):'ON';const raw=native?.textContent.trim().split('|')[0].trim();if(raw&&/\d/.test(raw))text=raw;}const label=button.querySelector('span');if(label.textContent!==text)label.textContent=text;button.setAttribute('aria-pressed',String(running));button.disabled=!room.side||room.battle.ended;button.setAttribute('aria-label',(running?'Detener':'Activar')+' temporizador'+(running?': '+text:''));button.title=button.getAttribute('aria-label');}
  function sync(){if(!window.PS?.rooms)return;html.toggleAttribute('data-okayu-modal',!!PS.popups.length);window.okayuMoveEffectiveness?.install();window.okayuBackgrounds?.install();
-  if(!patched&&window.BattlePanel?.prototype){BattlePanel.prototype.chooseLayout=function(){return {layout:'side-by-side',battleHeight:360,battleWidth:640,overlayControls:false};};patched=true;}
+  if(!patched&&window.BattlePanel?.prototype){
+   const proto=BattlePanel.prototype,renderUIText=proto.renderUIText;
+   proto.chooseLayout=function(){return {layout:'side-by-side',battleHeight:360,battleWidth:640,overlayControls:false};};
+   proto.renderUIText=function(id,values){
+    if((id==='moveTarget'||id==='willUseMove')&&values?.MOVE){
+     const dex=this.props.room.battle.dex;
+     const move=dex.moves.get(values.MOVE);
+     const zMove=!move.exists&&values.MOVE.startsWith('Z-')&&dex.moves.get(values.MOVE.slice(2));
+     if(move.exists||zMove?.exists)values={...values,MOVE:move.exists?TL(move):'Z-'+TL(zMove)};
+    }
+    return renderUIText.call(this,id,values);
+   };
+   patched=true;
+  }
   const selected=[PS.room,PS.panel,PS.leftPanel].map(r=>r?.id).find(id=>id?.startsWith('battle-'));
   const next=selected&&PS.rooms[selected]?.battle?selected:null;
   if(next!==active){document.querySelector('.okayu-active-battle')?.classList.remove('okayu-active-battle');window.okayuNarration?.clear();roomSubscription?.unsubscribe();active=next;roomSubscription=active?PS.rooms[active]?.subscribe(schedule):null;menu="main";requestSeen=null;close();}
@@ -96,13 +109,6 @@
    lastPrompt=prompt.innerHTML;
    choiceText.replaceChildren(...[...prompt.childNodes]
     .filter(node=>node.nodeName!=='BUTTON').map(node=>node.cloneNode(true)));
-   const moves=room.choices.choices.map((choice,index)=>choice.startsWith('move ')?room.choices.currentMove(room.choices.parseChoice(choice,index),index):null);
-   moves.push(room.choices.currentMove());
-   for(const move of moves){
-    if(!move)continue;
-    const label=[...choiceText.querySelectorAll('strong')].find(node=>node.textContent===move.name);
-    if(label)label.textContent=TL(room.battle.dex.moves.get(move.id));
-   }
    choiceBack.querySelector('span').textContent=undo?undo.textContent.trim():phrase('Back','Volver');
   }
   const panels=[...root.querySelectorAll('.phd-row.player pokemon-hp,.innerbattle:not(.phd-on) .statbar.lstatbar')]

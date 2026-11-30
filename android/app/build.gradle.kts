@@ -5,7 +5,7 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
  namespace = "org.okayu.showdown"
  compileSdk = 35
- defaultConfig { applicationId = "org.okayu.showdown"; minSdk = 29; targetSdk = 35; versionCode = 6; versionName = "0.2.0" }
+ defaultConfig { applicationId = "org.okayu.showdown"; minSdk = 29; targetSdk = 35; versionCode = 7; versionName = "0.2.1" }
  compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
  kotlinOptions { jvmTarget = "17" }
 }

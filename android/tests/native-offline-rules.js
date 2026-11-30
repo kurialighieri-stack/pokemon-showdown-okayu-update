@@ -51,7 +51,12 @@
   room=await until(()=>active()?.request?.requestType==='team'&&active(),'Sandbox did not open team preview');
   const manaphy=room.request.side.pokemon.findIndex(member=>member.details.includes('Manaphy'));
   const order=room.request.side.pokemon.map((_,index)=>index+1).filter(index=>index!==manaphy+1);
-  PS.send('/choose team '+[manaphy+1,...order].join(''),room.id);
+  const root=document.getElementById('room-'+room.id);
+  for(const index of [manaphy+1,...order]){
+   if(room.choices.isDone()||room.request.requestType!=='team')break;
+   const lead=await until(()=>root.querySelector('.switchmenu [data-cmd="/switch '+index+'"]'),'Lead button missing');
+   lead.click();
+  }
   await until(()=>room.request?.active?.[0]?.canDynamax&&room.request.active[0].canTerastallize,'Dynamax and Tera were not both available');
   await until(()=>document.documentElement.dataset.okayuMenu==='main','Battle actions missing');
   document.querySelector('#okayu-combat-menu button').click();

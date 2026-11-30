@@ -68,6 +68,32 @@
  },{capture:true,passive:false});
  document.addEventListener('contextmenu',event=>{if(getMove(event.target))event.preventDefault();},true);
  const proto=window.BattleTooltips?.prototype;if(!proto||proto.__okayuMoveInfo)return;proto.__okayuMoveInfo=true;const original=proto.showTooltip;
+ const showMove=proto.showMoveTooltip;
+ proto.showMoveTooltip=function(){
+  const markup=document.createElement('template');
+  markup.innerHTML=showMove.apply(this,arguments);
+  for(const icon of markup.content.querySelectorAll('img[src]')){
+   const path=new URL(icon.getAttribute('src'),location.href).pathname;
+   const match=path.match(/^\/sprites\/(types|categories)\/([^/]+)\.png$/);
+   if(!match)continue;
+   const [,group,name]=match;
+   const type=group==='types';
+   const local=type?window.okayuMoveEffectiveness?.iconPath(name):
+    /^(Physical|Special|Status)$/.test(name)?'/okayu/category-icons/'+name+'.png':null;
+   const text=icon.alt;
+   if(!local){icon.replaceWith(text);continue;}
+   icon.src=local;
+   icon.className=type?'okayu-tooltip-type-icon':'okayu-tooltip-category-icon';
+   if(icon.closest('h2')){
+    const badge=document.createElement('span');
+    badge.className='okayu-tooltip-move-badge';
+    icon.alt='';
+    icon.replaceWith(badge);
+    badge.append(icon,text);
+   }
+  }
+  return markup.innerHTML;
+ };
  proto.showTooltip=function(element){const result=original.apply(this,arguments),card=BattleTooltips.elem;if(!card||!card.matches('.tooltip-move,.tooltip-zmove,.tooltip-maxmove')||card.dataset.okayuMoveInfo)return result;
   card.dataset.okayuMoveInfo='true';const heading=card.querySelector(':scope>h2');if(!heading)return result;
   const stats=document.createElement('div'),description=document.createElement('div');stats.className='okayu-move-stats';description.className='okayu-move-description';let details=false;

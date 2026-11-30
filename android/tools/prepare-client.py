@@ -49,6 +49,7 @@ for name in ['layout.js','battle-layout.js','battle-layout.css','combat-skin.css
  shutil.copy2(root/'android/app/src/main/assets/android'/name,extras/name)
 shutil.copy2(root/'android/app/src/main/res/drawable/okayu_icon.png',extras/'okayu-icon.png')
 shutil.copytree(root/'android/app/src/main/assets/android/type-icons',extras/'type-icons')
+shutil.copytree(root/'android/app/src/main/assets/android/category-icons',extras/'category-icons')
 shutil.copytree(root/'android/app/src/main/assets/android/mechanic-icons',extras/'mechanic-icons')
 for name in ['moemon.js','moemon.css']:
  shutil.copy2(root/'android/app/src/main/assets/android'/name,extras/name)

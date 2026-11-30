@@ -136,7 +136,7 @@ export class LocalBattle {
       battle.sendUpdates();
       return;
     }
-    if (this.chosen || !/^(?:default|team [1-6]+|(?:move |switch |pass\b)[a-z0-9 ,+-]*)$/i.test(command.choice) ||
+    if (this.chosen || !/^(?:default|team (?:[1-6]{1,6}|[1-6](?:, *[1-6]){1,5})|(?:move |switch |pass\b)[a-z0-9 ,+-]*)$/i.test(command.choice) ||
       command.choice.length > 90) return;
     this.chosen = battle.choose('p1', command.choice);
     battle.sendUpdates();

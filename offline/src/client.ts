@@ -1,6 +1,7 @@
 import {difficulties, type BattleMode, type GameType, type Match, type Result, type Ruleset} from './protocol.ts';
 import {RoomTransport, type Showdown} from './transport.ts';
 import {OfflineStore} from './store.ts';
+import {randomOpponentName} from './opponent-names.ts';
 import {defaultRules, loadRules, renderRules} from './rules-view.ts';
 import type * as Media from './media.ts';
 
@@ -344,7 +345,11 @@ function setup(ps: Showdown) {
     show();
   }
 
-  function start(match: Match) {
+  function start(setup: Match) {
+    const match = setup.mode === 'trainers' ? setup : {
+      ...setup,
+      opponent: {...setup.opponent, name: randomOpponentName(setup.player.name, selected?.opponent.name)},
+    };
     selected = match;
     spriteFallbacks.clear();
     outcome = undefined;
@@ -467,7 +472,7 @@ function setup(ps: Showdown) {
       }
       start({mode, game: gameType, difficulty: difficulty.input.value as Match['difficulty'],
         player: {name: playerName, team: chosen?.packedTeam ?? null},
-        opponent: {name: trainer?.name || (mode === 'custom' || mode === 'random' ? rival?.name : null) || 'CPU',
+        opponent: {name: trainer?.name || '',
           team: trainer?.team ?? (mode === 'custom' || mode === 'random' ? rival?.packedTeam : null) ?? null},
         ...(trainer?.format ? {trainerFormat: trainer.format} : {}),
         ...(rules.id ? {ruleset: rules.id} : {}),
@@ -483,7 +488,7 @@ function setup(ps: Showdown) {
     if (!tower) return configure('tower');
     start({mode: 'tower', game: tower.game, difficulty: store.towerDifficulty(),
       player: {name: ps.user?.name || t('Player', 'Jugador'), team: tower.team},
-      opponent: {name: 'CPU ' + (tower.streak + 1), team: null}});
+      opponent: {name: '', team: null}});
   }
 
   function showResult() {

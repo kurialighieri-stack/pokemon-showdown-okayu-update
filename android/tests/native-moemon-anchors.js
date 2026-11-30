@@ -26,6 +26,27 @@
  const hud=cards.map(visible).filter(Boolean);
  const intersects=(a,b)=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1;
  const errors=[];
+ const coordinates=()=>sides.flat().flatMap(sprite=>[sprite.$el[0],card(sprite)]).map(element=>{
+  const {left,top,width,height}=element.getBoundingClientRect();
+  return [left,top,width,height];
+ });
+ const sameCoordinates=reference=>coordinates().every((box,i)=>box.every((value,j)=>Math.abs(value-reference[i][j])<=.2));
+ if(document.documentElement.dataset.okayuMenu==='main'){
+  const reference=coordinates();
+  document.querySelector('#okayu-combat-menu button').click();
+  await wait();
+  if(document.documentElement.dataset.okayuMenu!=='moves')errors.push('The moves menu did not open');
+  if(!sameCoordinates(reference))errors.push('Opening the moves menu changed the battle positions');
+  okayuAndroid.open('options');
+  await wait();
+  if(!sameCoordinates(reference))errors.push('Opening battle options changed the battle positions');
+  okayuAndroid.back();
+  await wait();
+  if(!sameCoordinates(reference))errors.push('Closing battle options changed the battle positions');
+  okayuAndroid.back();
+  await wait();
+  if(!sameCoordinates(reference))errors.push('Returning to the action menu changed the battle positions');
+ }
  if(sides.flat().some(s=>!s.sp?.okayuMoemon||Math.abs(s.sp.w/s.$el[0].naturalWidth-1.4)>0.001||Math.abs(s.sp.h/s.$el[0].naturalHeight-1.4)>0.001)){
   errors.push('Every normal Moemon must measure 140% of the visible frame');
  }
