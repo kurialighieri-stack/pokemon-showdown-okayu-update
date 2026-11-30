@@ -1,4 +1,6 @@
-# Okayu Update Android 0.2.0
+# Okayu Update Android 0.2.1
+
+La distribución publicada funciona en Android 10 o posterior y se puede instalar sobre la versión 0.2.0 con el mismo certificado. [Descarga y notas de la versión](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/tag/android-v0.2.1)
 
 Desarrollado con asistencia de IA; véase ../AI_DISCLOSURE.md. **No es todavía la versión completa del plan.** Glass y streamer se excluyen. Se publica el código y la documentación; el APK se publica como prueba con recursos y créditos de terceros.
 
