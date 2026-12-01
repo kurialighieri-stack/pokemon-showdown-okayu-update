@@ -51,9 +51,10 @@ shutil.copy2(root/'android/app/src/main/res/drawable/okayu_icon.png',extras/'oka
 shutil.copytree(root/'android/app/src/main/assets/android/type-icons',extras/'type-icons')
 shutil.copytree(root/'android/app/src/main/assets/android/category-icons',extras/'category-icons')
 shutil.copytree(root/'android/app/src/main/assets/android/mechanic-icons',extras/'mechanic-icons')
-for name in ['moemon.js','moemon.css']:
+for name in ['moemon.js','moemon.css','moemon-entry.js']:
  shutil.copy2(root/'android/app/src/main/assets/android'/name,extras/name)
 shutil.copy2(root/'android/moemon/Moemon-Okayu.json',extras/'moemon-pack.json')
+shutil.copy2(root/'android/moemon/entry-data.js',extras/'moemon-entry-data.js')
 html=html.replace('</head>','<link rel="stylesheet" href="/okayu/moemon.css"></head>')
 type_css=out/'style/sim-types.css'
 type_css.write_text(type_css.read_text().replace('https://play.pokemonshowdown.com/sprites/typeicons/','/okayu/type-icons/'))
@@ -69,7 +70,7 @@ for module in ['battle-messages','showdown-plus']:
    else:shutil.copy2(f,dest)
 # Only visible modules are loaded; no Electron scripts/Glass/streamer.
 html=html.replace('</head>','<link rel="stylesheet" href="/okayu/battle-messages.css"><link rel="stylesheet" href="/okayu/battle-layout.css"></head>')
-html=html.replace('</body>',''.join('<script defer src="/okayu/'+f+'"></script>' for f in ['bridge.js','layout.js','battle-messages.js','narration.js','themes.js','options.js','move-info.js','team-panel.js','battle-presentation.js','backgrounds.js','move-effectiveness.js','teambuilder.js','team-editor-view.js','team-editor-android.js','team-manager.js','home-dashboard.js','room-surfaces.js','battle-extras.js','moemon.js','battle-layout.js','gamepad.js'])+'</body>')
+html=html.replace('</body>',''.join('<script defer src="/okayu/'+f+'"></script>' for f in ['bridge.js','layout.js','battle-messages.js','narration.js','themes.js','options.js','move-info.js','team-panel.js','battle-presentation.js','backgrounds.js','move-effectiveness.js','teambuilder.js','team-editor-view.js','team-editor-android.js','team-manager.js','home-dashboard.js','room-surfaces.js','battle-extras.js','moemon.js','moemon-entry-data.js','moemon-entry.js','battle-layout.js','gamepad.js'])+'</body>')
 # Pure browser bridge/theme adapters remain upstream implementations.
 for filename,source in [('client-bridge.js',a.pro/'app/client-bridge.js'),('client-theme.js',root/'modules/theme-okayu/files/app/client-theme.js')]:
  shutil.copy2(source,extras/filename)
@@ -101,6 +102,14 @@ if showdex.is_dir():
 plus=a.pro/'vendor/browser-addons/showdownPlus'
 if plus.is_dir():
  shutil.copytree(plus,out/'plus',dirs_exist_ok=True)
+ panels=out/'plus/ui/panels.js'
+ panel_text=panels.read_text()
+ panel_update='function C(t,e){'
+ if panel_text.count(panel_update)!=1:raise RuntimeError('Showdown+ health panel adapter no longer matches')
+ statbar='t.$statbar[0].querySelector(".status")'
+ if panel_text.count(statbar)!=1:raise RuntimeError('Showdown+ status chip adapter no longer matches')
+ panel_text=panel_text.replace(statbar,'t.$statbar?.[0]?.querySelector(".status")')
+ panels.write_text(panel_text.replace(panel_update,'window.__okayuPrepareHealthPanel=q;'+panel_update))
  background_lock=json.loads((root/'android/backgrounds.lock.json').read_text())
  for name,expected_hash in background_lock['files'].items():
   asset=out/'plus/bg'/name
@@ -114,6 +123,20 @@ if plus.is_dir():
  page=out/'plus/page.js';text=page.read_text();old='return anchored(anchor, place);'
  if text.count(old)!=1:raise RuntimeError('Showdown+ anchor adapter no longer matches')
  text=text.replace(old,'return anchored(window.okayuBattlePerspective?.anchor(scene, sp, anchor) || anchor, place);')
+ placement_reset='        if (this.sp) syncCoords(this);'
+ if text.count(placement_reset)!=1:raise RuntimeError('Showdown+ sprite initialization no longer matches')
+ text=text.replace(placement_reset,'''        window.okayuBattlePerspective?.prepareSprite(this);
+'''+placement_reset)
+ # Android already reserves space over the allied HP cards.
+ lift='if (content && content.h * height < SHORT_HEIGHT) cy -= SHORT_LIFT;'
+ if text.count(lift)!=1:raise RuntimeError('Showdown+ short sprite placement no longer matches')
+ text=text.replace(lift,'''const dock = window.okayuBattlePerspective?.plusDock(this, obj);
+        if (dock && mine && content) {
+          cx = dock.cx + anim.x + (0.5 - content.x - content.w / 2) * width;
+          cy = dock.bottom + anim.y + (0.5 - content.y - content.h) * height;
+        }''')
+ text=text.replace('window.__phdPlacementOf = placementOf;', '''window.__phdPlacementOf = placementOf;
+  window.__okayuPlusHitbox = sprite => hitboxOf(actionUrl(sprite, ""));''')
  moemon_pos='const css = pos.apply(this, arguments);'
  if text.count(moemon_pos)!=1:raise RuntimeError('Showdown+ scene position adapter no longer matches')
  text=text.replace(moemon_pos,moemon_pos+'\n      const moemon = window.okayuBattlePerspective?.moemonPosition(this, loc, obj, css, pos);\n      if (moemon) return moemon;')
@@ -160,6 +183,16 @@ def fetch(url):
  if not cached.exists():cached.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(dest,cached)
 with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:list(pool.map(fetch,sorted(urls)))
 notices=out/'notices';notices.mkdir();shutil.copy2(root/'LICENSE',notices/'LICENSE');shutil.copy2(root/'AI_DISCLOSURE.md',notices/'AI_DISCLOSURE.md');shutil.copy2(root/'THIRD_PARTY_NOTICES.md',notices/'THIRD_PARTY_NOTICES.md');shutil.copy2(root/'android/FAN_PROJECT_NOTICE.md',notices/'FAN_PROJECT_NOTICE.md')
+# Attach to actual scene entrances after the engine queues its own movement.
+battle_script=out/'data/graphics.js'
+battle_code=battle_script.read_text()
+for method in ['animSummon','animDragIn']:
+ start=battle_code.rindex(f'{method}=function {method}(pokemon,slot')
+ wait=battle_code.index('this.scene.waitFor(this.$el);',start)
+ if wait > battle_code.index('};_proto3.',start):
+  raise RuntimeError(f'No entry animation queue in {method}')
+ battle_code=battle_code[:wait]+'window.okayuMoemonEntry?.queue(this,pokemon);\n'+battle_code[wait:]
+battle_script.write_text(battle_code)
 files={str(f.relative_to(out)):hashlib.sha256(f.read_bytes()).hexdigest() for f in out.rglob('*') if f.is_file() and f.name!='provenance.json'}
 (out/'provenance.json').write_text(json.dumps({'upstreamCommit':'f7dac498bb00b920227a32502267d7de358ae965','license':'AGPL-3.0','phase':'prototype','excluded':['glass','streamer'],'files':files},indent=2)+'\n')
 print('Packaged',len(files),'files')

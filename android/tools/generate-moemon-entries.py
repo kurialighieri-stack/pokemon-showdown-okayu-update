@@ -1,0 +1,123 @@
+"""Sample the pinned upstream routines into numeric motion curves without bundling C code."""
+import csv
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+root = Path(sys.argv[1])
+moemon = Path(__file__).resolve().parents[1] / 'moemon'
+src=(root/'pokemon_animation.c').read_text()
+src=re.sub(r'^#include.*$', '',src,flags=re.M)
+src=re.sub(r'static const u8 sSpeciesToBackAnimSet\[\].*?\n};','',src,flags=re.S)
+src=src[:src.index('static const u8 sBackAnimNatureModTable')]+src[src.index('static void SetPosForRotation'):src.index('u8 GetSpeciesBackAnimSet')]+src[src.index('static void TryFlipX'):]
+src=re.sub(r'    CalcCenterToCornerVec\(.*?;','',src)
+prefix=r'''
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+typedef uint8_t u8,bool8;
+typedef uint16_t u16;
+typedef uint32_t u32,bool32;
+typedef int8_t s8;
+typedef int16_t s16;
+typedef int32_t s32;
+#define OBJ_PLTT_ID(n) (n)
+#define SetAffineData HandleSetAffineData
+#define TRUE 1
+#define FALSE 0
+#define MAX_BATTLERS_COUNT 4
+#define ST_OAM_AFFINE_NORMAL 1
+#define ST_OAM_AFFINE_OFF 0
+#define ARRAY_COUNT(a) (sizeof(a)/sizeof((a)[0]))
+#define RGB(r,g,b) ((r)|((g)<<5)|((b)<<10))
+#define RGB_BLACK RGB(0,0,0)
+#define RGB_RED RGB(31,0,0)
+#define RGB_BLUE RGB(0,0,31)
+#define RGB_GREEN RGB(0,31,0)
+#define RGB_YELLOW RGB(31,31,0)
+struct Sprite;
+#include "pokemon_animation.h"
+struct Sprite {
+ void (*callback)(struct Sprite *);
+ struct {int matrixNum,paletteNum,affineMode;} oam;
+ int hFlip, invisible, animEnded, centerToCornerVecX;
+ s16 x2,y2,data[8];
+};
+static int xs,ys,theta,tint,mix;
+static void SpriteCallbackDummy(struct Sprite *s){}
+static void FreeOamMatrix(int n){}
+static const int *gAffineAnims_BattleSpriteOpponentSide;
+static void HandleStartAffineAnim(struct Sprite *s){xs=ys=256;theta=0;}
+static void HandleSetAffineData(struct Sprite *s,s16 x,s16 y,u16 r){xs=x;ys=y;theta=r;}
+static void BlendPalette(int idx,int n,int ratio,int rgb){mix=ratio;tint=ratio?rgb:0;}
+static const int sine[] = {SINE_TABLE};
+static int Sin(int i,int a){return (sine[i&255]*a)>>8;}
+static int Cos(int i,int a){return Sin(i+64,a);}
+'''
+suffix=r'''
+int main(int argc,char **argv){
+ int i=atoi(argv[1]),back=atoi(argv[2]);
+ if(back){i=sBackAnimationIds[(i-1)*3];printf("%d\n",i);return 0;}
+ struct Sprite s={.callback=sMonAnimFunctions[i],.animEnded=1,.centerToCornerVecX=-32};
+ s.data[1]=1;xs=ys=256;
+ for(int frame=0;frame<600;frame++){
+  if(s.callback==SpriteCallbackDummy)return 0;
+  s.callback(&s);
+  printf("%d,%d,%d,%d,%d,%d,%d,%d\n",s.x2,s.y2,xs,ys,theta,tint,mix,s.invisible);
+ }
+ return 1;
+}
+'''
+defines = dict(re.findall(r'^#define ((?:BACK_)?ANIM_\w+)\s+(\d+)', (root/'pokemon_animation.h').read_text(), re.M))
+names = {int(value): name for name, value in defines.items() if name.startswith('ANIM_')}
+with (moemon/'entry-assignments.tsv').open() as source:
+    rows = list(csv.DictReader((line for line in source if not line.startswith('#')), delimiter='\t'))
+if [int(row['dex_id']) for row in rows] != list(range(1, 1026)):
+    raise ValueError('Expected consecutive National Pokédex numbers 1–1025')
+front = {row['front_anim'] for row in rows}
+back = {row['back_anim'] for row in rows}
+if (len(front), len(back)) != (88, 25):
+    raise ValueError('Incomplete assignment table')
+
+sine = re.findall(r'Q_8_8\(([-.0-9]+)\)', (root/'trig.c').read_text())[:256]
+if len(sine) != 256:
+    raise ValueError('Incomplete reference sine table')
+with tempfile.TemporaryDirectory() as temp:
+    sampler = Path(temp)/'sample'
+    source = sampler.with_suffix('.c')
+    source.write_text(prefix.replace('SINE_TABLE', ','.join(str(int(float(v)*256)) for v in sine))+src+suffix)
+    subprocess.run(['cc', '-O2', '-I', str(root.resolve()), str(source), '-o', str(sampler)], check=True)
+    def sample(name, family=False):
+        return subprocess.check_output([sampler, defines[name], str(int(family))], text=True)
+    families = {name: names[int(sample(name, True))] for name in sorted(back)}
+    expansion_tints = {'ANIM_SHAKE_GLOW_PURPLE_SLOW': 24 | (31 << 10),
+                       'ANIM_SHAKE_GLOW_WHITE_SLOW': 32767}
+    curves = {}
+    neutral = [0, 0, 256, 256, 0, 0, 0, 0]
+    for name in sorted(front | set(families.values())):
+        reference = 'ANIM_SHAKE_GLOW_BLUE_SLOW' if name in expansion_tints else name
+        frames = [[int(value) for value in line.split(',')] for line in sample(reference).splitlines()]
+        if name in expansion_tints:
+            for frame in frames:
+                if frame[6]:
+                    frame[5] = expansion_tints[name]
+        if not any(frame != neutral for frame in frames):
+            raise ValueError(f'No visible motion for {name}')
+        curves[name] = [neutral, *frames, neutral]
+
+def encode(value):
+    return json.dumps(value, separators=(',', ':'))
+
+with (moemon/'entry-data.js').open('w') as dest:
+    dest.write('// Generated by android/tools/generate-moemon-entries.py.\n')
+    dest.write('window.okayuMoemonEntryData = {\nassignments: [null,\n')
+    for row in rows:
+        dest.write(encode([row['front_anim'], row['back_anim']])+',\n')
+    dest.write('],\nback: '+encode(families)+',\ncurves: {\n')
+    for name, frames in curves.items():
+        dest.write(encode(name)+':'+encode(frames)+',\n')
+    dest.write('},\n};\n')

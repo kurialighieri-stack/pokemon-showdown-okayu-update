@@ -95,3 +95,13 @@ El paquete se genera desde las hojas originales con Pillow y la Pokédex local q
 ```bash
 python3 android/tools/prepare-moemon.py /ruta/a/Moemon android/moemon/Moemon-Okayu.json --cleaned /ruta/a/hojas-limpias
 ```
+
+### Entradas de Moemon
+
+En **Opciones de Showdown+ → Animaciones de entrada de Moemon** se pueden desactivar las entradas. Se respeta también la preferencia de movimiento reducido de la WebView. La opción se aplica tanto a partidas locales como online según el ámbito de Moemon.
+
+[entry-assignments.tsv](moemon/entry-assignments.tsv) conserva las 2050 asignaciones y su procedencia. Las formas y diseños comparten el número nacional base. Para una excepción, se puede definir un par de identificadores frontal/trasero por ID de forma de Showdown o por ID de diseño en `okayuMoemonEntry.overrides`. El diseño tiene prioridad sobre la forma.
+
+Las curvas numéricas se derivan de [pret/pokeemerald](https://github.com/pret/pokeemerald/tree/3dfc6a03000c10c66923850a0e8b38539349a284), con la primera variante de cada familia trasera. El TSV acredita también a [Pokéemerald Expansion](https://github.com/rh-hideout/pokeemerald-expansion) y [PokéAPI](https://github.com/PokeAPI/pokeapi). Para regenerarlas, ejecutar `python3 android/tools/generate-moemon-entries.py DIRECTORIO` con los archivos `pokemon_animation.c`, `pokemon_animation.h` y `trig.c` de esa revisión en el directorio.
+
+Las entradas usan la imagen estática existente con pivote inferior y una capa de transformación adicional. Los cambios de pose de dos fotogramas se representan mediante esa misma imagen. Los brillos blanco y morado reutilizan la cadencia del brillo azul lento. El parpadeo se representa mediante cambios de brillo. Tras una búsqueda en el historial o una reconstrucción instantánea de la escena, solo se muestra la pose final.

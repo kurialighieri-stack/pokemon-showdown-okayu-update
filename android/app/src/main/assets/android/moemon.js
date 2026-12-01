@@ -2,7 +2,7 @@
  'use strict';
  const prefKey='okayu.moemon.variants.v1';
  const tr=(en,es)=>window.okayuRoomSurfaces.phrase(en,es);
- const preferences={moemonEnabled:false,moemonScope:'both'};
+ const preferences={moemonEnabled:false,moemonScope:'both',moemonEntryAnimations:true};
  const urls=new Map();
  let pack,loading,dialog,menuRoom,view,toolbarButton,currentRoom,revision=0;
  const refreshedRooms=new WeakMap();
@@ -127,6 +127,10 @@
    return;
   }
   preferences[key]=value;
+  if(key==='moemonEntryAnimations'){
+   if(!value)window.okayuMoemonEntry?.cancel();
+   return;
+  }
   revision++;
   refresh();
   if(preferences.moemonEnabled)return load();
@@ -135,6 +139,7 @@
   const saved=await window.okayuPlusStorage?.get(Object.keys(preferences));
   if(!saved)return;
   setPreference('moemonScope',['online','offline','both'].includes(saved.moemonScope)?saved.moemonScope:'both');
+  setPreference('moemonEntryAnimations',saved.moemonEntryAnimations!==false);
   await setPreference('moemonEnabled',saved.moemonEnabled===true);
  }
  function imageFor(pokemon,design){
@@ -217,6 +222,6 @@
   dialog.showModal();
   return true;
  }
- window.okayuMoemon={sprite,sync,open,back:goBack,setPreference,mount(button){toolbarButton=button;button.hidden=true;}};
+ window.okayuMoemon={sprite,sync,open,back:goBack,setPreference,entryEnabled:()=>preferences.moemonEntryAnimations&&preferences.moemonEnabled,mount(button){toolbarButton=button;button.hidden=true;}};
  addEventListener('load',()=>void initialize().catch(()=>{}),{once:true});
 })();

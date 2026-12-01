@@ -1,6 +1,6 @@
 (()=>{
  if(window.okayuAndroid)return;
- let menu="main",requestSeen=null,menuNode,backNode,utilityBack,utilityHeader,utilityFooter,utilityTitle,calcLinks,roomSubscription;
+ let menu="main",requestSeen=null,choiceIndex=0,menuNode,backNode,utilityBack,utilityHeader,utilityFooter,utilityTitle,calcLinks,roomSubscription;
  let active=null,panel=null,queued=false,bar,custom,timerTick=0,patched=false,stableHeight=innerHeight,stableWidth=innerWidth;
  let choiceStrip,choiceText,choiceBack,lastPrompt,canUndoChoice=false;
  const html=document.documentElement;
@@ -60,6 +60,9 @@
   }
   if(request!==requestSeen){requestSeen=request;menu='main';if(panel)bar.dataset.attention='true';}
   for(const card of root.querySelectorAll('.switchmenu [data-cmd^="/switch "]')){const index=Number(card.dataset.cmd.split(' ')[1])-1,pokemon=request?.side?.pokemon?.[index];if(!pokemon)continue;const state=pokemon.fainted?'fainted':pokemon.active?'active':'bench';if(card.dataset.okayuTeamState!==state){card.dataset.okayuTeamState=state;card.setAttribute('aria-description',state==='fainted'?'Pokémon debilitado':state==='active'?'Pokémon activo':'');}}
+  const index=room.choices?.index()??0;
+  if(room.battle.gameType==='doubles'&&index!==choiceIndex)menu='main';
+  choiceIndex=index;
   let phase=menu;
   if(!room.side)phase='spectator';else if(room.battle.ended)phase='ended';
   else if(!room.battle.atQueueEnd&&!room.battle.paused)phase='animation';
@@ -126,7 +129,7 @@
   const room=PS.rooms[active];
   if(!room?.choices||room.choices.isDone())return false;
   room.send('/cancelone');
-  menu='moves';
+  menu='main';
   schedule();
   return true;
  }
@@ -206,6 +209,6 @@
   document.body.append(utilityHeader,utilityFooter);
   new MutationObserver(schedule).observe(document.getElementById('ps-frame')||document.body,{subtree:true,childList:true});addEventListener('resize',schedule);PS?.subscribe?.(schedule);schedule();
  }
- window.okayuAndroid={back(){if(window.okayuMoveInfo?.close())return true;if(window.BattleTooltips?.elem){BattleTooltips.hideTooltip();return true;}const dialog=window.okayuGamepad?.activeDialog()||Array.from(document.querySelectorAll('dialog[open]:not(.okayu-training)')).at(-1);if(dialog){if(dialog.id==='okayu-moemon-menu')return window.okayuMoemon?.back();if(dialog.matches('.okayu-offline')){dialog.dispatchEvent(new Event('cancel',{cancelable:true}));return true;}if(dialog.matches('.okayu-training')&&window.okayuTeambuilder?.closeTraining())return true;dialog.close();return true;}if(window.PS?.popups?.length){PS.closePopup();return true;}if(window.okayuBattleExtras?.closeInspect())return true;if(window.okayuHome?.back())return true;if(window.okayuTeamManager?.back())return true;if(window.okayuLiveTeam?.back())return true;if(window.okayuTeambuilder?.back())return true;if(panel){if(panel==='credits')open('options');else close();return true;}if(undoDoublesChoice())return true;if(["moves","pokemon","target"].includes(html.dataset.okayuMenu)){goBackMenu();return true;}if(html.dataset.okayuMenu==="forced"||html.dataset.okayuMenu==="team")return true;if(active){PS.focusRoom('');schedule();return true;}return false;},open,sync};
+ window.okayuAndroid={back(){if(window.okayuMoveInfo?.close())return true;if(window.BattleTooltips?.elem){BattleTooltips.hideTooltip();return true;}const dialog=window.okayuGamepad?.activeDialog()||Array.from(document.querySelectorAll('dialog[open]:not(.okayu-training)')).at(-1);if(dialog){if(dialog.id==='okayu-moemon-menu')return window.okayuMoemon?.back();if(dialog.matches('.okayu-offline')){dialog.dispatchEvent(new Event('cancel',{cancelable:true}));return true;}if(dialog.matches('.okayu-training')&&window.okayuTeambuilder?.closeTraining())return true;dialog.close();return true;}if(window.PS?.popups?.length){PS.closePopup();return true;}if(window.okayuBattleExtras?.closeInspect())return true;if(window.okayuHome?.back())return true;if(window.okayuTeamManager?.back())return true;if(window.okayuLiveTeam?.back())return true;if(window.okayuTeambuilder?.back())return true;if(panel){if(panel==='credits')open('options');else close();return true;}if(["moves","pokemon","target"].includes(html.dataset.okayuMenu)){goBackMenu();return true;}if(undoDoublesChoice())return true;if(html.dataset.okayuMenu==="forced"||html.dataset.okayuMenu==="team")return true;if(active){PS.focusRoom('');schedule();return true;}return false;},open,sync};
  if(window.PS)start();else addEventListener('load',start,{once:true});
 })();

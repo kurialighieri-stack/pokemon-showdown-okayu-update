@@ -63,8 +63,9 @@ html.okayu-battle[data-okayu-menu="moves"] body .ps-room.okayu-active-battle[dat
 }
 html.okayu-battle body .okayu-active-battle[data-okayu-moemon-field] .phd-row.enemy {right:0!important}
 .okayu-active-battle[data-okayu-moemon-field] .phd-row.enemy pokemon-hp {
- translate:var(--okayu-moemon-enemy-x,0px) 0;
+ translate:var(--okayu-moemon-enemy-x,var(--okayu-plus-enemy-x,0px)) 0;
 }
+.okayu-active-battle .phd-row.enemy pokemon-hp {translate:var(--okayu-plus-enemy-x,0px) 0}
 
 #okayu-choice-strip[data-okayu-moemon-compact] .okayu-choice-text {padding:3px 0}
 html.okayu-battle body #okayu-choice-strip[data-okayu-moemon-compact] #okayu-choice-back {min-height:34px}

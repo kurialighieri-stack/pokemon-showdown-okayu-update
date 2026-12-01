@@ -199,6 +199,7 @@
    ['teraCache',phrase('Cache Tera sprites','Guardar sprites Tera en caché'),true],
    ['teraCacheSize',phrase('Tera cache limit','Límite de sprites Tera en caché'),12],
    ['moemonEnabled',phrase('Moemon sprites','Sprites Moemon'),false],
+   ['moemonEntryAnimations',phrase('Moemon entry animations','Animaciones de entrada de Moemon'),true],
    ['moemonScope',phrase('Use Moemon in','Usar Moemon en'),'both',[
     ['online',phrase('Online only','Solo online')],['offline',phrase('Offline only','Solo offline')],
     ['both',phrase('Online and offline','Ambos')],

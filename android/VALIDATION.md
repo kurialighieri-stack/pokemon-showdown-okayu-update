@@ -115,3 +115,9 @@ Los fixtures y sus resultados no contienen cuentas reales. Las capturas del tel�
 
 - El selector respondió a entradas de mando simuladas y se probó en el teléfono a 862 × 405 dp y con viewport emulado de 640 × 360 dp. Se comprobó la búsqueda de OU de Gen 3, el filtro por generación, el retorno del foco y el Dinamax en una partida local con Aquamarine.
 - El simulador ejecutó Megaevolución, movimiento Z, Dinamax y Teracristalización en una sola partida individual de Sin restricciones, y Dinamax y Teracristalización en el mismo turno de dobles. Las pruebas de Gen 9 OU y Anything Goes comprueban que los reglamentos originales conservan sus restricciones y mecánicas.
+
+## Animaciones de entrada de Moemon — 1 de diciembre de 2026
+
+- Se resolvieron las 2050 asignaciones nacionales a 106 curvas distintas. El APK incorpora aproximadamente 21 KiB comprimidos para los datos y su renderizador.
+- En la WebView del teléfono conectado por USB, se reprodujeron entradas frontales y traseras en individuales y dobles simulados, un cambio de Pokémon, una variante shiny y el control de desactivación. El redibujado de la interfaz y Dynamax no repitieron la entrada.
+- Una partida offline real de dobles con Aquamarine reprodujo las cuatro entradas y llegó al menú de acciones del turno 1. La prueba de la ruta online utilizó protocolo simulado. Quedan pendientes una partida online en vivo y mediciones de GPU en dispositivos modestos.

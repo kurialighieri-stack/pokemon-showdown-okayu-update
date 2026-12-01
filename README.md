@@ -8,7 +8,7 @@ Okayu Update reúne un **gestor de modificaciones reversibles para Linux y Windo
 
 **Licencia del código propio: [GNU AGPL v3 o posterior — copyleft fuerte](LICENSE) (`AGPL-3.0-or-later`).**
 
-**Escritorio: alpha.4 para Linux y Windows x64, compatible con Pro 1.2.0 cuando sus archivos coinciden con el adaptador de cada plataforma. Android: 0.2.1, para Android 10 o posterior. El port Android todavía no tiene paridad funcional completa con escritorio.**
+**Escritorio: alpha.4 para Linux y Windows x64, compatible con Pro 1.2.0 cuando sus archivos coinciden con el adaptador de cada plataforma. Android: 0.2.2, para Android 10 o posterior. El port Android todavía no tiene paridad funcional completa con escritorio.**
 
 No es una versión oficial de Showdown, Showdex ni Showdown+.
 
@@ -20,7 +20,7 @@ Elige el paquete de tu plataforma. Las versiones de escritorio y Android se publ
 
 | Plataforma | Versión | Descarga | Requisitos |
 | --- | --- | --- | --- |
-| Android | **0.2.1 · APK** | [Descargar APK](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/download/android-v0.2.1/Pokemon-Showdown-Okayu-Android-0.2.1.apk) · [Release, fuentes y SHA-256](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/tag/android-v0.2.1) | Android 10+ y Android System WebView actualizado. La conexión se usa para combates online. No necesita Python, una instalación de Pro ni importar un XPI por separado. |
+| Android | **0.2.2 · APK** | [Descargar APK](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/download/android-v0.2.2/Pokemon-Showdown-Okayu-Android-0.2.2.apk) · [Release, fuentes y SHA-256](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/tag/android-v0.2.2) | Android 10+ y Android System WebView actualizado. La conexión se usa para combates online. No necesita Python, una instalación de Pro ni importar un XPI por separado. |
 | Linux x86_64 | alpha.4 | [Descargar ZIP Linux](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/download/v0.1.0-alpha.4/Pokemon-Showdown-Okayu-Update-v0.1.0-alpha.4-linux.zip) | Python 3.10+, Zenity y Pro 1.2.0 original en AppImage o extraído. |
 | Windows x64 | alpha.4 | [Descargar ZIP Windows](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/download/v0.1.0-alpha.4/Pokemon-Showdown-Okayu-Update-v0.1.0-alpha.4-windows.zip) | [Python 3.10+ con el lanzador `py`](https://www.python.org/downloads/windows/) y ZIP oficial de Pro 1.2.0 Windows x64. |
 
@@ -28,11 +28,11 @@ Elige el paquete de tu plataforma. Las versiones de escritorio y Android se publ
 
 Android incluye los componentes empaquetados en su APK. La release adjunta las fuentes y `SHA256SUMS.txt`; los paquetes de escritorio tienen sus propios archivos de comprobación. Consulta [todas las releases](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases).
 
-### Novedades de Android 0.2.1
+### Novedades de Android 0.2.2
 
-- Los sprites y las barras de vida mantienen su posición al abrir los menús de combate. El selector de objetivos muestra la eficacia y el nombre del movimiento en el idioma del juego.
-- El menú de ataques muestra multiplicadores de color por rival. La ficha del movimiento carga los iconos de tipo y categoría desde el APK.
-- Las partidas offline con el reglamento Sin restricciones avanzan al confirmar el equipo. Los rivales genéricos de la IA usan uno de 91 nombres artísticos de hololive.
+- Los sprites Moemon tienen animaciones procedurales al entrar y al cambiar de Pokémon. Las 1025 especies de la Pokédex Nacional tienen asignaciones frontales y traseras empaquetadas en el APK.
+- El interruptor **Animaciones de entrada de Moemon** está en Opciones de Showdown+.
+- En individuales, los Moemon quedan más cerca entre sí. Las barras de vida acompañan el desplazamiento horizontal.
 
 ## Inicio rápido (Android)
 
@@ -231,7 +231,7 @@ El diagnóstico contiene versiones, estado, nombres de archivos del programa y h
 - [Pruebas y alcance de escritorio](docs/VALIDATION.md).
 - [Guía Android y compilación](android/README.md).
 - [Pruebas y pendientes de Android](android/VALIDATION.md).
-- [Notas de Android 0.2.1](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/tag/android-v0.2.1).
+- [Notas de Android 0.2.2](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/tag/android-v0.2.2).
 - [Desarrollo con IA](AI_DISCLOSURE.md).
 - [Guía de contribución](CONTRIBUTING.md).
 
