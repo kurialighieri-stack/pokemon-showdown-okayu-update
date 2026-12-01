@@ -51,7 +51,7 @@ shutil.copy2(root/'android/app/src/main/res/drawable/okayu_icon.png',extras/'oka
 shutil.copytree(root/'android/app/src/main/assets/android/type-icons',extras/'type-icons')
 shutil.copytree(root/'android/app/src/main/assets/android/category-icons',extras/'category-icons')
 shutil.copytree(root/'android/app/src/main/assets/android/mechanic-icons',extras/'mechanic-icons')
-for name in ['moemon.js','moemon.css','moemon-entry.js']:
+for name in ['moemon.js','moemon.css','moemon-entry.js','ball-effects.js','ball-open.wav','ball-throw.wav']:
  shutil.copy2(root/'android/app/src/main/assets/android'/name,extras/name)
 shutil.copy2(root/'android/moemon/Moemon-Okayu.json',extras/'moemon-pack.json')
 shutil.copy2(root/'android/moemon/entry-data.js',extras/'moemon-entry-data.js')
@@ -70,7 +70,7 @@ for module in ['battle-messages','showdown-plus']:
    else:shutil.copy2(f,dest)
 # Only visible modules are loaded; no Electron scripts/Glass/streamer.
 html=html.replace('</head>','<link rel="stylesheet" href="/okayu/battle-messages.css"><link rel="stylesheet" href="/okayu/battle-layout.css"></head>')
-html=html.replace('</body>',''.join('<script defer src="/okayu/'+f+'"></script>' for f in ['bridge.js','layout.js','battle-messages.js','narration.js','themes.js','options.js','move-info.js','team-panel.js','battle-presentation.js','backgrounds.js','move-effectiveness.js','teambuilder.js','team-editor-view.js','team-editor-android.js','team-manager.js','home-dashboard.js','room-surfaces.js','battle-extras.js','moemon.js','moemon-entry-data.js','moemon-entry.js','battle-layout.js','gamepad.js'])+'</body>')
+html=html.replace('</body>',''.join('<script defer src="/okayu/'+f+'"></script>' for f in ['bridge.js','layout.js','battle-messages.js','narration.js','themes.js','options.js','move-info.js','team-panel.js','battle-presentation.js','backgrounds.js','move-effectiveness.js','teambuilder.js','team-editor-view.js','team-editor-android.js','team-manager.js','home-dashboard.js','room-surfaces.js','battle-extras.js','ball-effects.js','moemon.js','moemon-entry-data.js','moemon-entry.js','battle-layout.js','gamepad.js'])+'</body>')
 # Pure browser bridge/theme adapters remain upstream implementations.
 for filename,source in [('client-bridge.js',a.pro/'app/client-bridge.js'),('client-theme.js',root/'modules/theme-okayu/files/app/client-theme.js')]:
  shutil.copy2(source,extras/filename)
@@ -136,7 +136,13 @@ if plus.is_dir():
           cy = dock.bottom + anim.y + (0.5 - content.y - content.h) * height;
         }''')
  text=text.replace('window.__phdPlacementOf = placementOf;', '''window.__phdPlacementOf = placementOf;
-  window.__okayuPlusHitbox = sprite => hitboxOf(actionUrl(sprite, ""));''')
+  window.__okayuPlusHitbox = sprite => hitboxOf(actionUrl(sprite, ""));
+  window.__okayuPrepareSummon = sprite => {
+    const url = sprite?.sp && placementOf(sprite.sp) && actionUrl(sprite, "");
+    if (!url || hitboxDone.has(url)) return;
+    hitboxOf(url);
+    return new Promise(resolve => (hitboxWaiters[url] = hitboxWaiters[url] || []).push(resolve));
+  };''')
  moemon_pos='const css = pos.apply(this, arguments);'
  if text.count(moemon_pos)!=1:raise RuntimeError('Showdown+ scene position adapter no longer matches')
  text=text.replace(moemon_pos,moemon_pos+'\n      const moemon = window.okayuBattlePerspective?.moemonPosition(this, loc, obj, css, pos);\n      if (moemon) return moemon;')
@@ -192,6 +198,32 @@ for method in ['animSummon','animDragIn']:
  if wait > battle_code.index('};_proto3.',start):
   raise RuntimeError(f'No entry animation queue in {method}')
  battle_code=battle_code[:wait]+'window.okayuMoemonEntry?.queue(this,pokemon);\n'+battle_code[wait:]
+for method, prefix, returning in [('animSummon','pokemon,slot','false'),('animUnsummon','pokemon,instant','true')]:
+ start=battle_code.rindex(f'{method}=function {method}({prefix}')
+ effect=battle_code.index("this.scene.showEffect('pokeball',",start)
+ if effect > battle_code.index('};_proto3.',start):
+  raise RuntimeError(f'No native Poké Ball effect in {method}')
+ play=f'window.okayuBalls?.play(this,pokemon,{returning})'
+ if returning=='true':
+  battle_code=battle_code[:effect]+f'if (window.okayuBalls?.motionEnabled() !== false && !{play}) '+battle_code[effect:]
+ else:
+  cry=battle_code.index('if(this.cryurl){',start)
+  battle_code=battle_code[:effect]+'if (!okayuBallPlayed && window.okayuBalls?.motionEnabled() !== false) '+battle_code[effect:]
+  battle_code=battle_code[:cry]+f'var okayuBallPlayed={play};\nif(this.cryurl&&!okayuBallPlayed){{'+battle_code[cry+len('if(this.cryurl){'):]
+summon_delay='this.delay(this.scene.timeOffset+300/this.scene.acceleration)'
+if battle_code.count(summon_delay)!=2:
+ raise RuntimeError('Unexpected native materialization timing')
+battle_code=battle_code.replace(summon_delay,'this.delay(this.scene.timeOffset+(okayuBallPlayed||300)/this.scene.acceleration)')
+battle_script.write_text(battle_code)
+battle_script=out/'js/battle.js'
+battle_code=battle_script.read_text()
+for old,new in [
+ ('this.battle.scene.animSummon(pokemon,slot);','if(!window.okayuBalls?.deferSummon(this.battle.scene,pokemon,slot))this.battle.scene.animSummon(pokemon,slot);'),
+ ('if(this.scene.maybeCloseMessagebar(args,kwArgs)){','if(!window.okayuBalls?.collecting(this.scene)&&this.scene.maybeCloseMessagebar(args,kwArgs)){'),
+ ('this.run(this.stepQueue[this.currentStep]);\nthis.currentStep++;','var okayuOpening=window.okayuBalls?.opening(this);\nif(okayuOpening){\n animations=okayuOpening;\n break;\n}\nthis.run(this.stepQueue[this.currentStep]);\nthis.currentStep++;'),
+]:
+ if battle_code.count(old)!=1:raise RuntimeError('Opening battle adapter no longer matches pinned client')
+ battle_code=battle_code.replace(old,new)
 battle_script.write_text(battle_code)
 files={str(f.relative_to(out)):hashlib.sha256(f.read_bytes()).hexdigest() for f in out.rglob('*') if f.is_file() and f.name!='provenance.json'}
 (out/'provenance.json').write_text(json.dumps({'upstreamCommit':'f7dac498bb00b920227a32502267d7de358ae965','license':'AGPL-3.0','phase':'prototype','excluded':['glass','streamer'],'files':files},indent=2)+'\n')

@@ -317,7 +317,10 @@ function input(value, type, update, attrs={}) {
 }
 function select(value, values, update) {
  const el = node('select','field-value');
- for (const name of values) el.append(new Option(t(name),name,false,name===value));
+ for (const option of values) {
+  const [name,label]=Array.isArray(option)?option:[option,t(option)];
+  el.append(new Option(label,name,false,name===value));
+ }
  el.addEventListener('change',()=>update(el.value));
  return el;
 }
@@ -354,12 +357,13 @@ function editor(left, right) {
    field('Mote',input(current().nickname,'text',v=>{current().nickname=v;live?.edit(slot,'name',v);right.querySelector('.stage').replaceWith(stage());},{maxlength:24})),
    selectorField('ability',set.ability),selectorField('item',set.item),selectorField('tera',set.tera),selectorField('nature',set.nature));
  } else if (page === 'details') {
+  const balls=live?.ballOptions?.(set.ball)||{value:set.ball,choices:['Poké Ball','Super Ball','Ultra Ball','Honor Ball']};
   left.append(
    field('Nivel',input(set.level,'number',v=>{set.level=Math.min(100,Math.max(1,+v||1));live?.edit(slot,'level',set.level);render();},{min:1,max:100})),
    field('Sexo',select(set.gender,['Femenino','Masculino','Aleatorio'],v=>{set.gender=v;live?.edit(slot,'gender',v);})),
    field('Variocolor',toggle(set.shiny,v=>{current().shiny=set.shiny=v;live?.edit(slot,'shiny',set.shiny);right.querySelector('.stage').replaceWith(stage());})),
    field('Amistad',input(set.happiness,'number',v=>{set.happiness=Math.min(255,Math.max(0,+v));live?.edit(slot,'happiness',set.happiness);render();},{min:0,max:255})),
-   field('Poké Ball',select(set.ball,['Poké Ball','Super Ball','Ultra Ball','Honor Ball'],v=>{set.ball=v;live?.edit(slot,'pokeball',v);})));
+   field('Poké Ball',select(balls.value,balls.choices,v=>{set.ball=v;live?.edit(slot,'pokeball',v);})));
  } else if (page === 'moves') {
   moves.forEach((move,i)=>{const card=moveCard(move,i,()=>{
    if (reorderFrom !== null) {

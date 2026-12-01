@@ -5,9 +5,11 @@ import {randomOpponentName} from './opponent-names.ts';
 import {defaultRules, loadRules, renderRules} from './rules-view.ts';
 import type * as Media from './media.ts';
 
+type BallMember = {species: string; name?: string; pokeball?: string; shiny?: boolean};
+
 interface AppWindow extends Window {
   PS?: Showdown;
-  Teams?: {unpack(team: string): {species: string; shiny?: boolean}[] | null};
+  Teams?: {unpack(team: string): BallMember[] | null};
   okayuMenuIcon?: (name: string) => SVGElement;
   BattleSound?: {getSound(url: string): HTMLAudioElement | undefined; muted: boolean; bgmVolume: number};
   Dex?: {
@@ -22,7 +24,7 @@ interface AppWindow extends Window {
       ReturnType<NonNullable<AppWindow['Dex']>['getSpriteData']> | undefined;
   };
   okayuBridge?: {request(method: string, value: unknown): Promise<unknown>};
-  okayuOffline?: {open(): void; active(id: string): boolean; plusAsset(url:string): boolean};
+  okayuOffline?: {open(): void; active(id: string): boolean; plusAsset(url:string): boolean; ballTeam(id: string, side: string): BallMember[] | undefined};
 }
 
 const app = window as AppWindow;
@@ -69,6 +71,7 @@ function setup(ps: Showdown) {
   resultsButton.id = 'okayu-offline-results';
   resultsButton.hidden = true;
   let selected: Match | undefined;
+  let ballTeams: Partial<Record<string, BallMember[]>> = {};
   const thisSessionRules = new Map<string, Ruleset>();
   let outcome: Result | undefined;
   let screen = 'home';
@@ -351,6 +354,8 @@ function setup(ps: Showdown) {
       opponent: {...setup.opponent, name: randomOpponentName(setup.player.name, selected?.opponent.name)},
     };
     selected = match;
+    const unpack = (team: string | null) => team ? app.Teams?.unpack(team) ?? undefined : undefined;
+    ballTeams = {p1: unpack(match.player.team), p2: unpack(match.opponent.team)};
     spriteFallbacks.clear();
     outcome = undefined;
     resultPending = false;
@@ -610,7 +615,7 @@ function setup(ps: Showdown) {
   }
   app.okayuGamepad?.configure(store.controls.swap);
   void app.okayuBridge?.request('controller.config', store.controls).catch(() => {});
-  app.okayuOffline = {open, active: id => id === transport.id, plusAsset: url => !localFocused() || canDownloadSprites || plusActions.has(url)};
+  app.okayuOffline = {open, ballTeam: (id, side) => id === transport.id ? ballTeams[side] : undefined, active: id => id === transport.id, plusAsset: url => !localFocused() || canDownloadSprites || plusActions.has(url)};
 }
 
 function placeholder(name: string, type = 'Normal', sheet?: HTMLImageElement, icon = 0) {

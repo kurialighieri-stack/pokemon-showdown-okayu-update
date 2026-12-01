@@ -4,7 +4,7 @@
   ['teambuilder','edit','Teambuilder','Editor de equipos'],
   ['ladder','trophy','Ladder','Clasificación'],
   ['view-tournaments-all','flag','Tournaments','Torneos'],
-  ['plus','settings','Showdown+ Settings','Opciones de Showdown+'],
+  ['plus','settings','Animations','Animaciones'],
   ['battles','play','Watch a battle','Ver un combate'],
   ['users','search','Find a user','Buscar un usuario'],
   ['view-friends-all','users','Friends','Amigos'],

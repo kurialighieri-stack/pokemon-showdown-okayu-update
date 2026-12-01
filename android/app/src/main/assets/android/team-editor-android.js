@@ -166,6 +166,7 @@
    roster,slots,get label(){return team.name+' · '+(team.format||'Equipo');},
    theme:()=>PS.prefs.theme,
    translate:tr,
+   ballOptions:value=>window.okayuBalls.options(value,tr),
    display,elementName,
    available:count=>tr('{0} points available','{0} puntos disponibles').replace('{0}',count),
    searchLabel:label=>tr('Search','Buscar')+' · '+label,

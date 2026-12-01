@@ -184,7 +184,7 @@
   document.body.append(dialog);
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});
   header(dialog,{
-   label:phrase('Showdown+ Settings','Opciones de Showdown+'),icon:'settings',
+   label:phrase('Animations','Animaciones'),icon:'settings',
    iconAction:'back',labelAction:phrase('Close','Cerrar'),action:()=>dialog.close(),
   });
   const settings=[
@@ -198,6 +198,7 @@
    ['teraEffect',phrase('Terastallization effect','Efecto de teracristalización'),true],
    ['teraCache',phrase('Cache Tera sprites','Guardar sprites Tera en caché'),true],
    ['teraCacheSize',phrase('Tera cache limit','Límite de sprites Tera en caché'),12],
+   ['ballAnimations',phrase('Poké Ball animations','Animaciones de Poké Balls'),true],
    ['moemonEnabled',phrase('Moemon sprites','Sprites Moemon'),false],
    ['moemonEntryAnimations',phrase('Moemon entry animations','Animaciones de entrada de Moemon'),true],
    ['moemonScope',phrase('Use Moemon in','Usar Moemon en'),'both',[
@@ -237,6 +238,7 @@
      if(input.type==='number')input.value=output;
      try {
       await storage.set({[key]:output});
+      if(key==='ballAnimations')window.okayuBalls?.setEnabled(output);
       await window.okayuMoemon?.setPreference(key,output);
       feedback.textContent=phrase('Saved','Guardado');
      } catch {feedback.textContent=phrase('Could not save','No se pudo guardar');}

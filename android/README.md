@@ -86,7 +86,7 @@ El modo local se abre desde **Inicio → Combate offline**. El motor y los gener
 
 ## Sprites Moemon
 
-El APK incluye los sprites Moemon y los carga cuando activas **Sprites Moemon** en **Opciones de Showdown+**. Elige **Solo online**, **Solo offline** o **Ambos**. La opción viene desactivada inicialmente. Si faltan recursos para una forma concreta, el combate usa su sprite habitual.
+El APK incluye los sprites Moemon y los carga cuando activas **Sprites Moemon** en **Animaciones**. Elige **Solo online**, **Solo offline** o **Ambos**. La opción viene desactivada inicialmente. Si faltan recursos para una forma concreta, el combate usa su sprite habitual.
 
 En combate, pulsa **− / Select / View / Share** o toca **Diseños de Moemon** en la barra superior. Elige un Pokémon activo y después su diseño. La elección se guarda por especie y forma para futuras partidas. El número más bajo de la serie se usa inicialmente. Los archivos MASC quedan excluidos.
 
@@ -98,10 +98,16 @@ python3 android/tools/prepare-moemon.py /ruta/a/Moemon android/moemon/Moemon-Oka
 
 ### Entradas de Moemon
 
-En **Opciones de Showdown+ → Animaciones de entrada de Moemon** se pueden desactivar las entradas. Se respeta también la preferencia de movimiento reducido de la WebView. La opción se aplica tanto a partidas locales como online según el ámbito de Moemon.
+En **Animaciones → Animaciones de entrada de Moemon** se pueden desactivar las entradas. Se respeta también la preferencia de movimiento reducido de la WebView. La opción se aplica tanto a partidas locales como online según el ámbito de Moemon.
 
 [entry-assignments.tsv](moemon/entry-assignments.tsv) conserva las 2050 asignaciones y su procedencia. Las formas y diseños comparten el número nacional base. Para una excepción, se puede definir un par de identificadores frontal/trasero por ID de forma de Showdown o por ID de diseño en `okayuMoemonEntry.overrides`. El diseño tiene prioridad sobre la forma.
 
 Las curvas numéricas se derivan de [pret/pokeemerald](https://github.com/pret/pokeemerald/tree/3dfc6a03000c10c66923850a0e8b38539349a284), con la primera variante de cada familia trasera. El TSV acredita también a [Pokéemerald Expansion](https://github.com/rh-hideout/pokeemerald-expansion) y [PokéAPI](https://github.com/PokeAPI/pokeapi). Para regenerarlas, ejecutar `python3 android/tools/generate-moemon-entries.py DIRECTORIO` con los archivos `pokemon_animation.c`, `pokemon_animation.h` y `trig.c` de esa revisión en el directorio.
 
 Las entradas usan la imagen estática existente con pivote inferior y una capa de transformación adicional. Los cambios de pose de dos fotogramas se representan mediante esa misma imagen. Los brillos blanco y morado reutilizan la cadencia del brillo azul lento. El parpadeo se representa mediante cambios de brillo. Tras una búsqueda en el historial o una reconstrucción instantánea de la escena, solo se muestra la pose final.
+
+### Animaciones de Poké Ball
+
+El selector de **Detalles** del editor incluye las 28 esferas de la tabla de combate de [Pokéemerald Expansion](https://github.com/rh-hideout/pokeemerald-expansion/blob/master/src/pokeball.c). Las familias de partículas se inspiran en [battle_anim_throw.c](https://github.com/rh-hideout/pokeemerald-expansion/blob/master/src/battle_anim_throw.c). La representación, los efectos y los sonidos de Okayu reutilizan la hoja de objetos local o se generan para Android. El interruptor en **Animaciones** es independiente del de las animaciones de especie y respeta la preferencia de movimiento reducido.
+
+Las partidas offline usan la esfera del equipo cuando se puede identificar al ejemplar. En online, se usa la esfera del equipo propio que comunica el servidor. Cuando la información falta o la coincidencia es ambigua, se muestra una Poké Ball. Los valores de equipos importados se conservan hasta que se elige otra esfera en el editor.
