@@ -46,6 +46,7 @@ const iconPaths = {
  search:'M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm4.5 10.5 5 5',
  copy:'M8 8h12v12H8zM16 8V4H4v12h4',
  upload:'M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4',
+ share:'M12 15V3m-4 4 4-4 4 4M8 10H5v11h14V10h-3',
  download:'M12 4v12m-4-4 4 4 4-4M4 16v4h16v-4',
  trash:'M4 6h16M9 6V3h6v3M6 6l1 14h10l1-14M10 10v6m4-6v6',
 };
@@ -71,21 +72,19 @@ const labels = {
  species: 'Especie', move: 'Movimientos', item: 'Objeto', ability: 'Habilidad',
  nature: 'Naturaleza', tera: 'Teratipo',
 };
-const types = {
- Veneno:'#8542aa', Agua:'#1877ae', Fuego:'#b43e24', Normal:'#676778', Planta:'#367a35',
- Hielo:'#28798d', Eléctrico:'#8b6505', Psíquico:'#a72964', Lucha:'#982f42',
- Tierra:'#896336', Volador:'#555d98', Bicho:'#607323', Roca:'#796834',
- Fantasma:'#654687', Dragón:'#5637ab', Siniestro:'#564853', Acero:'#42656e', Hada:'#a93478',
-};
+const types = window.okayuThemes.elemental;
 const entry = (name, detail, description, type) => ({name, detail, description, type});
+const speciesEntry = (name, speciesTypes, dexNumber, generation, description) => ({
+ ...entry(name,speciesTypes.join(' / ')+' · #'+dexNumber,description),speciesTypes,dexNumber,generation,
+});
 const catalog = {
  species: [
-  entry('Toxapex','Veneno / Agua · #748','Defensa 152 · Defensa Especial 142', 'Veneno'),
-  entry('Mareanie','Veneno / Agua · #747','Evoluciona a Toxapex.', 'Veneno'),
-  entry('Alomomola','Agua · #594','Pokémon de apoyo con mucha salud.', 'Agua'),
-  entry('Ceruledge','Fuego / Fantasma · #937','Especialista en ataques físicos.', 'Fuego'),
-  entry('Slowbro','Agua / Psíquico · #080','Pokémon resistente a ataques físicos.', 'Agua'),
-  entry('Clodsire','Veneno / Tierra · #980','Especialista en defensa especial.', 'Veneno'),
+  speciesEntry('Toxapex',['Veneno','Agua'],748,7,'Defensa 152 · Defensa Especial 142'),
+  speciesEntry('Mareanie',['Veneno','Agua'],747,7,'Evoluciona a Toxapex.'),
+  speciesEntry('Alomomola',['Agua'],594,5,'Pokémon de apoyo con mucha salud.'),
+  speciesEntry('Ceruledge',['Fuego','Fantasma'],937,9,'Especialista en ataques físicos.'),
+  speciesEntry('Slowbro',['Agua','Psíquico'],80,1,'Pokémon resistente a ataques físicos.'),
+  speciesEntry('Clodsire',['Veneno','Tierra'],980,9,'Especialista en defensa especial.'),
  ],
  move: [
   entry('Búnker','Estado · 16 PP','Protege al usuario y envenena a quienes lo golpeen por contacto.', 'Veneno'),
@@ -130,7 +129,10 @@ const statNames = ['PS','Ataque','Defensa','At. Esp.','Def. Esp.','Velocidad'];
 const base = [50,63,152,53,142,35];
 let slot = live ? 0 : 2, moveSlot = 3, selectedMove = 0, reorderFrom = null;
 let theme = live ? live.theme() : palettes[params.get('theme')] ? params.get('theme') : 'okayu';
-let moveFilters={type:'',category:'',order:'name'};
+let pickerFilters;
+let summaryOrigin;
+let summaryResize;
+let exportingSummary=false;
 let page = 'team', origin = 'general', picker = null, candidate, filter = '', query = '';
 const sampleSet = {ability:'Regeneración', item:'Lodo Negro', nature:'Osada', tera:'Agua', level:100, gender:'Femenino', shiny:true, happiness:255, ball:'Poké Ball'};
 function sampleEditor(pokemon) {
@@ -141,10 +143,20 @@ function sampleEditor(pokemon) {
  };
 }
 const editorBySlot = live ? live.slots : roster.map(sampleEditor);
+const champions=!!live?.champions;
+const trainingLimit=champions?66:510;
+const trainingStatLimit=champions?32:252;
+const statPointLabel=champions?'PE':'EV';
 let {set, moves, training} = editorBySlot[slot];
 let draft;
 let textSession;
-function selectSlot(index) {
+let playSlotPreview = false;
+let cancelSlotPreview;
+function selectSlot(index, preview = false) {
+ if(slot!==index){
+  cancelSlotPreview?.();
+  playSlotPreview=preview&&!!roster[index];
+ }
  slot=index;
  ({set, moves, training}=editorBySlot[slot]);
  selectedMove=0;
@@ -157,12 +169,18 @@ const node = (tag, cls, content) => {
  return el;
 };
 const english = {
+ 'PE':'SP','PE utilizados':'SP invested','Distribución de puntos':'Stat point allocation','Restablecer puntos':'Reset stat points',
+ 'Ata.':'Atk','Def.':'Def','Vel.':'Spe','Total de bases':'Base stat total','EV invertidos':'EVs invested','Información':'Information','Compartir':'Share','No se pudo guardar la imagen.':'Could not save the image.','Otros datos':'Other details','Sin género':'Genderless',
+ 'Final':'Total','Base':'Base','Pot.':'Power','Prec.':'Acc.',
+ 'N.º Pokédex':'Pokédex No.','Sin movimientos':'No moves','No falla':'Never misses',
+
+ 'Filtrar especies':'Filter species','Generación':'Generation','Número de Pokédex':'Pokédex number',
  'Filtrar':'Filter','Filtrar movimientos':'Filter moves','Aplicar filtros':'Apply filters','Tipo':'Type','Clase':'Category','Orden':'Sort','Todas':'All','Alfabético':'Alphabetical','Mayor potencia':'Highest power',
  'Equipo':'Team','Editar Pokémon':'Edit Pokémon','Entrenamiento':'Training','General':'General',
  'Estadísticas':'Stats','Movimientos':'Moves','Detalles':'Details','Especie':'Species',
  'Mote':'Nickname','Habilidad':'Ability','Objeto':'Item','Teratipo':'Tera Type','Naturaleza':'Nature',
  'Nivel':'Level','Sexo':'Gender','Variocolor':'Shiny','Amistad':'Happiness','Poké Ball':'Poké Ball',
- 'Anterior':'Previous','Siguiente':'Next','Más acciones':'More actions','Validar':'Validate',
+ 'Anterior':'Previous','Siguiente':'Next','Más acciones':'More actions','Sprites predilectos':'Favorite sprites','Reglamento':'Ruleset','Validar equipo':'Validate team',
  'Editor de texto':'Text editor','Editar equipo':'Edit team','Equipo anterior':'Previous team','Siguiente equipo':'Next team',
  'Renombrar':'Rename','Nuevo equipo':'New team','Eliminar equipo':'Delete team','Copiar':'Copy','Pegar':'Paste',
  'Cambios guardados.':'Changes saved.','Texto copiado.':'Text copied.','El portapapeles está vacío.':'Clipboard is empty.',
@@ -224,25 +242,40 @@ function typeBadge(type) {
  const badge = node('span','badge',live?.elementName(type)||type);
  const icon=typeIcon(type);
  if(icon)badge.prepend(icon);
- badge.style.setProperty('--element',types[type] || types.Normal);
+ badge.style.setProperty('--element',type==='Astral'?'color-mix(in srgb,'+types.Dragón+' 50%,'+types.Hielo+')':types[type]||types.Normal);
  return badge;
 }
+const spriteSubjects = new WeakMap();
 function sprite(species, shiny, cls) {
  const img = node('img',cls);
  img.alt = species;
- const id = species.toLowerCase();
- img.dataset.species = id;
- const suffix = shiny ? '-shiny' : '';
- try {
-  const art = Dex.getSpriteData(species,true,{gen:9,shiny,noScale:true});
-  img.src = new URL(art.url,'https://play.pokemonshowdown.com/').href;
- } catch {
-  img.src = 'https://play.pokemonshowdown.com/sprites/ani' + suffix + '/' + id + '.gif';
- }
- img.addEventListener('error', () => {
-  img.src = 'https://play.pokemonshowdown.com/sprites/gen5' + suffix + '/' + id + '.png';
- }, {once:true});
+ img.dataset.species = species.toLowerCase();
+ spriteSubjects.set(img,{species,shiny});
+ drawSprite(img,species,shiny);
  return img;
+}
+function drawSprite(img,species,shiny) {
+ const form = live && window.okayuSpritePreview?.form(species) || species;
+ const id = typeof Dex === 'undefined' ? form.toLowerCase() : Dex.species.get(form).spriteid;
+ const suffix = shiny ? '-shiny' : '';
+ let art;
+ try {
+  const options = {gen:9,shiny,noScale:true};
+  art = live && window.okayuSpritePreview?.get(species,options);
+  art ||= Dex.getSpriteData(form,true,options);
+ } catch {}
+ spriteSubjects.get(img).art=art;
+ const source = art?.url || 'https://play.pokemonshowdown.com/sprites/ani' + suffix + '/' + id + '.gif';
+ const url = new URL(source,source.startsWith('/okayu/')?location.origin:'https://play.pokemonshowdown.com/').href;
+ img.toggleAttribute('data-static-sprite',!!art?.okayuStatic);
+ if(img.src===url)return;
+ img.onerror=()=>{
+  img.onerror=null;
+  img.removeAttribute('data-static-sprite');
+  const directory=id==='xerneas-neutral'?'home-centered':'gen5';
+  img.src='https://play.pokemonshowdown.com/sprites/'+directory+suffix+'/'+id+'.png';
+ };
+ img.src=url;
 }
 function title(text, subtitle) {
  if (live && subtitle.includes('Equipo de muestra')) subtitle = live.label;
@@ -265,11 +298,16 @@ function openPicker(kind, returnTo = page) {
  const name = kind === 'move' ? moves[moveSlot]?.name : kind === 'species' ? current()?.species : set[kind];
  candidate = catalog[kind].find(item => item.name === name || item.value === name) || catalog[kind][0];
  query = filter = '';
- if(kind==='move')moveFilters={type:'',category:'',order:'name'};
+ pickerFilters={type:'',category:'',generation:'',order:'name'};
  go('picker');
 }
 function back() {
  if (page === 'text') {if(allowTextExit()){const destination=textSession.origin;textSession=null;go(destination);}return;}
+ if (page === 'summary') {
+  go(summaryOrigin);
+  root.querySelector('[data-open-summary]')?.focus();
+  return;
+ }
  if (page === 'picker') {if (!current()) selectSlot(Math.max(0,roster.findIndex(Boolean)));go(origin);}
  else if (page === 'training') go('stats');
  else if (page !== 'team') go('team');
@@ -278,10 +316,22 @@ function back() {
 function stage() {
  const part = node('section','stage');
  const figure = node('div','sprite-frame');
- figure.append(sprite(current().species,page === 'details' ? set.shiny : current().shiny,'hero-sprite'));
+ const species=current().species;
+ const shiny=page === 'details' ? set.shiny : current().shiny;
+ const portrait=sprite(species,shiny,'hero-sprite');
+ figure.append(portrait);
+ if(playSlotPreview){
+  playSlotPreview=false;
+  if(live)cancelSlotPreview=window.okayuMoemonEntry?.preview(portrait,species,()=>spriteSubjects.get(portrait).art,{gen:9,shiny,noScale:true});
+ }
  const badges = node('div','badges');
  badges.append(...current().types.map(typeBadge));
- part.append(figure,node('h2','',live?.display('species',current().species)||current().species),node('p','', [current().nickname,levelText(set.level)].filter(Boolean).join(' · ')),badges);
+ const speciesName=live?.display('species',species)||species;
+ const nickname=current().nickname?.trim();
+ const hasNickname=nickname&&nickname.toLowerCase()!==species.toLowerCase()&&nickname.toLowerCase()!==speciesName.toLowerCase();
+ const level=levelText(set.level);
+ part.append(figure,node('h2','',hasNickname?nickname:speciesName),
+  node('p','',hasNickname?speciesName+' · '+level:level),badges);
  return part;
 }
 const fieldIcons={'Mote':'edit','Nivel':'level','Sexo':'details','Variocolor':'ability','Amistad':'heart','Poké Ball':'team'};
@@ -342,8 +392,8 @@ function editor(left, right) {
  left.append(title('Editar Pokémon','Gen 9 · Equipo de muestra'),nav);
  if (live) {
   const neighbors=node('nav','neighbors');
-  const previous=withIcon(button('Anterior',()=>{selectSlot(slot-1);render();},'pill'),'back');
-  const next=button('Siguiente',()=>{selectSlot(slot+1);render();},'pill');
+  const previous=withIcon(button('Anterior',()=>{selectSlot(slot-1,true);render();},'pill'),'back');
+  const next=button('Siguiente',()=>{selectSlot(slot+1,true);render();},'pill');
   next.append(glyph('forward'));
   previous.disabled=!roster[slot-1];
   next.disabled=!roster[slot+1];
@@ -355,11 +405,12 @@ function editor(left, right) {
  if (page === 'general') {
   left.append(selectorField('species',current().species),
    field('Mote',input(current().nickname,'text',v=>{current().nickname=v;live?.edit(slot,'name',v);right.querySelector('.stage').replaceWith(stage());},{maxlength:24})),
-   selectorField('ability',set.ability),selectorField('item',set.item),selectorField('tera',set.tera),selectorField('nature',set.nature));
+   selectorField('ability',set.ability),selectorField('item',set.item),
+   ...(!champions?[selectorField('tera',set.tera)]:[]),selectorField('nature',set.nature));
  } else if (page === 'details') {
   const balls=live?.ballOptions?.(set.ball)||{value:set.ball,choices:['Poké Ball','Super Ball','Ultra Ball','Honor Ball']};
   left.append(
-   field('Nivel',input(set.level,'number',v=>{set.level=Math.min(100,Math.max(1,+v||1));live?.edit(slot,'level',set.level);render();},{min:1,max:100})),
+   field('Nivel',champions?node('span','field-value',levelText(set.level)):input(set.level,'number',v=>{set.level=Math.min(100,Math.max(1,+v||1));live?.edit(slot,'level',set.level);render();},{min:1,max:100})),
    field('Sexo',select(set.gender,['Femenino','Masculino','Aleatorio'],v=>{set.gender=v;live?.edit(slot,'gender',v);})),
    field('Variocolor',toggle(set.shiny,v=>{current().shiny=set.shiny=v;live?.edit(slot,'shiny',set.shiny);right.querySelector('.stage').replaceWith(stage());})),
    field('Amistad',input(set.happiness,'number',v=>{set.happiness=Math.min(255,Math.max(0,+v));live?.edit(slot,'happiness',set.happiness);render();},{min:0,max:255})),
@@ -405,9 +456,9 @@ function editor(left, right) {
   });
   const points=node('div','stat-budget');
   const budgetBar=node('progress');
-  budgetBar.max=510;budgetBar.value=budget(training);
-  budgetBar.setAttribute('aria-label',t('EV utilizados'));
-  points.append(node('strong','',budget(training)+' / 510 EV'),budgetBar);
+  budgetBar.max=trainingLimit;budgetBar.value=budget(training);
+  budgetBar.setAttribute('aria-label',t(champions?'PE utilizados':'EV utilizados'));
+  points.append(node('strong','',budget(training)+' / '+trainingLimit+' '+t(statPointLabel)),budgetBar);
   overview.append(points);
   const open=withIcon(button('Editar entrenamiento',()=>{
    draft=structuredClone(training);go('training');
@@ -435,12 +486,13 @@ function stats(model) {
   return i===0 ? raw+set.level+10 : Math.floor((raw+5)*(nature.includes('↑ '+fullNames[i]) ? 1.1 : nature.includes('↓ '+fullNames[i]) ? .9 : 1));
  });
 }
-function radar() {
+function radar(overview = false, model = training) {
  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
- svg.setAttribute('viewBox','0 0 320 208');
+ svg.setAttribute('viewBox',overview?'82 25 156 158':'0 0 320 208');
  svg.setAttribute('role','img');
- const values=stats(training);
+ const values=stats(model);
  svg.setAttribute('aria-label',statNames.map((name,i)=>t(name)+' '+values[i]).join(', '));
+ const radius=overview?49:72;
  const point = (i,r) => [160+Math.sin(i*Math.PI/3)*r,104-Math.cos(i*Math.PI/3)*r];
  function shape(tag,attrs) {
   const el=document.createElementNS(svg.namespaceURI,tag);
@@ -448,52 +500,64 @@ function radar() {
   svg.append(el);
   return el;
  }
- for(const r of [24,48,72]) shape('polygon',{class:'radar-grid',points:statNames.map((_,i)=>point(i,r).join(',')).join(' ')});
+ for(const r of [radius/3,radius*2/3,radius]) shape('polygon',{class:'radar-grid',points:statNames.map((_,i)=>point(i,r).join(',')).join(' ')});
  statNames.forEach((name,i)=>{
-  const [x,y]=point(i,72),[lx,ly]=point(i,93);
+  const [x,y]=point(i,radius),[lx,ly]=point(i,overview?radius+15:93);
   shape('line',{class:'radar-grid',x1:160,y1:104,x2:x,y2:y});
-  shape('text',{x:lx,y:ly,'text-anchor':'middle'}).textContent=t(name)+' '+values[i];
+  shape('text',{x:lx,y:ly,'text-anchor':'middle'}).textContent=overview?t(['PS','Ata.','Def.','At. Esp.','Def. Esp.','Vel.'][i]):t(name)+' '+values[i];
  });
- const scale=Math.max(450,...values);
- shape('polygon',{class:'radar-value',points:values.map((v,i)=>point(i,72*v/scale).join(',')).join(' ')});
+ // Fixed compression keeps high stats within the graph without normalizing each Pokémon.
+ const scale=champions?180:300;
+ const axis=Math.max(champions?250:450,...values);
+ const calculated=values.map((v,i)=>point(i,radius*(overview?1-Math.exp(-v/scale):v/axis)));
+ shape('polygon',{class:'radar-value',points:calculated.map(pair=>pair.join(',')).join(' ')});
+ if(overview)for(const [cx,cy] of calculated)shape('circle',{class:'radar-marker',cx,cy,r:2.15});
  return svg;
 }
 function trainingView(left,right) {
- left.append(title('Entrenamiento','EV · IV · '+(live?.display('species',current().species)||current().species)));
+ left.append(title('Entrenamiento',(champions?t(statPointLabel)+' · ':'EV · IV · ')+(live?.display('species',current().species)||current().species)));
  const box=node('div','training-summary');
  const total=node('strong','budget');
- const bar=node('progress'); bar.max=510;bar.setAttribute('aria-label',t('EV utilizados'));
+ const bar=node('progress'); bar.max=trainingLimit;bar.setAttribute('aria-label',t(champions?'PE utilizados':'EV utilizados'));
+ const chart=champions?node('div','training-live-radar'):null;
+ const pointLimit=i=>Math.max(0,Math.min(trainingStatLimit,trainingLimit-budget(draft)+draft.evs[i]));
  const update=()=>{
-  total.textContent=budget(draft)+' / 510 EV';
+  if(chart)chart.replaceChildren(radar(false,draft));
+  total.textContent=budget(draft)+' / '+trainingLimit+' '+t(statPointLabel);
   bar.value=budget(draft);
-  remaining.textContent=live ? live.available(510-budget(draft)) : (510-budget(draft))+' puntos disponibles';
+  remaining.textContent=live ? live.available(trainingLimit-budget(draft)) : (trainingLimit-budget(draft))+' puntos disponibles';
   const values=stats(draft);
   right.querySelectorAll('.final-stat').forEach((el,i)=>{el.textContent=values[i];});
   right.querySelectorAll('.ev-bar').forEach((el,i)=>{
+   if(champions)el.max=pointLimit(i);
    el.value=draft.evs[i];
-   el.style.setProperty('--ev-fill',(100*draft.evs[i]/252)+'%');
+   el.style.setProperty('--ev-fill',(100*draft.evs[i]/trainingStatLimit)+'%');
   });
-  right.querySelectorAll('[data-stat^="evs-"]').forEach((el,i)=>{el.value=draft.evs[i];});
+  right.querySelectorAll('[data-stat^="evs-"]').forEach((el,i)=>{
+   if(champions)el.max=pointLimit(i);
+   el.value=draft.evs[i];
+  });
  };
  const remaining=node('p');
- box.append(node('h2','',t('Distribución de EV')),total,remaining,bar);
+ box.append(node('h2','',t(champions?'Distribución de puntos':'Distribución de EV')),total,remaining,bar);
  left.append(box,selectorField('nature',set.nature),
-  withIcon(button('Restablecer EV',()=>{draft.evs.fill(0);render();},'pill secondary'),'reset'),
-  withIcon(button('IV al máximo',()=>{draft.ivs.fill(31);render();},'pill secondary'),'ability'));
- const table=node('section','training-table');
+  withIcon(button(champions?'Restablecer puntos':'Restablecer EV',()=>{draft.evs.fill(0);render();},'pill secondary'),'reset'));
+ if(chart)left.append(chart);
+ if(!champions)left.append(withIcon(button('IV al máximo',()=>{draft.ivs.fill(31);render();},'pill secondary'),'ability'));
+ const table=node('section',champions?'training-table training-points':'training-table');
  const header=node('div','training-row training-head');
- for(const label of ['Característica','EV','IV','Final']) header.append(node('strong','column-title',t(label)));
+ for(const label of ['Característica',statPointLabel,...(!champions?['IV']:[]),'Final']) header.append(node('strong','column-title',t(label)));
  table.append(header);
  statNames.forEach((name,i)=>{
   const detail=node('div','stat-label');
   const trend=catalog.nature.find(item=>item.name===set.nature)?.detail||'';
   const mark=live ? live.natureTrend(set.nature,i) : trend.includes('↑ '+name)?' ↑':trend.includes('↓ '+name)?' ↓':'';
   const progress=node('input','ev-bar');
-  progress.type='range';progress.min=0;progress.max=252;progress.step=1;
+  progress.type='range';progress.min=0;progress.max=trainingStatLimit;progress.step=1;
   progress.style.setProperty('--meter-color',statColors[i]);
-  progress.setAttribute('aria-label','EV · '+t(name));
+  progress.setAttribute('aria-label',t(statPointLabel)+' · '+t(name));
   const setEV=value=>{
-   const limit=Math.max(0,Math.min(252,510-budget(draft)+draft.evs[i]));
+   const limit=pointLimit(i);
    draft.evs[i]=Math.max(0,Math.min(limit,Math.trunc(+value)||0));
    update();
   };
@@ -502,14 +566,14 @@ function trainingView(left,right) {
   const row=node('div','training-row');
   row.append(detail);
   table.append(row);
-  for(const key of ['evs','ivs']){
-   const max=key==='evs'?252:31;
+  for(const key of (champions?['evs']:['evs','ivs'])){
+   const max=key==='evs'?trainingStatLimit:31;
    const control=input(draft[key][i],'number',v=>{
     if(key==='evs'){setEV(v);return;}
     draft.ivs[i]=Math.max(0,Math.min(max,Math.trunc(+v)||0));
     control.value=draft[key][i];
     update();
-   },{min:0,max,'aria-label':key.toUpperCase()+' '+t(name),'data-stat':key+'-'+i});
+   },{min:0,max,'aria-label':(key==='evs'?t(statPointLabel):'IV')+' '+t(name),'data-stat':key+'-'+i});
    row.append(control);
   }
   row.append(node('output','final-stat'));
@@ -537,7 +601,9 @@ function teamView(left,right) {
  left.append(title('Equipo','Gen 9 · Equipo de muestra'));
  roster.forEach((pokemon,i)=>{
   const el=button('',()=>{
-   if (pokemon){selectSlot(i);go('team');}
+   if (pokemon){
+    if(slot!==i){selectSlot(i,true);go('team');}
+   }
    else {selectSlot(i);openPicker('species','team');}
   },'pill roster',i===slot);
   if(pokemon) {
@@ -548,7 +614,7 @@ function teamView(left,right) {
   } else el.append(glyph('plus'),node('strong','',t('Añadir Pokémon')));
   el.addEventListener('okayu:preview',()=>{
    if(slot===i)return;
-   selectSlot(i);
+   selectSlot(i,true);
    for(const [index,row] of [...left.querySelectorAll('.roster')].entries())row.setAttribute('aria-pressed',String(index===i));
    right.replaceChildren();
    teamSummary(right);
@@ -558,7 +624,17 @@ function teamView(left,right) {
  teamSummary(right);
 }
 function teamSummary(right) {
- if (!current()) {right.append(node('p','feedback',t('Añade un Pokémon para empezar.')));return;}
+ const actions=node('div','team-actions');
+ if(current())actions.append(withIcon(button('Editar Pokémon →',()=>go('general'),'pill primary'),'edit'));
+ if(live){
+  const validate=withIcon(button('Validar equipo',()=>live.validate(validate),'pill'),'check');
+  validate.dataset.okayuValidate='';
+  actions.append(validate);
+ }
+ if(!current()){
+  right.append(node('p','feedback',t('Añade un Pokémon para empezar.')),actions);
+  return;
+ }
  right.append(stage());
  const summary=node('div','identity');
  for(const key of ['ability','item','nature']) {
@@ -571,8 +647,6 @@ function teamSummary(right) {
   detail.append(emblem,copy);
   summary.append(detail);
  }
- const actions=node('div','team-actions');
- actions.append(withIcon(button('Editar Pokémon →',()=>go('general'),'pill primary'),'edit'));
  right.append(summary,actions);
 }
 function applyCandidate() {
@@ -584,7 +658,7 @@ function applyCandidate() {
   return;
  }
  if(picker==='species'){
-  const types=candidate.detail.split(' · ')[0].split(' / ');
+  const types=candidate.speciesTypes;
   const previous=current();
   roster[slot]={species:candidate.name,nickname:previous?.nickname || '',types,shiny:set.shiny};
  } else if(picker==='move') moves[moveSlot]=candidate;
@@ -592,6 +666,7 @@ function applyCandidate() {
  go(origin);
 }
 const normalized = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const searchID = normalizedText => normalizedText.replace(/[^a-z0-9]/g,'');
 function pickerView(left,right) {
  left.append(title(labels[picker],'Elige una opción'));
  const currentSelection=node('div','selection');
@@ -604,29 +679,37 @@ function pickerView(left,right) {
  search.type='search';search.placeholder=live ? live.searchLabel(t(labels[picker])) : 'Buscar '+labels[picker].toLowerCase()+'…';search.value=query;
  search.setAttribute('aria-label',search.placeholder);
  const filters=node('div','filters');
- const options={ability:['Normal','Oculta'],nature:['Neutra'],tera:['Tipos originales'], species:['Agua','Veneno','Fuego'],item:['Recuperación','Protección','Sin objeto']};
+ const options={ability:['Normal','Oculta'],nature:['Neutra'],tera:['Tipos originales'],item:['Recuperación','Protección','Sin objeto']};
  const results=node('div','results'+(picker==='tera'?' type-grid':''));
  let limit=80;
  const description=node('div','picker-detail');
  function refresh(){
+  const needle=normalized(query.trim());
+  const idNeedle=searchID(needle);
   const match=catalog[picker].filter(item=>{
    const haystack=normalized(item.name+' '+item.detail+' '+(item.id||''));
+   if(!haystack.includes(needle)&&(!idNeedle||!searchID(normalized(item.name)).includes(idNeedle)&&!item.id?.includes(idNeedle)))return false;
+   if(picker==='species')return (!pickerFilters.type||item.speciesTypes.includes(pickerFilters.type))&&
+    (!pickerFilters.generation||item.generation===Number(pickerFilters.generation));
    if(picker==='move'){
     const category=item.moveClass||({Físico:'Physical',Especial:'Special',Estado:'Status'})[item.detail.split(' · ')[0]];
-    return haystack.includes(normalized(query))&&(!moveFilters.type||item.type===moveFilters.type)&&
-     (!moveFilters.category||category===moveFilters.category);
+    return (!pickerFilters.type||item.type===pickerFilters.type)&&
+     (!pickerFilters.category||category===pickerFilters.category);
    }
    const filtered=filter==='Tipos originales'?current()?.types.includes(item.type):!filter||normalized(haystack+' '+(item.type||'')).includes(normalized(filter));
-   return haystack.includes(normalized(query))&&filtered;
+   return filtered;
   });
   if(picker==='move'){
    const power=item=>item.basePower||Number(item.description.match(/Potencia (\d+)/)?.[1])||0;
    match.sort((a,b)=>{
     if(live&&(a.value===''||b.value===''))return Number(a.value==='')-Number(b.value==='');
-    return (moveFilters.order==='power'?power(b)-power(a):0)||a.name.localeCompare(b.name);
+    return (pickerFilters.order==='power'?power(b)-power(a):0)||a.name.localeCompare(b.name);
    });
-   if(!match.includes(candidate))candidate=match[0];
+  } else if(picker==='species'){
+   const dexNumber=item=>item.dexNumber>0?item.dexNumber:Infinity;
+   match.sort((a,b)=>(pickerFilters.order==='dex'?dexNumber(a)-dexNumber(b):0)||a.name.localeCompare(b.name));
   }
+  if((picker==='species'||picker==='move')&&!match.includes(candidate))candidate=match[0];
   results.replaceChildren(...match.slice(0,limit).map(item=>{
    const row=button('',()=>{
     candidate=item;refresh();
@@ -659,27 +742,36 @@ function pickerView(left,right) {
   description.replaceChildren();
   if (candidate) description.append(info(candidate),withIcon(button('Confirmar selección',applyCandidate,'pill primary'),'check'));
  }
- if(picker==='move'){
-  const dialog=node('dialog','move-filter-dialog');
-  dialog.setAttribute('aria-label',t('Filtrar movimientos'));
-  const selectFilter=(label,entries,value)=>{
+ if(picker==='move'||picker==='species'){
+  const move=picker==='move';
+  const heading=t(move?'Filtrar movimientos':'Filtrar especies');
+  const dialog=node('dialog',move?'move-filter-dialog':'species-filter-dialog');
+  dialog.setAttribute('aria-label',heading);
+  dialog.append(node('h2','',heading));
+  const fields=new Map();
+  const selectFilter=(key,label,entries)=>{
    const control=node('select','field-value');control.setAttribute('aria-label',t(label));
-   for(const [key,name] of entries)control.append(new Option(name,key,false,key===value));
+   for(const [id,name] of entries)control.append(new Option(name,id));
    dialog.append(field(label,control));
-   return control;
+   fields.set(key,control);
   };
-  dialog.append(node('h2','',t('Filtrar movimientos')));
-  const type=selectFilter('Tipo',[['',t('Todos')],...Object.keys(elements).map(name=>[name,live?.elementName(name)||name])],moveFilters.type);
-  const category=selectFilter('Clase',[['',t('Todas')],['Physical',t('Físico')],['Special',t('Especial')],['Status',t('Estado')]],moveFilters.category);
-  const order=selectFilter('Orden',[['name',t('Alfabético')],['power',t('Mayor potencia')]],moveFilters.order);
+  const typeOptions=Object.keys(move?elements:types).map(name=>[name,live?.elementName(name)||name]);
+  selectFilter('type','Tipo',[['',t('Todos')],...typeOptions]);
+  if(move){
+   selectFilter('category','Clase',[['',t('Todas')],['Physical',t('Físico')],['Special',t('Especial')],['Status',t('Estado')]]);
+  } else {
+   const generations=Array.from({length:9},(_,index)=>String(index+1));
+   selectFilter('generation','Generación',[['',t('Todas')],...generations.map(gen=>[gen,t('Generación')+' '+gen])]);
+  }
+  selectFilter('order','Orden',[['name',t('Alfabético')],move?['power',t('Mayor potencia')]:['dex',t('Número de Pokédex')]]);
   const bar=node('footer','footer');
   bar.append(button('Volver',()=>dialog.close(),'back'),button('Aplicar filtros',()=>{
-   moveFilters={type:type.value,category:category.value,order:order.value};
-   limit=80;refresh();dialog.close();
+   for(const [key,control] of fields)pickerFilters[key]=control.value;
+   limit=80;results.scrollTop=0;refresh();dialog.close();
   },'pill primary'));
   dialog.append(bar);
   const filterButton=withIcon(button('Filtrar',()=>{
-   type.value=moveFilters.type;category.value=moveFilters.category;order.value=moveFilters.order;
+   for(const [key,control] of fields)control.value=pickerFilters[key];
    dialog.showModal();
   },'pill'),'search');
   filterButton.setAttribute('aria-haspopup','dialog');
@@ -774,7 +866,8 @@ function textEditor(left,right) {
    if(!whole){selectSlot(Math.min(slot,Math.max(0,roster.filter(Boolean).length-1)));go('team');}
   }),upload);
  if(whole) {
-  left.append(manage('Nuevo equipo','plus',()=>{if(allowTextExit())live.createTeam();}),
+  const create=manage('Nuevo equipo','plus',()=>{if(allowTextExit())live.createTeam(create);});
+  left.append(create,
    manage('Renombrar','edit',()=>{name.focus();name.select();}));
   const heading=node('nav','text-team-nav');
   const previous=manage('Equipo anterior','back',()=>{if(allowTextExit())live.neighbor(-1);});
@@ -813,7 +906,212 @@ function textEditor(left,right) {
  card.append(tools,field,apply);
  right.append(card);
 }
+function fullSummary(frame){
+ const pokemon=current();
+ const detail=live.summary(slot);
+ frame.classList.add('full-summary');
+ const [primary,secondary]=pokemon.types;
+ window.okayuThemes.applyElemental(root,primary,secondary,!!live.dark?.());
+ root.toggleAttribute('data-summary-quiet',!!live.quietMotion?.());
+ root.toggleAttribute('data-summary-shiny',!!set.shiny);
+ const symbol=typeIcon(primary);
+ if(symbol){
+  symbol.classList.add('summary-element-watermark');
+  frame.append(symbol);
+ }
+ const content=node('div','summary-grid');
+ const heading=title('Información','');
+ const pattern=node('div','summary-pattern');
+ pattern.setAttribute('aria-hidden','true');
+ frame.append(pattern,heading,content);
+ const appIcon=node('img','summary-app-icon');
+ appIcon.src='/okayu/okayu-icon.png';
+ appIcon.alt='';
+ heading.querySelector('.menu-icon').replaceWith(appIcon);
+ const card=(parent,label,icon)=>{
+  const section=node('section','summary-card');
+  const h=withIcon(node('h2','',t(label)),icon);
+  section.tabIndex=0;
+  section.dataset.okayuSummaryCard='';
+  section.setAttribute('aria-label',h.textContent);
+  section.append(h);
+  parent.append(section);
+  return section;
+ };
+ const row=(list,label,value,icon,glyphName)=>{
+  const entry=node('div','summary-data-row');
+  if(glyphName)entry.append(typeof glyphName==='string'?glyph(glyphName):glyphName);
+  const name=node('dt','',t(label));
+  const data=node('dd');
+  if(icon)data.append(icon);
+  data.append(value);
+  entry.append(name,data);
+  list.append(entry);
+  return data;
+ };
+ const itemIcon=value=>{
+  const style=live.itemIcon(value);
+  const icon=node('span','item-sprite');
+  if(!style)return null;
+  icon.style.cssText=style;
+  return icon;
+ };
+ const identity=node('section','summary-profile');
+ identity.tabIndex=0;
+ identity.dataset.okayuSummaryCard='';
+ const portrait=stage();
+ if(primary) {
+  const watermark=typeIcon(primary);
+  if(watermark) {
+   watermark.classList.add('summary-portrait-watermark');
+   portrait.querySelector('.sprite-frame').prepend(watermark);
+  }
+ }
+ identity.append(portrait);
+ const basics=node('dl');
+ const ball=live.ballOptions(set.ball);
+ const ballLabel=ball.choices.find(([key])=>key===ball.value)?.[1]||ball.value;
+ const gender={F:'Femenino',M:'Masculino',N:'Sin género'}[detail.gender]||set.gender;
+ if(detail.number>0)row(basics,'N.º Pokédex','#'+String(detail.number).padStart(4,'0'),null,'book');
+ row(basics,'Sexo',t(gender),null,'users');
+ row(basics,'Poké Ball',ballLabel,itemIcon(ball.value),'team');
+ identity.append(basics);
+ content.append(identity);
+
+ const statistics=card(content,'Estadísticas','stats');
+ statistics.classList.add('summary-statistics');
+ const table=node('table','summary-stats');
+ const header=table.createTHead().insertRow();
+ for(const label of ['', 'Final',statPointLabel,...(!champions?['IV']:[]),'Base']){
+  const cell=node('th','',t(label));
+  cell.scope='col';
+  header.append(cell);
+ }
+ const values=stats(training);
+ const body=table.createTBody();
+ statNames.forEach((label,i)=>{
+  const tr=body.insertRow();
+  tr.style.setProperty('--stat-color',statColors[i]);
+  const name=node('th','',t(label));
+  name.scope='row';
+  tr.append(name);
+  const trend=live.natureTrend(set.nature,i).trim();
+  for(const value of [trend?trend+' '+values[i]:values[i],training.evs[i],...(!champions?[training.ivs[i]]:[]),detail.base[i]])
+   tr.insertCell().textContent=value;
+  if(training.evs[i]===detail.evPerStat)tr.cells[2].classList.add('summary-best');
+  if(!champions&&training.ivs[i]===31)tr.cells[3].classList.add('summary-best');
+  if(trend)tr.cells[1].dataset.trend=trend==='↑'?'boost':'drop';
+ });
+ const chart=node('div','summary-chart');chart.append(radar(true));
+ const measurements=node('div','summary-measurements');measurements.append(table,chart);
+ const totals=node('div','summary-totals');
+ const bst=detail.base.reduce((sum,value)=>sum+value,0);
+ const baseTotal=node('span','',t('Total de bases')+' ');
+ baseTotal.append(node('strong','',bst));
+ const bstBar=node('progress');
+ bstBar.max=Math.max(bst,800);bstBar.value=bst;bstBar.setAttribute('aria-label',t('Total de bases'));
+ const evTotal=node('span','',t(statPointLabel)+' ');
+ evTotal.append(node('strong','',budget(training)+(detail.evLimit?' / '+detail.evLimit:'')));
+ evTotal.title=t(champions?'PE utilizados':'EV invertidos');
+ totals.append(baseTotal,bstBar,evTotal);
+ statistics.append(measurements,totals);
+ const attacks=card(content,'Movimientos','moves');
+ attacks.classList.add('summary-attacks');
+ const list=node('ul','summary-moves');
+ for(const move of moves.filter(move=>move.value)){
+  const attack=node('li');
+  attack.style.setProperty('--move-color',types[move.type]||types.Normal);
+  const imprint=typeIcon(move.type);
+  if(imprint){imprint.classList.add('summary-move-imprint');attack.append(imprint);}
+  const label=node('strong','',move.name);
+  const meta=node('span','summary-move-meta');
+  const accuracy=move.accuracy===true?t('No falla'):Number.isFinite(move.accuracy)?move.accuracy+'%':'—';
+  meta.textContent=[t(move.category),t('Pot.')+' '+(move.basePower||'—'),t('Prec.')+' '+accuracy].join(' · ');
+  const text=node('div','summary-move-copy');text.append(label,meta);
+  attack.append(typeBadge(move.type),text,node('span','summary-pp',(move.maxPP??move.pp)+' PP'));
+  list.append(attack);
+ }
+ attacks.append(list.children.length?list:node('p','summary-description',t('Sin movimientos')));
+ const traits=card(content,'General','general');
+ traits.classList.add('summary-traits');
+ const attributes=node('dl');
+ const ability=row(attributes,'Habilidad',live.display('ability',set.ability),null,'ability');
+ if(detail.ability&&set.ability!=='Sin habilidad')ability.append(node('p','summary-description',detail.ability));
+ row(attributes,'Naturaleza',live.display('nature',set.nature),null,'nature');
+ row(attributes,'Objeto',live.display('item',set.item),null,itemIcon(set.item));
+ traits.append(attributes);
+
+ const other=card(content,'Otros datos','details');
+ other.classList.add('summary-other');
+ const extras=node('dl');
+ const friendship=row(extras,'Amistad',set.happiness+' / 255',null,'heart');
+ const friendshipMeter=node('progress');
+ friendshipMeter.max=255;friendshipMeter.value=set.happiness;friendshipMeter.setAttribute('aria-label',t('Amistad'));
+ friendship.append(friendshipMeter);
+ if(!champions)row(extras,'Teratipo',typeBadge(live.typeLabel(set.tera)),null,'tera');
+ else other.classList.add('summary-champions');
+ row(extras,'Variocolor',t(set.shiny?'Sí':'No'),null,'ability');
+ other.append(extras);
+ summaryResize=new ResizeObserver(()=>{
+  content.style.removeProperty('--summary-scale');
+  content.style.removeProperty('--summary-height');
+  const style=getComputedStyle(frame);
+  const available=frame.clientHeight-parseFloat(style.paddingBottom)-parseFloat(style.paddingTop)-
+   heading.getBoundingClientRect().height-parseFloat(style.rowGap)-2;
+  const natural=content.getBoundingClientRect().height;
+  if(available<=0||!natural)return;
+  const scale=Math.min(1,available/natural);
+  if(scale<1)content.style.setProperty('--summary-scale',scale);
+  content.style.setProperty('--summary-height',Math.floor(available/scale)+'px');
+ });
+ summaryResize.observe(frame);
+}
+async function shareSummary(){
+ if(exportingSummary)return;
+ exportingSummary=true;
+ const originalFooter=root.querySelector('.footer');
+ const copy=root.cloneNode(true);
+ const footer=copy.querySelector('.footer');
+ const notice=copy.querySelector('.summary-export-status');
+ const images=[...root.querySelectorAll('img')];
+ copy.dataset.summaryExport='';
+ copy.dataset.summaryQuiet='';
+ copy.style.fontFamily=getComputedStyle(root).fontFamily;
+ footer.style.height=originalFooter.getBoundingClientRect().height+'px';
+ footer.replaceChildren(node('span','summary-export-credit','Pokemon Showdown: Okayu Edition'));
+ notice?.remove();
+ for(const el of copy.querySelectorAll('[tabindex],[data-okayu-pad-focus],[autofocus]')){
+  el.removeAttribute('tabindex');
+  el.removeAttribute('data-okayu-pad-focus');
+  el.removeAttribute('autofocus');
+ }
+ try{
+  await Promise.all([...copy.querySelectorAll('img')].map(async(img,index)=>{
+   const source=images[index].currentSrc||images[index].src;
+   if(source.startsWith('blob:')){
+    const response=await fetch(source);
+    if(!response.ok)throw Error('Sprite unavailable');
+    const blob=await response.blob();
+    img.src=await new Promise((resolve,reject)=>{
+     const reader=new FileReader();
+     reader.onload=()=>resolve(reader.result);
+     reader.onerror=reject;
+     reader.readAsDataURL(blob);
+    });
+   }else img.src=source;
+  }));
+  await live.saveSummaryImage(copy.outerHTML);
+ }catch{
+  const status=root.querySelector('.summary-export-status');
+  if(status){
+   status.textContent=t('No se pudo guardar la imagen.');
+   status.hidden=false;
+   setTimeout(()=>{status.hidden=true;status.textContent='';},4000);
+  }
+ }finally{exportingSummary=false;}
+}
 function render(){
+ summaryResize?.disconnect();
  const palette=palettes[live?.theme() || theme] || palettes.okayu;
  for(const [role,key] of [['banner','banner'],['paper','paper'],['ink','bg'],['accent','accent']]){
   root.style.setProperty('--okayu-theme-'+role,palette[key]);
@@ -824,11 +1122,22 @@ function render(){
  root.dataset.picker=page==='picker'?picker:'';
  const frame=node('div','frame');
  const left=node('section','left'),right=node('section','right');
- if(page==='team') teamView(left,right);
+ if(page==='summary') fullSummary(frame);
+ else if(page==='team') teamView(left,right);
  else if(page==='training') trainingView(left,right);
  else if(page==='picker') pickerView(left,right);
  else if(page==='text') textEditor(left,right); else editor(left,right);
- frame.append(left,right);
+ if(page!=='summary')frame.append(left,right);
+ if(page==='team'&&live&&roster.some(Boolean)){
+  const label=t('Sprites predilectos');
+  const sprites=withIcon(button('',()=>live.chooseSprites(sprites),'team-sprite-designs'),'team');
+  sprites.dataset.okayuTeamSprites='';
+  sprites.title=label;
+  sprites.setAttribute('aria-label',label);
+  sprites.setAttribute('aria-haspopup','dialog');
+  sprites.hidden=!live.canChooseSprites();
+  frame.append(sprites);
+ }
  const footer=node('footer','footer');
  if(page!=='team'||live) footer.append(withIcon(button('Volver',back,'back'),'back'));
  else footer.append(node('span','','Teambuilder'));
@@ -837,14 +1146,42 @@ function render(){
  for(const opt of chooseTheme.options) opt.textContent=palettes[opt.value].name;
  if (live) {
   const controls=node('div','team-actions');
-  if (page==='team') {
-   const status=node('span','validation-status');
-   status.setAttribute('role','status');
-   const validate=withIcon(button('Validar',()=>live.validate(validate,status),'back'),'check');
-   validate.dataset.okayuValidate='';
-   controls.append(status,validate);
+  if(page==='summary'){
+   controls.classList.add('summary-neighbors');
+   for(const [delta,label,icon] of [[-1,'Anterior','back'],[1,'Siguiente','forward']]){
+    const target=slot+delta;
+    const control=withIcon(button(label,()=>{
+     selectSlot(target,true);
+     render();
+     const next=root.querySelector('[data-summary-nav="'+delta+'"]:enabled')||
+      root.querySelector('[data-summary-nav]:enabled');
+     next?.focus();
+    },'back'),icon);
+    control.dataset.summaryNav=delta;
+    control.disabled=!roster[target];
+    controls.append(control);
+   }
+   if(live.saveSummaryImage){
+    const share=withIcon(button('Compartir',shareSummary,'back'),'share');
+    share.dataset.summaryShare='';
+    controls.append(share);
+    const status=node('output','summary-export-status');
+    status.hidden=true;
+    status.setAttribute('role','status');
+    footer.append(status);
+   }
   }
-  if(page!=='text') controls.append(withIcon(button('Editor de texto',()=>openText(page==='team'||!current()?'team':'set'),'back'),'general'));
+  if (page==='team') {
+   const rules=withIcon(button('Reglamento',()=>live.chooseRules(rules),'back'),'book');
+   rules.dataset.okayuChooseRules='';
+   controls.append(rules);
+  }
+  if(current()&&(page==='team'||Object.hasOwn(tabs,page))){
+   const full=withIcon(button('Información',()=>{summaryOrigin=page;go('summary');},'back'),'general');
+   full.dataset.openSummary='';
+   controls.append(full);
+  }
+  if(page!=='text'&&page!=='summary') controls.append(withIcon(button('Editor de texto',()=>openText(page==='team'||!current()?'team':'set'),'back'),'general'));
   footer.append(controls);
  } else footer.append(chooseTheme);
  root.replaceChildren(frame,footer);
@@ -861,7 +1198,14 @@ else {
 root.addEventListener('keydown',event=>{
  if(event.key==='Escape') {event.preventDefault();event.stopPropagation();back();}
 });
-return {back,openTeamText(){openText('team');}};
+return {back,stopPreview(){cancelSlotPreview?.();summaryResize?.disconnect();},openTeamText(){openText('team');},refreshSprites(){
+ const sprites=root.querySelector('[data-okayu-team-sprites]');
+ if(sprites)sprites.hidden=!live.canChooseSprites();
+ for(const image of root.querySelectorAll('img[data-species]')){
+  const subject=spriteSubjects.get(image);
+  if(subject)drawSprite(image,subject.species,subject.shiny);
+ }
+}};
 };
 const demo = document.querySelector('html[data-okayu-preview] #preview');
 if (demo) window.mountOkayuTeam(demo);

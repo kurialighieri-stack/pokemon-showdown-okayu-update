@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Teams} from '@pkmn/sim';
+import {validateSavedTeam} from '../src/rules.ts';
 import {LocalBattle} from '../src/session.ts';
 import {OfflineStore} from '../src/store.ts';
 
@@ -314,4 +315,44 @@ Ability: Flash Fire
   await until(() => saw('|-terastallize|p1a: Manaphy') && saw('|-start|p1b: Centiskorch|Dynamax'));
   battle.command({type: 'forfeit'});
   await until(() => events.some(event => event.type === 'result'));
+});
+
+test('unrestricted accepts past species, held items and moves against a generated team', async t => {
+  for (const game of ['singles', 'doubles']) {
+    await t.test(game, async () => {
+      const {battle, current, until} = makeBattle();
+      const team = Teams.pack(Teams.import(`Mawile-Mega @ Mawilite
+Ability: Huge Power
+- Swords Dance
+- Return
+
+Xerneas @ Power Herb
+Ability: Fairy Aura
+- Geomancy
+- Moonblast
+
+Magearna @ Fairium Z
+Ability: Soul-Heart
+- Fleur Cannon
+
+Togekiss
+Ability: Serene Grace
+- Air Slash`));
+      await battle.start({game, mode: 'random', ruleset: 'okayufree', difficulty: 'easy',
+        player: {name: 'Test', team}, opponent: {name: 'CPU', team: null}}, [1, 2, 3, 4]);
+      await until(() => current()?.teamPreview);
+      battle.command({type: 'choose', request: current().rqid, choice: 'team 1234'});
+      await until(() => current()?.active?.length === (game === 'doubles' ? 2 : 1));
+      battle.command({type: 'forfeit'});
+    });
+  }
+});
+
+
+test('standalone validation reports every incompatible member and accepts the same team in unrestricted play', () => {
+  const team = Teams.pack(Teams.import('Xerneas\n- Geomancy\n\nTogekiss\n- Air Slash'));
+  const errors = validateSavedTeam(team, 'singles', 'gen9ou');
+  assert.ok(errors.some(issue => issue.includes('Xerneas')));
+  assert.ok(errors.some(issue => issue.includes('Togekiss')));
+  assert.deepEqual(validateSavedTeam(team, 'singles', 'okayufree'), []);
 });

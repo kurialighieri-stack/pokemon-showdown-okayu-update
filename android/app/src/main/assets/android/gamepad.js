@@ -8,7 +8,7 @@
  };
  let swapButtons=false;
  const directions={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
- const selector='button,a[href],input:not([type=hidden]),select,textarea,summary,[contenteditable]:not([contenteditable=false]),[role=button],[role=option],[role=tab],[role=switch]';
+ const selector='button,a[href],input:not([type=hidden]),select,textarea,summary,[data-okayu-summary-card],[data-okayu-validation-issue],[contenteditable]:not([contenteditable=false]),[role=button],[role=option],[role=tab],[role=switch]';
  const writing='textarea,input:not([type]),input:is([type=text],[type=search],[type=email],[type=password],[type=url],[type=tel],[type=number]),[contenteditable]:not([contenteditable=false])';
  const query=(selector,root=document)=>root.querySelector(selector);
  const all=(selector,root=document)=>[...root.querySelectorAll(selector)];
@@ -370,6 +370,7 @@
   const validate=find('[data-okayu-validate],[data-okayu-team-options]');
   add(marked,marked===back?1:0);
   add(validate,6);
+  add(find('[data-okayu-team-sprites]'),10);
   const replayToggle=query('#okayu-replay-toggle');
   if(battleStage(scope)){
    add(query('[data-battle-tool=moemon]'),10);
@@ -438,8 +439,10 @@
   const moveInfoOpen=scope[0]?.matches?.('[data-okayu-move-info]');
   const dpad=action.startsWith('dpad-');
   const direction=dpad?action.slice(5):action;
-  if(action==='moemon'&&(stage||scope[0]?.id==='okayu-moemon-menu')){
-   window.okayuMoemon?.open();
+  const spritePicker=action==='moemon'&&targets.find(control=>control.matches('[data-okayu-team-sprites]'));
+  if(action==='moemon'&&(stage||spritePicker||scope[0]?.id==='okayu-moemon-menu')){
+   if(spritePicker)spritePicker.click();
+   else window.okayuMoemon?.open();
    schedule();return;
   }
   if(action==='previousPokemon'&&html.classList.contains('okayu-battle')&&window.okayuBattleExtras?.toggleReplay()){
@@ -485,7 +488,10 @@
   } else if(/^(previous|next)(Section|Pokemon)$/.test(action))shortcuts(action,scope);
   schedule();
  }
- window.okayuGamepad={configure(swap){swapButtons=!!swap;schedule();},input,keyboardInset,activeDialog};
+ window.okayuGamepad={restoreFocus(control){
+  if(family&&reconcile().targets.includes(control))mark(control,true);
+  else control.focus();
+ },configure(swap){swapButtons=!!swap;schedule();},input,keyboardInset,activeDialog};
  document.addEventListener('pointerdown',reset,true);
  document.addEventListener('focusin',schedule);
  addEventListener('okayu:pause',()=>{keyboardInset(0);input('generic','reset');});

@@ -124,3 +124,10 @@ html:root body dialog.okayu-offline .offline-rules-search:focus-visible::placeho
 .offline-rules-bans summary {cursor:pointer;font-weight:700}
 
 .offline-rules-generation {max-width:6em;padding-inline:.5em}
+
+#okayu-team-rules .offline-footer .offline-validation-game {margin-inline-start:auto;width:auto}
+#okayu-team-validation .offline-validation-issues {
+ margin:0;padding:.7em 1em .7em 2em;background:var(--offline-paper);border-radius:12px;
+ overflow-wrap:anywhere;
+}
+#okayu-team-validation .offline-validation-issues li+li {margin-block-start:.45em}

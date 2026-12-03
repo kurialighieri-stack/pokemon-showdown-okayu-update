@@ -37,11 +37,6 @@
  background:#16121c!important;color:white!important;outline:2px solid var(--okayu-theme-banner,#a75cb5)!important;
 }
 #okayu-moemon-menu .okayu-moemon-card[aria-pressed=true] {border-color:var(--okayu-theme-banner,#a75cb5)!important}
-html body #okayu-plus-options[open] {
- display:grid!important;grid-template-rows:auto minmax(0,1fr) auto auto;overflow:hidden!important;
-}
-#okayu-plus-options .okayu-plus-options-list {min-height:0;align-content:start;overflow:auto}
-
 /* Reserve the widest action column in every phase, including while it is hidden. */
 .okayu-active-battle[data-okayu-moemon-field] {
  --okayu-moemon-main-width:clamp(170px,23.8vw,255px);

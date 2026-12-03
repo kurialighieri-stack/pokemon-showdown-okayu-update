@@ -43,7 +43,7 @@
  }
 
  function spriteWidth(size,sprite){
-  return sprite.sp?.okayuMoemonEnlarged?size.width/2:sprite.sp?.okayuMoemon?size.width:0;
+  return sprite.sp?.okayuStaticEnlarged?size.width/2:sprite.sp?.okayuStatic?size.width:0;
  }
 
  function enemyCardGeometry(panel,scale,property='--okayu-moemon-enemy-x'){
@@ -67,7 +67,7 @@
   const cards=battle.farSide.active.flatMap(pokemon=>{
    const sprite=pokemon?.sprite,panel=sprite?.__phdPanel;
    if(!panel||pokemon.fainted)return [];
-   const plus=!sprite.sp?.okayuMoemon&&window.__phdPlacementOf?.(sprite.sp);
+   const plus=!sprite.sp?.okayuStatic&&window.__phdPlacementOf?.(sprite.sp);
    if(!plus)panel.style.removeProperty(property);
    const card=enemyCardGeometry(panel,scale,property);
    if(!card)return [];
@@ -153,7 +153,7 @@
   const near=activeSprites(battle.nearSide);
   const far=activeSprites(battle.farSide);
   const sprites=[...near,...far];
-  const hasMoemon=sprites.some(sprite=>sprite.sp?.okayuMoemon);
+  const hasMoemon=sprites.some(sprite=>sprite.sp?.okayuStatic);
   root.toggleAttribute('data-okayu-moemon-field',hasMoemon);
   dockMechanics(root);
   const row=root.querySelector('.phd-row.player');
@@ -200,19 +200,19 @@
    for(const [index,{sprite,panel,card,size}] of allies.entries()){
     const minimum=Math.max(0,(spriteWidth(size,sprite)-card.width)/2);
     const remaining=allies.slice(index+1).reduce((total,ally)=>total+ally.card.width+laneGap,0);
-    const preferred=card.left+(sprite.sp?.okayuMoemon?singlesInset:0);
+    const preferred=card.left+(sprite.sp?.okayuStatic?singlesInset:0);
     const start=Math.max(left,minimum,Math.min(preferred,right-remaining-card.width));
     const offset=(start-card.left)/scale+'px';
     if(panel.style.getPropertyValue('--okayu-moemon-card-x')!==offset)panel.style.setProperty('--okayu-moemon-card-x',offset);
     left=start+card.width+laneGap;
    }
   }
-  const enemyPanels=new Set(far.filter(sprite=>sprite.sp?.okayuMoemon).map(sprite=>sprite.__phdPanel).filter(Boolean));
+  const enemyPanels=new Set(far.filter(sprite=>sprite.sp?.okayuStatic).map(sprite=>sprite.__phdPanel).filter(Boolean));
   const obstacles=[
    actionLane,...(railWidth?[railLane]:[]),rect(root.querySelector('.phd-team.enemy'),true),
    ...sprites.map(sprite=>sprite.__phdPanel||sprite.$statbar?.[0])
     .filter(panel=>!enemyPanels.has(panel)).map(panel=>rect(panel,true)),
-   ...sprites.filter(sprite=>sprite.sp&&!sprite.sp.okayuMoemon).map(sprite=>{
+   ...sprites.filter(sprite=>sprite.sp&&!sprite.sp.okayuStatic).map(sprite=>{
     const {left,top,width,height}=scene.pos({x:sprite.x,y:sprite.y,z:sprite.z},sprite.sp);
     return {left:stage.left+left*scale,top:stage.top+top*scale,
      right:stage.left+(left+width)*scale,bottom:stage.top+(top+height)*scale};
@@ -225,7 +225,7 @@
    x:sprite.x,y:sprite.y,z:sprite.z,
   });
   for(const sprite of near){
-   if(!sprite.sp?.okayuMoemon)continue;
+   if(!sprite.sp?.okayuStatic)continue;
    const card=rect(sprite.__phdPanel||sprite.$statbar?.[0],true);
    if(!card)continue;
    const size=units(sprite);
@@ -234,7 +234,7 @@
    // Fit only the extra enlargement from Dynamax if a narrow lane cannot contain it.
    const neighbors=allies.filter(ally=>ally.sprite!==sprite).map(ally=>rect(ally.panel,true)).filter(Boolean);
    const available=Math.min(cx-gap,right-cx,...neighbors.map(box=>Math.abs(cx-(box.left+box.right)/2)-box.width/2-gap));
-   const factor=sprite.sp.okayuMoemonEnlarged?Math.min(1,Math.max(.5,2*available/size.width)):1;
+   const factor=sprite.sp.okayuStaticEnlarged?Math.min(1,Math.max(.5,2*available/size.width)):1;
    const half=size.width*factor/2;
    const box={left:cx-half,right:cx+half,top:card.top-size.height*factor,bottom:card.top};
    mark(sprite,box,factor);
@@ -242,7 +242,7 @@
   }
   const field={left:gap,top:gap,right:innerWidth-gap,bottom:Math.min(height-gap,hud?.top||height-gap)};
   const rivals=far.flatMap(sprite=>{
-   if(!sprite.sp?.okayuMoemon)return [];
+   if(!sprite.sp?.okayuStatic)return [];
    const size=units(sprite);
    const card=sprite.__phdPanel&&enemyCardGeometry(sprite.__phdPanel,scale);
    const slot=battle.farSide.active.findIndex(p=>p?.sprite===sprite);
@@ -252,14 +252,14 @@
    return [{sprite,size,desired}];
   });
   const candidates=(factor)=>rivals.map(({sprite,size,desired})=>{
-   const fit=sprite.sp.okayuMoemonEnlarged?factor:1;
+   const fit=sprite.sp.okayuStaticEnlarged?factor:1;
    const scaled={width:size.width*fit,height:size.height*fit};
    const target={left:desired.left+(size.width-scaled.width)/2,top:desired.top};
    return rivalPlacements(sprite,sprite.__phdPanel,scaled,target,field,obstacles,scale)
     .map(placement=>({...placement,factor:fit}));
   });
   let rivalLayout=chooseRivals(candidates(1));
-  if(!rivalLayout.length&&rivals.some(({sprite})=>sprite.sp.okayuMoemonEnlarged)){
+  if(!rivalLayout.length&&rivals.some(({sprite})=>sprite.sp.okayuStaticEnlarged)){
    rivalLayout=chooseRivals(candidates(.5));
   }
   if(rivalLayout.length){
@@ -278,7 +278,7 @@
    }
    const fallback=[];
    for(const {sprite,size,desired} of rivals){
-    const factor=sprite.sp.okayuMoemonEnlarged?.5:1;
+    const factor=sprite.sp.okayuStaticEnlarged?.5:1;
     const box=placeOnField(size.width*factor,size.height*factor,desired,field,occupied);
     if(!box)continue;
     occupied.push(box);
@@ -344,7 +344,7 @@
   plusDock(scene,sp){return anchors.get(scene)?.get(sp);},
   anchor(scene,sp,original){if(scene.battle?.gameType!=='doubles'||sp.__phdFront!==false)return original;const a=anchors.get(scene)?.get(sp);return a?{...original,...a}:original;},
   moemonPosition(scene,loc,sp,css,nativePos){
-   const anchor=sp?.okayuMoemon&&moemonAnchors.get(scene)?.get(sp);
+   const anchor=sp?.okayuStatic&&moemonAnchors.get(scene)?.get(sp);
    if(!anchor)return null;
    const rest=nativePos.call(scene,{x:anchor.x,y:anchor.y,z:anchor.z},sp);
    const width=css.width*anchor.factor,height=css.height*anchor.factor;

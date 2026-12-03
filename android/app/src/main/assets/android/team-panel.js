@@ -2,6 +2,13 @@
 (()=>{
  if(window.okayuTeamPanel)return;let index=0,currentRoom=null,detail,confirm,back,committing=false;
  const teamModes=new Set(['pokemon','forced']);
+ const choosingLeads=()=>document.documentElement.hasAttribute('data-okayu-leads');
+ const pickerActive=phase=>teamModes.has(phase)||choosingLeads();
+ const selector='.switchmenu [data-cmd^="/switch "]';
+ const cardsIn=root=>[...(choosingLeads()?root.querySelector('.switchcontrols')||root:root).querySelectorAll(selector)];
+ const disabled=card=>card.getAttribute('aria-disabled')==='true'||card.classList.contains('disabled');
+ const slotOf=card=>Number(card.dataset.cmd.split(' ')[1])-1;
+ const phrase=(en,es)=>window.okayuRoomSurfaces?.phrase(en,es)||es;
  function clear(){detail?.remove();confirm?.remove();back?.remove();detail=confirm=back=null;}
  function addType(element,type){
   const path=window.okayuMoveEffectiveness?.iconPath(type);
@@ -9,7 +16,7 @@
   element.append(window.TL?TL(Dex.types.get(type)):type);
  }
  function preview(root,room){
-  const cards=[...root.querySelectorAll('.switchmenu [data-cmd^="/switch "]')],card=cards.find(b=>Number(b.dataset.cmd.split(' ')[1])===index+1)||cards[0];if(!card)return;
+  const cards=cardsIn(root),card=cards.find(b=>slotOf(b)===index&&(!choosingLeads()||!disabled(b)))||cards.find(b=>!disabled(b))||cards[0];if(!card)return;
   index=Number(card.dataset.cmd.split(' ')[1])-1;for(const b of cards){b.classList.toggle('okayu-team-selected',b===card);b.setAttribute('aria-pressed',String(b===card));}
   const p=room.request?.side?.pokemon[index];if(!p)return;
   const dex=room.battle.dex,heading=document.createElement('h2');heading.textContent=p.name||p.ident.replace(/^p\d: /,'');detail.replaceChildren(heading);
@@ -20,19 +27,29 @@
   const full=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Información completa';full.append(summary);
   // Native tooltip provides exact known HP/status/stats; never estimate hidden data.
   room.battle.scene.tooltips.showTooltip(card);if(BattleTooltips.elem){const content=BattleTooltips.elem.cloneNode(true);BattleTooltips.hideTooltip();full.append(content);}detail.append(full);
-  confirm.disabled=card.getAttribute('aria-disabled')==='true'||card.classList.contains('disabled');confirm.onclick=e=>{e.preventDefault();e.stopPropagation();if(confirm.disabled)return;const target=root.querySelector('.switchmenu [data-cmd="/switch '+(index+1)+'"]');if(!target||target.getAttribute('aria-disabled')==='true'||target.classList.contains('disabled'))return;committing=true;try{target.click();}finally{committing=false;}};
+  confirm.disabled=disabled(card);confirm.onclick=e=>{e.preventDefault();e.stopPropagation();if(confirm.disabled)return;const target=cardsIn(root).find(b=>slotOf(b)===index);if(!target||disabled(target))return;committing=true;try{target.click();}finally{committing=false;}};
  }
  function sync(root,room,phase){
-  if(!teamModes.has(phase)){clear();return;}
+  if(!pickerActive(phase)){clear();return;}
   if(currentRoom!==room){currentRoom=room;index=0;}
   if(!detail){detail=document.createElement('section');detail.id='okayu-team-detail';detail.setAttribute('aria-label','Información del Pokémon seleccionado');confirm=document.createElement('button');confirm.id='okayu-team-confirm';confirm.textContent='Confirmar cambio';back=document.createElement('button');back.id='okayu-team-back';back.textContent='← Volver';back.onclick=e=>{e.preventDefault();e.stopPropagation();window.okayuAndroid.back();};document.body.append(detail,confirm,back);}
-  back.hidden=phase==='forced';for(const card of root.querySelectorAll('.switchmenu [data-cmd^="/switch "]')){const p=room.request?.side?.pokemon[Number(card.dataset.cmd.split(' ')[1])-1];if(!p)continue;let info=card.querySelector('.okayu-team-health');if(!info){info=document.createElement('small');info.className='okayu-team-health';card.append(info);}const value=(p.fainted?'Debilitado':p.hp+' / '+p.maxhp)+' · Nv. '+(p.level||100);if(info.textContent!==value)info.textContent=value;}
-  const selected=root.querySelector('.switchmenu [data-cmd="/switch '+(index+1)+'"]');if(selected)confirm.disabled=selected.getAttribute('aria-disabled')==='true'||selected.classList.contains('disabled');
+  const leads=choosingLeads();
+  const chosen=leads?(room.choices?.alreadySwitchingIn||[]):[];
+  const label=leads?phrase('Confirm Pokémon','Confirmar Pokémon'):phrase('Confirm switch','Confirmar cambio');
+  if(confirm.textContent!==label)confirm.textContent=label;
+  back.hidden=phase==='forced'||(leads&&!chosen.length);
+  for(const card of cardsIn(root)){
+   const order=chosen.indexOf(slotOf(card)+1)+1;
+   if(order&&card.dataset.okayuLead!==String(order))card.dataset.okayuLead=String(order);
+   if(!order&&card.hasAttribute('data-okayu-lead'))delete card.dataset.okayuLead;const p=room.request?.side?.pokemon[Number(card.dataset.cmd.split(' ')[1])-1];if(!p)continue;let info=card.querySelector('.okayu-team-health');if(!info){info=document.createElement('small');info.className='okayu-team-health';card.append(info);}const level=phrase('Lv.','Nv.')+' '+(p.level||100);const value=leads?level:(p.fainted?'Debilitado':p.hp+' / '+p.maxhp)+' · '+level;if(info.textContent!==value)info.textContent=value;}
+  const cards=cardsIn(root);
+  const selected=cards.find(card=>slotOf(card)===index);if(selected)confirm.disabled=disabled(selected);
+  if(leads&&selected&&disabled(selected)){const available=cards.find(card=>!disabled(card));if(available)index=slotOf(available);}
 
-  if(detail.__request!==room.request||detail.__selected!==index||detail.__source!==root.querySelector('.switchmenu')){detail.__request=room.request;detail.__selected=index;detail.__source=root.querySelector('.switchmenu');preview(root,room);}
+  if(detail.__request!==room.request||detail.__selected!==index||detail.__source!==root.querySelector('.switchmenu')||detail.__leadCount!==chosen.length){detail.__request=room.request;detail.__leadCount=chosen.length;detail.__selected=index;detail.__source=root.querySelector('.switchmenu');preview(root,room);}
  }
  function inspect(event){
-  if(committing||!teamModes.has(document.documentElement.dataset.okayuMenu))return;
+  if(committing||!pickerActive(document.documentElement.dataset.okayuMenu))return;
   const card=event.target.closest?.('.okayu-active-battle .switchmenu [data-cmd^="/switch "]');
   if(!card)return;
   if(event.type==='click'){event.preventDefault();event.stopImmediatePropagation();}

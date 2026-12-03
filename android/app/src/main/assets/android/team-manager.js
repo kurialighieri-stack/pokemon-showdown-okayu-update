@@ -17,6 +17,37 @@
  function remember(){
   localStorage.setItem(namespace,JSON.stringify({favorites:[...favorites],opened}));
  }
+ const approvalsKey='okayu.team-approvals.v2';
+ let savedApprovals;
+ try {savedApprovals=JSON.parse(localStorage.getItem(approvalsKey));} catch {}
+ const approvals=new Map(Object.entries(savedApprovals||{}));
+ function saveApprovals(){
+  try{localStorage.setItem(approvalsKey,JSON.stringify(Object.fromEntries(approvals)));}catch{}
+ }
+ function approval(team){
+  const record=approvals.get(team.key);
+  return record&&record.rule.id===team.format&&record.snapshot===PS.teams.packAll([team])?record:undefined;
+ }
+ function invalidateApprovals(){
+  if(!approvals.size)return;
+  // Drop stale records on every Showdown team change, including changes outside the Okayu editor.
+  const teams=new Map(PS.teams.list.map(team=>[team.key,team]));
+  let changed=false;
+  for(const key of approvals.keys()){
+   const team=teams.get(key);
+   if(!team||!approval(team)){approvals.delete(key);changed=true;}
+  }
+  if(changed)saveApprovals();
+ }
+ function approvalBadge(team,record){
+  const label=record.rule.name;
+  const badge=node('span','manager-team-approved');
+  badge.title=tr('Validated locally','Validado localmente')+' · '+label;
+  badge.setAttribute('role','img');
+  badge.setAttribute('aria-label',badge.title);
+  badge.append(icon('check'));
+  return badge;
+ }
  const cache=new WeakMap();
  function sets(team){
   const old=cache.get(team);
@@ -42,10 +73,13 @@
  }
  const state={filter:'',sort:'recent',query:'',selected:'',scroll:0};
  let mounted, scheduled;
+ let formatLabels;
  const folderName=key=>key.slice(0,-1)||tr('Uncategorized','Sin categoría');
  function formatName(id='gen9'){
   const format=id||'gen9';
-  const name=BattleLog.formatName(format);
+  if(format==='gen9okayufreesingles')return tr('Unrestricted · Singles','Sin restricciones · Individual');
+  if(format==='gen9okayufreedoubles')return tr('Unrestricted · Doubles','Sin restricciones · Dobles');
+  const name=formatLabels?.get(format)||BattleLog.formatName(format);
   const generation=format.match(/^gen(\d+)/)?.[1];
   if(!generation||/gen\s*\d/i.test(name))return name;
   return format==='gen'+generation?'Gen '+generation:'Gen '+generation+' · '+name;
@@ -107,7 +141,7 @@
   list.setAttribute('aria-label',tr('Team list','Lista de equipos'));
   const options=pill(tr('Options','Opciones'),'menu',()=>showOptions());
   options.dataset.okayuTeamOptions='';
-  const newTeam=pill(tr('New team','Nuevo equipo'),'plus',()=>command('/newteam'),'create');
+  const newTeam=pill(tr('New team','Nuevo equipo'),'plus',()=>createTeam(newTeam,room),'create');
   footer.append(newTeam,options,pill(tr('Back','Volver'),'back',()=>PS.focusRoom('')));
   root.append(header,navigation,filters,list,footer);
   const modal=node('dialog','manager-dialog');
@@ -148,10 +182,14 @@
     [input,pill(tr('Save','Guardar'),'check',apply)]);
    input.focus();
   }
-  function addFormat(){
-   const known=[...new Set([...PS.teams.list.map(team=>team.format),...Object.values(window.BattleFormats||{})
+  async function addFormat(){
+   const bundled=await window.okayuTeamFormats?.()||[];
+   if(!host.isConnected)return;
+   const labels=new Map(bundled.filter(rule=>rule.id&&!rule.reference&&rule.group!=='free'&&rule.group!=='random')
+    .map(rule=>[rule.id,/^\[Gen /.test(rule.name)?rule.name:'Gen '+rule.generation+' · '+rule.name]));
+   const known=[...new Set([...PS.teams.list.map(team=>team.format),...labels.keys(),...Object.values(window.BattleFormats||{})
     .filter(format=>format.teambuilderFormat||format.searchShow||format.challengeShow).map(format=>format.id)])].filter(Boolean);
-   const picker=drop(tr('Format','Formato'),[['gen9','Gen 9'],...known.filter(id=>id!=='gen9').sort().map(id=>[id,formatName(id)])],'gen9',()=>{});
+   const picker=drop(tr('Format','Formato'),[['gen9','Gen 9'],...known.filter(id=>id!=='gen9').sort().map(id=>[id,labels.get(id)||formatName(id)])],'gen9',()=>{});
    showDialog(tr('Add format folder','Añadir carpeta de formato'),[picker,pill(tr('Add','Añadir'),'check',()=>{
     room.curFolderKeep=picker.value;
     closeDialog();
@@ -221,7 +259,10 @@
     const title=node('div','manager-team-title');
     const name=node('strong','',team.name);
     if(favorites.has(team.key))name.prepend(icon('star'));
-    title.append(name,node('span','format-chip',formatName(team.format)),node('span','member-count',
+    title.append(name,node('span','format-chip',formatName(team.format)));
+    const checked=approval(team);
+    if(checked)title.append(approvalBadge(team,checked));
+    title.append(node('span','member-count',
      roster.length+' '+(team.isBox?tr('in box','en caja'):roster.length===1?tr('member','miembro'):tr('members','miembros'))));
     const portraits=node('div','manager-portraits');
     for(const pokemon of roster.slice(0,6)){
@@ -261,7 +302,7 @@
    adjacent?.querySelector('.manager-team')?.focus();
   });
   function signature(){
-   return JSON.stringify([PS.prefs.theme,Dex.text.getLanguage(),room.curFolderKeep,PS.teams.list.map(team=>[team.key,team.name,team.format,team.folder,team.packedTeam])]);
+   return JSON.stringify([PS.prefs.theme,Dex.text.getLanguage(),room.curFolderKeep,PS.teams.list.map(team=>[team.key,team.name,team.format,formatName(team.format),team.folder,team.packedTeam,approval(team)?.rule])]);
   }
   let last=signature();
   renderFilters();renderList();
@@ -272,6 +313,13 @@
  }
  function detach(){mounted?.host.remove();mounted=null;}
  function update(){
+  if(!formatLabels&&window.okayuTeamFormats){
+   formatLabels=new Map();
+   window.okayuTeamFormats().then(rules=>{
+    for(const rule of rules)if(rule.id)formatLabels.set(rule.id,rule.name);
+    schedule();
+   }).catch(()=>{});
+  }
   scheduled=0;
   const room=PS.room;
   if(room?.id!=='teambuilder'){
@@ -283,10 +331,53 @@
   else mounted.update();
  }
  function schedule(){if(!scheduled)scheduled=requestAnimationFrame(update);}
- window.okayuTeamManager={back(){if(!mounted)return false;mounted.back();return true;}};
+ function chooseRules(team,trigger){
+  window.okayuChooseTeamRules?.(team.name,team.format||'',trigger,rule=>{
+   if(!PS.teams.list.includes(team)||team.format===rule.id)return;
+   team.format=rule.id;
+   PS.teams.save();
+   PS.rooms['team-'+team.key]?.update(null);
+   schedule();
+  });
+ }
+ function validate(team,trigger){
+  const snapshot=PS.teams.packAll([team]);
+  window.okayuTeamValidation?.(team.packedTeam,team.name,team.format||'',trigger,({id,name,generation,game})=>{
+   if(id!==team.format||!PS.teams.list.includes(team)||PS.teams.packAll([team])!==snapshot)return;
+   approvals.set(team.key,{snapshot,rule:{id,name,generation,game}});
+   saveApprovals();
+   schedule();
+  });
+ }
+ function createTeam(trigger,room=PS.rooms.teambuilder,options={}){
+  const team=room?.createTeam(null);
+  if(!team)return;
+  if(options.folder!==undefined)team.folder=options.folder;
+  if(options.name)team.name=options.name;
+  window.okayuChooseTeamRules?.(team.name,options.format||team.format,trigger,rule=>{
+   team.format=rule.id;
+   if(options.bottom)PS.teams.push(team);
+   else PS.teams.unshift(team);
+   PS.teams.save();
+   room.update(null);
+   PS.join('team-'+team.key);
+  });
+ }
+ document.addEventListener('click',event=>{
+  const trigger=event.target.closest?.('[data-cmd^="/newteam"]');
+  if(!trigger||!PS.rooms.teambuilder)return;
+  const parts=trigger.dataset.cmd.split(/\s+/);
+  if(parts[0]!=='/newteam'||parts.includes('box'))return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  createTeam(trigger,PS.rooms.teambuilder,{bottom:parts.includes('bottom')});
+ },true);
+ window.okayuTeamManager={chooseRules,validate,createTeam,formatName,
+  back(){if(!mounted)return false;mounted.back();return true;}};
  function start(){
   PS.subscribe(schedule);
-  PS.teams.subscribe(schedule);
+  invalidateApprovals();
+  PS.teams.subscribe(()=>{invalidateApprovals();schedule();});
   new MutationObserver(schedule).observe(document.getElementById('ps-frame')||document.body,{childList:true,subtree:true});
   schedule();
  }

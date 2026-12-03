@@ -43,6 +43,19 @@ subprocess.run(['node', str(root/'offline/build.mjs'), str(offline)], check=True
 shutil.copy2(root/'offline/src/screen.css', offline/'screen.css')
 shutil.copy2(root/'offline/data/trainers.json', offline/'trainers.json')
 html=html.replace('</head>','<link rel="stylesheet" href="/okayu/offline/screen.css"><link rel="stylesheet" href="/okayu/battle-extras.css"></head>')
+emerald=extras/'emerald'
+emerald.mkdir()
+with zipfile.ZipFile(root/'android/moemon/emerald-sprites.zip') as archive:
+ manifest=json.loads(archive.read('index.json'))
+ sprite_paths=manifest['paths']
+ for filename in {asset[0] for asset in sprite_paths.values()}:
+  if not re.fullmatch(r'(?:front|back)(?:-shiny)?/[a-z0-9]+\.png',filename):
+   raise RuntimeError('Unexpected Emerald asset path')
+  destination=emerald/filename
+  destination.parent.mkdir(parents=True,exist_ok=True)
+  destination.write_bytes(archive.read(filename))
+ (emerald/'index.js').write_text('window.okayuEmeraldSprites='+json.dumps(sprite_paths,separators=(',',':'))+';\n')
+html=html.replace('</head>','<script src="/okayu/emerald/index.js"></script></head>')
 html=html.replace('</body>','<script type="module" src="/okayu/offline/client.js"></script></body>')
 
 for name in ['layout.js','battle-layout.js','battle-layout.css','combat-skin.css','ui-surfaces.css','backgrounds.js','move-effectiveness.js','battle-presentation.js','themes.js','narration.js','themes.js','options.js','move-info.js','team-panel.js','teambuilder.js','teambuilder.css','team-editor-android.js','team-manager.js','team-manager.css','home-dashboard.js','home-dashboard.css','room-surfaces.js','room-surfaces.css','menu-controls.css','battle-windows.css','gamepad.js','gamepad.css','battle-extras.js','battle-extras.css']:
@@ -51,11 +64,13 @@ shutil.copy2(root/'android/app/src/main/res/drawable/okayu_icon.png',extras/'oka
 shutil.copytree(root/'android/app/src/main/assets/android/type-icons',extras/'type-icons')
 shutil.copytree(root/'android/app/src/main/assets/android/category-icons',extras/'category-icons')
 shutil.copytree(root/'android/app/src/main/assets/android/mechanic-icons',extras/'mechanic-icons')
-for name in ['moemon.js','moemon.css','moemon-entry.js','ball-effects.js','ball-open.wav','ball-throw.wav']:
+for name in ['moemon.js','moemon.css','moemon-entry.js','ball-effects.js','activation-effects.js','activation-effects.css','ball-open.wav','ball-throw.wav']:
  shutil.copy2(root/'android/app/src/main/assets/android'/name,extras/name)
 shutil.copy2(root/'android/moemon/Moemon-Okayu.json',extras/'moemon-pack.json')
+shutil.copy2(root/'android/moemon/Moemon-Okayu.beta.json',extras/'moemon-beta.json')
 shutil.copy2(root/'android/moemon/entry-data.js',extras/'moemon-entry-data.js')
-html=html.replace('</head>','<link rel="stylesheet" href="/okayu/moemon.css"></head>')
+subprocess.run(['python3',str(root/'android/tools/generate-activation-audio.py'),str(extras)],check=True)
+html=html.replace('</head>','<link rel="stylesheet" href="/okayu/moemon.css"><link rel="stylesheet" href="/okayu/activation-effects.css"></head>')
 type_css=out/'style/sim-types.css'
 type_css.write_text(type_css.read_text().replace('https://play.pokemonshowdown.com/sprites/typeicons/','/okayu/type-icons/'))
 
@@ -70,7 +85,7 @@ for module in ['battle-messages','showdown-plus']:
    else:shutil.copy2(f,dest)
 # Only visible modules are loaded; no Electron scripts/Glass/streamer.
 html=html.replace('</head>','<link rel="stylesheet" href="/okayu/battle-messages.css"><link rel="stylesheet" href="/okayu/battle-layout.css"></head>')
-html=html.replace('</body>',''.join('<script defer src="/okayu/'+f+'"></script>' for f in ['bridge.js','layout.js','battle-messages.js','narration.js','themes.js','options.js','move-info.js','team-panel.js','battle-presentation.js','backgrounds.js','move-effectiveness.js','teambuilder.js','team-editor-view.js','team-editor-android.js','team-manager.js','home-dashboard.js','room-surfaces.js','battle-extras.js','ball-effects.js','moemon.js','moemon-entry-data.js','moemon-entry.js','battle-layout.js','gamepad.js'])+'</body>')
+html=html.replace('</body>',''.join('<script defer src="/okayu/'+f+'"></script>' for f in ['bridge.js','layout.js','battle-messages.js','narration.js','themes.js','options.js','move-info.js','team-panel.js','battle-presentation.js','backgrounds.js','move-effectiveness.js','teambuilder.js','team-editor-view.js','team-editor-android.js','team-manager.js','home-dashboard.js','room-surfaces.js','battle-extras.js','ball-effects.js','activation-effects.js','moemon.js','moemon-entry-data.js','moemon-entry.js','battle-layout.js','gamepad.js'])+'</body>')
 # Pure browser bridge/theme adapters remain upstream implementations.
 for filename,source in [('client-bridge.js',a.pro/'app/client-bridge.js'),('client-theme.js',root/'modules/theme-okayu/files/app/client-theme.js')]:
  shutil.copy2(source,extras/filename)
@@ -78,7 +93,7 @@ for filename,source in [('client-bridge.js',a.pro/'app/client-bridge.js'),('clie
 theme=extras/'client-theme.js';code=theme.read_text()
 code=code.replace("const okayu = ps.prefs.theme === 'okayu';", "const okayu = ['okayu','gura','raora','cecilia','amelia','baelz'].includes(ps.prefs.theme);")
 code=code.replace("['pro','okayu'].includes(ps.prefs.theme)", "['pro','okayu','gura','raora','cecilia','amelia','baelz'].includes(ps.prefs.theme)")
-code=code.replace("node.props.children = children;", "node.props.children = children.filter(child=>child?.props?.value!=='pro'); for(const [value,label] of [['gura','Gura'],['raora','Raora'],['cecilia','Ceci'],['amelia','Ame'],['baelz','Bae']]) if(!node.props.children.some(c=>c?.props?.value===value)) node.props.children.push(preact.h('option',{value},label));")
+code=code.replace("node.props.children = children;", "node.props.children = children.filter(child=>!['pro','light','dark','system'].includes(child?.props?.value)); for(const [value,label] of [['gura','Gura'],['raora','Raora'],['cecilia','Ceci'],['amelia','Ame'],['baelz','Bae']]) if(!node.props.children.some(c=>c?.props?.value===value)) node.props.children.push(preact.h('option',{value},label));")
 theme.write_text(code)
 css=subprocess.check_output(['node','-e',"const p=require(process.argv[1]);process.stdout.write(p.tokenize(require(process.argv[2]))+'\\n'+p.css)",str(root/'modules/theme-okayu/files/app/theme-palette.cjs'),str(a.pro/'app/client-theme-css.cjs')]).decode()
 (extras/'theme.css').write_text(css)
@@ -153,7 +168,33 @@ if plus.is_dir():
  playback='if (sprite.__phdToken !== token || !el || !el[0].isConnected) return;'
  if text.count(playback)!=1:raise RuntimeError('Showdown+ playback adapter no longer matches')
  text=text.replace(playback,playback+'\n      if (window.okayuOffline?.active(sprite.scene?.battle?.id) && !loadedImages[url]?.naturalWidth) return;')
+ # Share the original Tera artwork and timing with static sprites, using their actual stage box.
+ tera_anchor='  function playMorphFx(scene, sprite, fx, pivot) {'
+ if text.count(tera_anchor)!=1:raise RuntimeError('Showdown+ Tera animation adapter no longer matches')
+ text=text.replace(tera_anchor,'''  window.__okayuPlusTera = (sprite, box) => {
+    const fx = MORPH_FX.terra;
+    const view = sprite.isFrontSprite ? "front" : "back";
+    const url = fx.urls[view];
+    if (!fx.table?.[view] || !fx.size[view]) return;
+    const scale = Math.max(.45, Math.min(1.3, Math.max(box.width, box.height) / 128));
+    const pivot = { ox: box.left + box.width / 2, oy: box.top + box.height, scale };
+    return {
+      url, frame: morphFrame(fx, pivot, view), shrinkAt: fx.shrinkAt, reveal: fx.reveal,
+      shrink: MORPH_SHRINK, grow: MORPH_GROW, duration: durations[url] || fx.length,
+      playSound: () => playStatSound(fx.sound),
+    };
+  };
+
+'''+tera_anchor)
  page.write_text(text)
+ tera=out/'plus/tera.js'
+ tera_text=tera.read_text()
+ idle_resolver='r=window.__phdActionUrl,'
+ if tera_text.count(idle_resolver)!=1:raise RuntimeError('Showdown+ Tera texture adapter no longer matches')
+ tera.write_text(tera_text.replace(idle_resolver,'''r=(sprite,kind)=>{
+  if(sprite?.sp?.okayuMoemon||sprite?.sp?.okayuEmerald)return kind ? null : new URL(sprite.sp.url, location.href).href;
+  return window.__phdActionUrl(sprite,kind);
+ },'''))
  api="""const changes=[],messages=[];const stored=()=>JSON.parse(localStorage.getItem('okayu.plus')||'{}');const browser={storage:{local:{get:async keys=>{const all=stored();if(keys==null)return all;if(typeof keys==='string')return {[keys]:all[keys]};return Object.fromEntries((Array.isArray(keys)?keys:Object.keys(keys)).map(k=>[k,all[k]??keys[k]]));},set:async values=>{const all=stored(),change={};for(const [k,v] of Object.entries(values)){change[k]={oldValue:all[k],newValue:v};all[k]=v;}localStorage.setItem('okayu.plus',JSON.stringify(all));changes.forEach(f=>f(change,'local'));}},onChanged:{addListener:f=>changes.push(f)}},runtime:{getURL:file=>new URL('/plus/'+file.replace(/^\\//,''),location.origin).href,onMessage:{addListener:f=>messages.push(f)},sendMessage:async message=>{for(const f of messages){const result=f(message,{});if(result!==undefined)return await result;}}}};const chrome={runtime:browser.runtime};window.okayuPlusStorage=browser.storage.local;"""
  code='(()=>{'+api+'\n'+'\n'.join((plus/name).read_text() for name in ['config.js','patch.js','background-electron.js','css-assets.js','loader.js'])+'\n})();'
  (extras/'plus-loader.js').write_text(code)
@@ -210,19 +251,63 @@ for method, prefix, returning in [('animSummon','pokemon,slot','false'),('animUn
   cry=battle_code.index('if(this.cryurl){',start)
   battle_code=battle_code[:effect]+'if (!okayuBallPlayed && window.okayuBalls?.motionEnabled() !== false) '+battle_code[effect:]
   battle_code=battle_code[:cry]+f'var okayuBallPlayed={play};\nif(this.cryurl&&!okayuBallPlayed){{'+battle_code[cry+len('if(this.cryurl){'):]
-summon_delay='this.delay(this.scene.timeOffset+300/this.scene.acceleration)'
-if battle_code.count(summon_delay)!=2:
+summon_start=battle_code.rindex('animSummon=function animSummon(pokemon,slot')
+materialize=battle_code.index('if(this.scene.gen<=4){',summon_start)
+shiny=battle_code.index('if(this.sp.shiny',materialize)
+if battle_code[materialize:shiny].count('this.delay(this.scene.timeOffset+300/this.scene.acceleration)')!=2:
  raise RuntimeError('Unexpected native materialization timing')
-battle_code=battle_code.replace(summon_delay,'this.delay(this.scene.timeOffset+(okayuBallPlayed||300)/this.scene.acceleration)')
+battle_code=battle_code[:materialize]+'''this.delay(this.scene.timeOffset+(okayuBallPlayed||300)/this.scene.acceleration).anim({
+x:this.x,
+y:this.y,
+z:this.z,
+time:400/this.scene.acceleration
+});
+'''+battle_code[shiny:]
+hidden_pos="y:this.y-10,\nz:this.z,\nscale:0,"
+hidden=battle_code.index(hidden_pos,summon_start,materialize)
+battle_code=battle_code[:hidden]+battle_code[hidden:].replace(hidden_pos,hidden_pos.replace('this.y-10','this.y'),1)
+# The core sprite swap remains responsible for updating the resolved form and size.
+for old,new in [
+ ('stopAnimation=function stopAnimation(){\nthis.interruptionCount++;','stopAnimation=function stopAnimation(){\nthis.interruptionCount++;\nwindow.okayuActivations?.stop(this);'),
+ ('reset=function reset(){\nthis.updateGen();','reset=function reset(){\nwindow.okayuActivations?.interrupt(this);\nthis.updateGen();'),
+ ('destroy=function destroy(){\nthis.log.destroy();','destroy=function destroy(){\nwindow.okayuActivations?.interrupt(this);\nthis.log.destroy();'),
+ ('if(useSpeciesAnim&&!skipAnim){','if(useSpeciesAnim&&!skipAnim&&!okayuMorph){'),
+ ('var scene=this.scene;\nif(useSpeciesAnim', 'var scene=this.scene;\nvar okayuMorph=window.okayuActivations?.selected(scene,pokemon,oldsp);\nif(useSpeciesAnim'),
+ ('if(skipAnim){\nthis.$el.replaceWith($newEl);', '''if(okayuMorph&&oldsp.url!==sp.url)$newEl.one('error',function(){this.src=oldsp.url;});
+if(okayuMorph&&!skipAnim&&window.okayuActivations.replace(this,pokemon,oldsp,function(){
+window.okayuBattlePerspective?.prepareSprite(_this8);
+_this8.$el.replaceWith($newEl);
+_this8.$el=$newEl;
+_this8.animReset();
+})){
+// Custom activation handled the handoff.
+}else if(skipAnim){
+this.$el.replaceWith($newEl);'''),
+]:
+ if battle_code.count(old)!=1:raise RuntimeError('Activation sprite adapter no longer matches pinned client')
+ battle_code=battle_code.replace(old,new)
 battle_script.write_text(battle_code)
 battle_script=out/'js/battle.js'
 battle_code=battle_script.read_text()
 for old,new in [
+ ("this.scene.runOtherAnim('zpower',[_poke17]);",
+  "if(!window.okayuActivations?.standalone(this.scene,_poke17,'z'))this.scene.runOtherAnim('zpower',[_poke17]);"),
+ ('this.scene.animTransform(_poke27,true,true);',
+  'if(window.okayuActivations)window.okayuActivations.details(this,_poke27,args,nextArgs);else this.scene.animTransform(_poke27,true,true);'),
+ ('_poke30.item=_item4.name;\n}',"_poke30.item=_item4.name;\n}\nwindow.okayuActivations?.standalone(this.scene,_poke30,'mega');"),
+ ('_poke31.teraType=type;','var okayuAlreadyTera=!!_poke31.terastallized;\n_poke31.teraType=type;'),
+ ('this.scene.animTransform(_poke31,true,lockForme);',
+  'if(window.okayuActivations)window.okayuActivations.tera(this,_poke31,lockForme,type,okayuAlreadyTera);else this.scene.animTransform(_poke31,true,lockForme);'),
+ ("_poke32.addVolatile('dynamax',!!args[3]);\nthis.scene.animTransform(_poke32,true);",
+  "var okayuAlreadyMax=!!_poke32.volatiles.dynamax;\n_poke32.addVolatile('dynamax',!!args[3]);\n"
+  "if(window.okayuActivations)window.okayuActivations.transform(this,_poke32,true,undefined,kwArgs.silent||okayuAlreadyMax?'instant':'dynamax');else this.scene.animTransform(_poke32,true);"),
+ ("_poke33.removeVolatile(_effect16.id);",
+  "_poke33.removeVolatile(_effect16.id);\nif(kwArgs.silent&&_effect16.id==='dynamax')window.okayuActivations?.restore(this,_poke33);"),
  ('this.battle.scene.animSummon(pokemon,slot);','if(!window.okayuBalls?.deferSummon(this.battle.scene,pokemon,slot))this.battle.scene.animSummon(pokemon,slot);'),
  ('if(this.scene.maybeCloseMessagebar(args,kwArgs)){','if(!window.okayuBalls?.collecting(this.scene)&&this.scene.maybeCloseMessagebar(args,kwArgs)){'),
  ('this.run(this.stepQueue[this.currentStep]);\nthis.currentStep++;','var okayuOpening=window.okayuBalls?.opening(this);\nif(okayuOpening){\n animations=okayuOpening;\n break;\n}\nthis.run(this.stepQueue[this.currentStep]);\nthis.currentStep++;'),
 ]:
- if battle_code.count(old)!=1:raise RuntimeError('Opening battle adapter no longer matches pinned client')
+ if battle_code.count(old)!=1:raise RuntimeError('Battle protocol adapter no longer matches pinned client: '+old)
  battle_code=battle_code.replace(old,new)
 battle_script.write_text(battle_code)
 files={str(f.relative_to(out)):hashlib.sha256(f.read_bytes()).hexdigest() for f in out.rglob('*') if f.is_file() and f.name!='provenance.json'}

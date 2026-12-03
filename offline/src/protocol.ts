@@ -6,16 +6,19 @@ export const formats = {
 export const difficulties = ['beginner', 'easy', 'normal', 'hard', 'expert'] as const;
 export type Difficulty = typeof difficulties[number];
 export type GameType = keyof typeof formats;
+export type CatalogGame = GameType | 'triples' | 'multi' | 'freeforall';
 export type BattleMode = 'custom' | 'random' | 'trainers' | 'tower';
 
 export const freeRuleset = 'okayufree';
 
-export interface Ruleset {
+export interface Ruleset<G extends CatalogGame = GameType> {
   id: string;
   name: string;
-  game: GameType;
+  game: G;
   generation: number;
-  group: 'free' | 'custom' | 'smogon' | 'national' | 'vgc' | 'other' | 'random';
+  group: 'free' | 'custom' | 'smogon' | 'national' | 'vgc' | 'other' | 'random' | 'champions' | 'om' | 'draft' | 'events';
+  section?: string;
+  reference?: boolean;
   teamSize: number;
   pickedSize: number;
   clauses: string[];
@@ -31,6 +34,9 @@ export interface Match {
   player: {name: string; team: string | null};
   opponent: {name: string; team: string | null};
 }
+
+export type ValidationCommand = {type: 'validate'; packed: string; game: CatalogGame; ruleset: string};
+export type ValidationEvent = {issues: string[]} | {error: string};
 
 export type WorkerCommand =
   | {type: 'start'; match: Match}

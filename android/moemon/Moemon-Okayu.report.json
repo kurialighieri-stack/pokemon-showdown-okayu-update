@@ -1,6 +1,6 @@
 {
-  "species": 1292,
-  "designs": 2144,
+  "species": 1340,
+  "designs": 3113,
   "masc_skipped": [
     "Gen1/0007(Masc)-1.png",
     "Gen1/0008(Masc)-1.png",
@@ -48,38 +48,5885 @@
     "Gen4/Arceus forms/0493(all)-1.png",
     "Gen6/Vivillion forms/0666(All)-1.png"
   ],
-  "unmapped": [
+  "unmapped": [],
+  "cosmetics": [
     {
       "file": "Gen1/0025(Pale)-1.png",
-      "reason": "unmapped form"
+      "species": "pikachu"
     },
     {
       "file": "Gen1/0133(Cap)-1.png",
-      "reason": "unmapped form"
+      "species": "eevee"
     },
     {
       "file": "Gen3/0351(Sand)-1.png",
-      "reason": "unmapped form"
+      "species": "castform"
     },
     {
       "file": "Gen3/0351(Sand)-1A.png",
-      "reason": "unmapped form"
+      "species": "castform"
     },
     {
       "file": "Gen4/Arceus forms/0493(unknown)-1.png",
-      "reason": "unmapped form"
+      "species": "arceus"
     },
     {
       "file": "Gen6/Vivillion forms/0666(Blank)-1.png",
-      "reason": "unmapped form"
+      "species": "vivillon"
     },
     {
       "file": "Gen6/Vivillion forms/Non-canon/0666(Bi)-1.png",
-      "reason": "unmapped form"
+      "species": "vivillon"
     },
     {
       "file": "Gen6/Vivillion forms/Non-canon/0666(Les)-1.png",
-      "reason": "unmapped form"
+      "species": "vivillon"
     }
-  ]
+  ],
+  "supplement_added": {
+    "unown": "2. Generation II/0201A.png",
+    "volcanion": "6. Generation VI/0721A.png",
+    "oricorio": "7. Generation VII/0741A.png",
+    "kubfu": "8. Generation VIII/0891A.png",
+    "charcadet": "9. Generation IX/0935A.png",
+    "orthworm": "9. Generation IX/0968A.png",
+    "ogerpon": "9. Generation IX/1017A.png",
+    "butterfreegmax": "Gigantamax/0012A_G.png",
+    "slowbromega": "Megas/0080A_M.png",
+    "lucariomegaz": "Megas/0448A_MZ.png",
+    "gallademega": "Megas/0475A_M.png",
+    "froslassmega": "Megas/0478A_M.png",
+    "unownb": "Other Canon Forms/0201A_B.png",
+    "unownc": "Other Canon Forms/0201A_C.png",
+    "unownd": "Other Canon Forms/0201A_D.png",
+    "unowne": "Other Canon Forms/0201A_E.png",
+    "unownexclamation": "Other Canon Forms/0201A_Exclamation.png",
+    "unownf": "Other Canon Forms/0201A_F.png",
+    "unowng": "Other Canon Forms/0201A_G.png",
+    "unowni": "Other Canon Forms/0201A_I.png",
+    "unownj": "Other Canon Forms/0201A_J.png",
+    "unownk": "Other Canon Forms/0201A_K.png",
+    "unownl": "Other Canon Forms/0201A_L.png",
+    "unownm": "Other Canon Forms/0201A_M.png",
+    "unownn": "Other Canon Forms/0201A_N.png",
+    "unowno": "Other Canon Forms/0201A_O.png",
+    "unownp": "Other Canon Forms/0201A_P.png",
+    "unownq": "Other Canon Forms/0201A_Q.png",
+    "unownquestion": "Other Canon Forms/0201A_Question.png",
+    "unownr": "Other Canon Forms/0201A_R.png",
+    "unowns": "Other Canon Forms/0201A_S.png",
+    "unownt": "Other Canon Forms/0201A_T.png",
+    "unownu": "Other Canon Forms/0201A_U.png",
+    "unownv": "Other Canon Forms/0201A_V.png",
+    "unownw": "Other Canon Forms/0201A_W.png",
+    "unownx": "Other Canon Forms/0201A_X.png",
+    "unowny": "Other Canon Forms/0201A_Y.png",
+    "unownz": "Other Canon Forms/0201A_Z.png",
+    "furfroumatron": "Other Canon Forms/0676A_Matron.png",
+    "oricoriopau": "Other Canon Forms/0741A_Pau.png",
+    "ogerponcornerstone": "Other Canon Forms/1017A_Cornerstone.png",
+    "ogerponhearthflame": "Other Canon Forms/1017A_Hearthflame.png",
+    "ogerponwellspring": "Other Canon Forms/1017A_Wellspring.png",
+    "ninetalesalola": "Regional Forms/0038A_Alola.png",
+    "zapdosgalar": "Regional Forms/0145A_Galar.png",
+    "moltresgalar": "Regional Forms/0146A_Galar.png",
+    "qwilfishhisui": "Regional Forms/0211A_Hisui.png"
+  },
+  "supplement_audit": {
+    "counts": {
+      "MAIN": {
+        "added": 745,
+        "near_duplicate": 82,
+        "duplicate": 465,
+        "unmapped": 2,
+        "masc_skipped": 8
+      },
+      "ADDITIONAL": {
+        "duplicate": 299,
+        "near_duplicate": 32,
+        "added": 216,
+        "masc_skipped": 5
+      }
+    },
+    "updates": [
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0001A.png",
+        "species": "bulbasaur",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0003A.png",
+        "species": "venusaur",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0004A.png",
+        "species": "charmander",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0005A.png",
+        "species": "charmeleon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0006A.png",
+        "species": "charizard",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0007A.png",
+        "species": "squirtle",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0008A.png",
+        "species": "wartortle",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0009A.png",
+        "species": "blastoise",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0015A.png",
+        "species": "beedrill",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0016A.png",
+        "species": "pidgey",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0021A.png",
+        "species": "spearow",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0022A.png",
+        "species": "fearow",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0024A.png",
+        "species": "arbok",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0025A.png",
+        "species": "pikachu",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0027A.png",
+        "species": "sandshrew",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0029A.png",
+        "species": "nidoranf",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0030A.png",
+        "species": "nidorina",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0031A.png",
+        "species": "nidoqueen",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0032A.png",
+        "species": "nidoranm",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0033A.png",
+        "species": "nidorino",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0034A.png",
+        "species": "nidoking",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0035A.png",
+        "species": "clefairy",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0036A.png",
+        "species": "clefable",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0037A.png",
+        "species": "vulpix",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0038A.png",
+        "species": "ninetales",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0039A.png",
+        "species": "jigglypuff",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0040A.png",
+        "species": "wigglytuff",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0043A.png",
+        "species": "oddish",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0044A.png",
+        "species": "gloom",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0045A.png",
+        "species": "vileplume",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0052A.png",
+        "species": "meowth",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0053A.png",
+        "species": "persian",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0054A.png",
+        "species": "psyduck",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0055A.png",
+        "species": "golduck",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0057A.png",
+        "species": "primeape",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0058A.png",
+        "species": "growlithe",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0059A.png",
+        "species": "arcanine",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0062A.png",
+        "species": "poliwrath",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0069A.png",
+        "species": "bellsprout",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0070A.png",
+        "species": "weepinbell",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0071A.png",
+        "species": "victreebel",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0072A.png",
+        "species": "tentacool",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0073A.png",
+        "species": "tentacruel",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0074A.png",
+        "species": "geodude",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0075A.png",
+        "species": "graveler",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0076A.png",
+        "species": "golem",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0077A.png",
+        "species": "ponyta",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0078A.png",
+        "species": "rapidash",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0079A.png",
+        "species": "slowpoke",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0080A.png",
+        "species": "slowbro",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0082A.png",
+        "species": "magneton",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0083A.png",
+        "species": "farfetchd",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0084A.png",
+        "species": "doduo",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0085A.png",
+        "species": "dodrio",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0087A.png",
+        "species": "dewgong",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0089A.png",
+        "species": "muk",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0092A.png",
+        "species": "gastly",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0093A.png",
+        "species": "haunter",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0094A.png",
+        "species": "gengar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0096A.png",
+        "species": "drowzee",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0097A.png",
+        "species": "hypno",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0098A.png",
+        "species": "krabby",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0099A.png",
+        "species": "kingler",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0101A.png",
+        "species": "electrode",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0103A.png",
+        "species": "exeggutor",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0104A.png",
+        "species": "cubone",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0105A.png",
+        "species": "marowak",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0106A.png",
+        "species": "hitmonlee",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0111A.png",
+        "species": "rhyhorn",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0112A.png",
+        "species": "rhydon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0114A.png",
+        "species": "tangela",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0115A.png",
+        "species": "kangaskhan",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0116A.png",
+        "species": "horsea",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0119A.png",
+        "species": "seaking",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0120A.png",
+        "species": "staryu",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0121A.png",
+        "species": "starmie",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0124A.png",
+        "species": "jynx",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0126A.png",
+        "species": "magmar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0127A.png",
+        "species": "pinsir",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0128A.png",
+        "species": "tauros",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0129A.png",
+        "species": "magikarp",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0130A.png",
+        "species": "gyarados",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0131A.png",
+        "species": "lapras",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0132A.png",
+        "species": "ditto",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0133A.png",
+        "species": "eevee",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0134A.png",
+        "species": "vaporeon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0135A.png",
+        "species": "jolteon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0136A.png",
+        "species": "flareon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0140A.png",
+        "species": "kabuto",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0141A.png",
+        "species": "kabutops",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0144A.png",
+        "species": "articuno",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0145A.png",
+        "species": "zapdos",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0146A.png",
+        "species": "moltres",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0147A.png",
+        "species": "dratini",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0148A.png",
+        "species": "dragonair",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0149A.png",
+        "species": "dragonite",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0150A.png",
+        "species": "mewtwo",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "1. Generation I/0151A.png",
+        "species": "mew",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0152A.png",
+        "species": "chikorita",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0153A.png",
+        "species": "bayleef",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0154A.png",
+        "species": "meganium",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0155A.png",
+        "species": "cyndaquil",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0156A.png",
+        "species": "quilava",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0157A.png",
+        "species": "typhlosion",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0158A.png",
+        "species": "totodile",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0159A.png",
+        "species": "croconaw",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0160A.png",
+        "species": "feraligatr",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0163A.png",
+        "species": "hoothoot",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0165A.png",
+        "species": "ledyba",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0166A.png",
+        "species": "ledian",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0167A.png",
+        "species": "spinarak",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0169A.png",
+        "species": "crobat",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0170A.png",
+        "species": "chinchou",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0171A.png",
+        "species": "lanturn",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0172A.png",
+        "species": "pichu",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0173A.png",
+        "species": "cleffa",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0174A.png",
+        "species": "igglybuff",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0175A.png",
+        "species": "togepi",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0176A.png",
+        "species": "togetic",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0179A.png",
+        "species": "mareep",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0180A.png",
+        "species": "flaaffy",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0181A.png",
+        "species": "ampharos",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0183A.png",
+        "species": "marill",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0184A.png",
+        "species": "azumarill",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0187A.png",
+        "species": "hoppip",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0188A.png",
+        "species": "skiploom",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0189A.png",
+        "species": "jumpluff",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0190A.png",
+        "species": "aipom",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0191A.png",
+        "species": "sunkern",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0192A.png",
+        "species": "sunflora",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0194A.png",
+        "species": "wooper",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0196A.png",
+        "species": "espeon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0197A.png",
+        "species": "umbreon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0198A.png",
+        "species": "murkrow",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0199A.png",
+        "species": "slowking",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0200A.png",
+        "species": "misdreavus",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0201A.png",
+        "species": "unown",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0202A.png",
+        "species": "wobbuffet",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0203A.png",
+        "species": "girafarig",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0205A.png",
+        "species": "forretress",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0208A.png",
+        "species": "steelix",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0209A.png",
+        "species": "snubbull",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0210A.png",
+        "species": "granbull",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0212A.png",
+        "species": "scizor",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0213A.png",
+        "species": "shuckle",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0215A.png",
+        "species": "sneasel",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0218A.png",
+        "species": "slugma",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0219A.png",
+        "species": "magcargo",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0220A.png",
+        "species": "swinub",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0221A.png",
+        "species": "piloswine",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0222A.png",
+        "species": "corsola",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0223A.png",
+        "species": "remoraid",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0224A.png",
+        "species": "octillery",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0225A.png",
+        "species": "delibird",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0226A.png",
+        "species": "mantine",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0227A.png",
+        "species": "skarmory",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0228A.png",
+        "species": "houndour",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0229A.png",
+        "species": "houndoom",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0230A.png",
+        "species": "kingdra",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0235A.png",
+        "species": "smeargle",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0238A.png",
+        "species": "smoochum",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0239A.png",
+        "species": "elekid",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0240A.png",
+        "species": "magby",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0241A.png",
+        "species": "miltank",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0242A.png",
+        "species": "blissey",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0244A.png",
+        "species": "entei",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0246A.png",
+        "species": "larvitar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0248A.png",
+        "species": "tyranitar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0249A.png",
+        "species": "lugia",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0250A.png",
+        "species": "hooh",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "2. Generation II/0251A.png",
+        "species": "celebi",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0252A.png",
+        "species": "treecko",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0253A.png",
+        "species": "grovyle",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0254A.png",
+        "species": "sceptile",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0257A.png",
+        "species": "blaziken",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0261A.png",
+        "species": "poochyena",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0265A.png",
+        "species": "wurmple",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0267A.png",
+        "species": "beautifly",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0269A.png",
+        "species": "dustox",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0270A.png",
+        "species": "lotad",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0271A.png",
+        "species": "lombre",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0272A.png",
+        "species": "ludicolo",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0275A.png",
+        "species": "shiftry",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0276A.png",
+        "species": "taillow",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0277A.png",
+        "species": "swellow",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0280A.png",
+        "species": "ralts",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0281A.png",
+        "species": "kirlia",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0282A.png",
+        "species": "gardevoir",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0283A.png",
+        "species": "surskit",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0284A.png",
+        "species": "masquerain",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0285A.png",
+        "species": "shroomish",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0286A.png",
+        "species": "breloom",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0294A.png",
+        "species": "loudred",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0295A.png",
+        "species": "exploud",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0296A.png",
+        "species": "makuhita",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0298A.png",
+        "species": "azurill",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0299A.png",
+        "species": "nosepass",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0300A.png",
+        "species": "skitty",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0302A.png",
+        "species": "sableye",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0304A.png",
+        "species": "aron",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0307A.png",
+        "species": "meditite",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0308A.png",
+        "species": "medicham",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0315A.png",
+        "species": "roselia",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0316A.png",
+        "species": "gulpin",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0317A.png",
+        "species": "swalot",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0322A.png",
+        "species": "numel",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0323A.png",
+        "species": "camerupt",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0326A.png",
+        "species": "grumpig",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0327A.png",
+        "species": "spinda",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0331A.png",
+        "species": "cacnea",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0332A.png",
+        "species": "cacturne",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0333A.png",
+        "species": "swablu",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0334A.png",
+        "species": "altaria",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0337A.png",
+        "species": "lunatone",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0338A.png",
+        "species": "solrock",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0339A.png",
+        "species": "barboach",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0340A.png",
+        "species": "whiscash",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0343A.png",
+        "species": "baltoy",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0344A.png",
+        "species": "claydol",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0349A.png",
+        "species": "feebas",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0350A.png",
+        "species": "milotic",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0355A.png",
+        "species": "duskull",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0356A.png",
+        "species": "dusclops",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0358A.png",
+        "species": "chimecho",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0359A.png",
+        "species": "absol",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0360A.png",
+        "species": "wynaut",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0361A.png",
+        "species": "snorunt",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0362A.png",
+        "species": "glalie",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0364A.png",
+        "species": "sealeo",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0367A.png",
+        "species": "huntail",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0368A.png",
+        "species": "gorebyss",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0370A.png",
+        "species": "luvdisc",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0371A.png",
+        "species": "bagon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0372A.png",
+        "species": "shelgon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0374A.png",
+        "species": "beldum",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0375A.png",
+        "species": "metang",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0376A.png",
+        "species": "metagross",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0377A.png",
+        "species": "regirock",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0378A.png",
+        "species": "regice",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0379A.png",
+        "species": "registeel",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0382A.png",
+        "species": "kyogre",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0383A.png",
+        "species": "groudon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0384A.png",
+        "species": "rayquaza",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "3. Generation III/0386A.png",
+        "species": "deoxys",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0391A.png",
+        "species": "monferno",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0392A.png",
+        "species": "infernape",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0403A.png",
+        "species": "shinx",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0407A.png",
+        "species": "roserade",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0408A.png",
+        "species": "cranidos",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0409A.png",
+        "species": "rampardos",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0413A.png",
+        "species": "wormadam",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0414A.png",
+        "species": "mothim",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0415A.png",
+        "species": "combee",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0418A.png",
+        "species": "buizel",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0419A.png",
+        "species": "floatzel",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0423A.png",
+        "species": "gastrodon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0424A.png",
+        "species": "ambipom",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0425A.png",
+        "species": "drifloon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0426A.png",
+        "species": "drifblim",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0429A.png",
+        "species": "mismagius",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0430A.png",
+        "species": "honchkrow",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0433A.png",
+        "species": "chingling",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0435A.png",
+        "species": "skuntank",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0436A.png",
+        "species": "bronzor",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0437A.png",
+        "species": "bronzong",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0441A.png",
+        "species": "chatot",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0447A.png",
+        "species": "riolu",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0448A.png",
+        "species": "lucario",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0452A.png",
+        "species": "drapion",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0453A.png",
+        "species": "croagunk",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0454A.png",
+        "species": "toxicroak",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0455A.png",
+        "species": "carnivine",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0456A.png",
+        "species": "finneon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0457A.png",
+        "species": "lumineon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0459A.png",
+        "species": "snover",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0460A.png",
+        "species": "abomasnow",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0462A.png",
+        "species": "magnezone",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0465A.png",
+        "species": "tangrowth",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0466A.png",
+        "species": "electivire",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0467A.png",
+        "species": "magmortar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0468A.png",
+        "species": "togekiss",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0469A.png",
+        "species": "yanmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0470A.png",
+        "species": "leafeon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0471A.png",
+        "species": "glaceon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0472A.png",
+        "species": "gliscor",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0473A.png",
+        "species": "mamoswine",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0475A.png",
+        "species": "gallade",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0477A.png",
+        "species": "dusknoir",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0478A.png",
+        "species": "froslass",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0479A.png",
+        "species": "rotom",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0483A.png",
+        "species": "dialga",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0484A.png",
+        "species": "palkia",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0486A.png",
+        "species": "regigigas",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0487A.png",
+        "species": "giratina",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0488A.png",
+        "species": "cresselia",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0489A.png",
+        "species": "phione",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0491A.png",
+        "species": "darkrai",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "4. Generation IV/0492A.png",
+        "species": "shaymin",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0495A.png",
+        "species": "snivy",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0496A.png",
+        "species": "servine",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0497A.png",
+        "species": "serperior",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0504A.png",
+        "species": "patrat",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0506A.png",
+        "species": "lillipup",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0507A.png",
+        "species": "herdier",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0508A.png",
+        "species": "stoutland",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0510A.png",
+        "species": "liepard",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0511A.png",
+        "species": "pansage",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0512A.png",
+        "species": "simisage",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0513A.png",
+        "species": "pansear",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0514A.png",
+        "species": "simisear",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0515A.png",
+        "species": "panpour",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0516A.png",
+        "species": "simipour",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0519A.png",
+        "species": "pidove",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0520A.png",
+        "species": "tranquill",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0521A.png",
+        "species": "unfezant",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0522A.png",
+        "species": "blitzle",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0523A.png",
+        "species": "zebstrika",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0524A.png",
+        "species": "roggenrola",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0525A.png",
+        "species": "boldore",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0526A.png",
+        "species": "gigalith",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0528A.png",
+        "species": "swoobat",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0529A.png",
+        "species": "drilbur",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0530A.png",
+        "species": "excadrill",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0535A.png",
+        "species": "tympole",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0536A.png",
+        "species": "palpitoad",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0537A.png",
+        "species": "seismitoad",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0538A.png",
+        "species": "throh",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0539A.png",
+        "species": "sawk",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0542A.png",
+        "species": "leavanny",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0547A.png",
+        "species": "whimsicott",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0548A.png",
+        "species": "petilil",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0549A.png",
+        "species": "lilligant",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0552A.png",
+        "species": "krokorok",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0553A.png",
+        "species": "krookodile",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0556A.png",
+        "species": "maractus",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0561A.png",
+        "species": "sigilyph",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0564A.png",
+        "species": "tirtouga",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0565A.png",
+        "species": "carracosta",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0566A.png",
+        "species": "archen",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0567A.png",
+        "species": "archeops",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0569A.png",
+        "species": "garbodor",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0570A.png",
+        "species": "zorua",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0571A.png",
+        "species": "zoroark",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0574A.png",
+        "species": "gothita",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0575A.png",
+        "species": "gothorita",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0576A.png",
+        "species": "gothitelle",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0585A.png",
+        "species": "deerling",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0586A.png",
+        "species": "sawsbuck",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0588A.png",
+        "species": "karrablast",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0589A.png",
+        "species": "escavalier",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0590A.png",
+        "species": "foongus",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0591A.png",
+        "species": "amoonguss",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0592A.png",
+        "species": "frillish",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0593A.png",
+        "species": "jellicent",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0595A.png",
+        "species": "joltik",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0599A.png",
+        "species": "klink",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0600A.png",
+        "species": "klang",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0601A.png",
+        "species": "klinklang",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0602A.png",
+        "species": "tynamo",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0603A.png",
+        "species": "eelektrik",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0604A.png",
+        "species": "eelektross",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0609A.png",
+        "species": "chandelure",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0613A.png",
+        "species": "cubchoo",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0617A.png",
+        "species": "accelgor",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0618A.png",
+        "species": "stunfisk",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0619A.png",
+        "species": "mienfoo",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0621A.png",
+        "species": "druddigon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0625A.png",
+        "species": "bisharp",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0634A.png",
+        "species": "zweilous",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0635A.png",
+        "species": "hydreigon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0637A.png",
+        "species": "volcarona",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0640A.png",
+        "species": "virizion",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0643A.png",
+        "species": "reshiram",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "5. Generation V/0647A.png",
+        "species": "keldeo",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0652A.png",
+        "species": "chesnaught",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0653A.png",
+        "species": "fennekin",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0657A.png",
+        "species": "frogadier",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0659A.png",
+        "species": "bunnelby",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0663A.png",
+        "species": "talonflame",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0664A.png",
+        "species": "scatterbug",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0665A.png",
+        "species": "spewpa",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0666A.png",
+        "species": "vivillon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0667A.png",
+        "species": "litleo",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0668A.png",
+        "species": "pyroar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0673A.png",
+        "species": "gogoat",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0674A.png",
+        "species": "pancham",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0675A.png",
+        "species": "pangoro",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0676A.png",
+        "species": "furfrou",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0684A.png",
+        "species": "swirlix",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0685A.png",
+        "species": "slurpuff",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0690A.png",
+        "species": "skrelp",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0691A.png",
+        "species": "dragalge",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0692A.png",
+        "species": "clauncher",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0693A.png",
+        "species": "clawitzer",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0696A.png",
+        "species": "tyrunt",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0697A.png",
+        "species": "tyrantrum",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0699A.png",
+        "species": "aurorus",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0700A.png",
+        "species": "sylveon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0702A.png",
+        "species": "dedenne",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0703A.png",
+        "species": "carbink",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0704A.png",
+        "species": "goomy",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0705A.png",
+        "species": "sliggoo",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0706A.png",
+        "species": "goodra",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0708A.png",
+        "species": "phantump",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0709A.png",
+        "species": "trevenant",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0710A.png",
+        "species": "pumpkaboo",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0718A.png",
+        "species": "zygarde",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0719A.png",
+        "species": "diancie",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "6. Generation VI/0721A.png",
+        "species": "volcanion",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0740A.png",
+        "species": "crabominable",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0741A.png",
+        "species": "oricorio",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0743A.png",
+        "species": "ribombee",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0745A.png",
+        "species": "lycanroc",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0747A.png",
+        "species": "mareanie",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0748A.png",
+        "species": "toxapex",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0749A.png",
+        "species": "mudbray",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0750A.png",
+        "species": "mudsdale",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0751A.png",
+        "species": "dewpider",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0752A.png",
+        "species": "araquanid",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0759A.png",
+        "species": "stufful",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0760A.png",
+        "species": "bewear",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0761A.png",
+        "species": "bounsweet",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0762A.png",
+        "species": "steenee",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0763A.png",
+        "species": "tsareena",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0764A.png",
+        "species": "comfey",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0766A.png",
+        "species": "passimian",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0771A.png",
+        "species": "pyukumuku",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0772A.png",
+        "species": "typenull",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0776A.png",
+        "species": "turtonator",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0778A.png",
+        "species": "mimikyu",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0779A.png",
+        "species": "bruxish",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0781A.png",
+        "species": "dhelmise",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0782A.png",
+        "species": "jangmoo",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0783A.png",
+        "species": "hakamoo",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0784A.png",
+        "species": "kommoo",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0789A.png",
+        "species": "cosmog",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0794A.png",
+        "species": "buzzwole",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0795A.png",
+        "species": "pheromosa",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0799A.png",
+        "species": "guzzlord",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0800A.png",
+        "species": "necrozma",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0802A.png",
+        "species": "marshadow",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0803A.png",
+        "species": "poipole",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0804A.png",
+        "species": "naganadel",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0808A.png",
+        "species": "meltan",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "7. Generation VII/0809A.png",
+        "species": "melmetal",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0813A.png",
+        "species": "scorbunny",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0814A.png",
+        "species": "raboot",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0815A.png",
+        "species": "cinderace",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0819A.png",
+        "species": "skwovet",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0820A.png",
+        "species": "greedent",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0823A.png",
+        "species": "corviknight",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0829A.png",
+        "species": "gossifleur",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0830A.png",
+        "species": "eldegoss",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0833A.png",
+        "species": "chewtle",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0834A.png",
+        "species": "drednaw",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0837A.png",
+        "species": "rolycoly",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0838A.png",
+        "species": "carkol",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0839A.png",
+        "species": "coalossal",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0840A.png",
+        "species": "applin",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0841A.png",
+        "species": "flapple",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0842A.png",
+        "species": "appletun",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0847A.png",
+        "species": "barraskewda",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0848A.png",
+        "species": "toxel",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0849A.png",
+        "species": "toxtricity",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0852A.png",
+        "species": "clobbopus",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0853A.png",
+        "species": "grapploct",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0856A.png",
+        "species": "hatenna",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0857A.png",
+        "species": "hattrem",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0858A.png",
+        "species": "hatterene",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0859A.png",
+        "species": "impidimp",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0860A.png",
+        "species": "morgrem",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0861A.png",
+        "species": "grimmsnarl",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0862A.png",
+        "species": "obstagoon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0864A.png",
+        "species": "cursola",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0865A.png",
+        "species": "sirfetchd",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0866A.png",
+        "species": "mrrime",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0867A.png",
+        "species": "runerigus",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0870A.png",
+        "species": "falinks",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0877A.png",
+        "species": "morpeko",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0878A.png",
+        "species": "cufant",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0879A.png",
+        "species": "copperajah",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0880A.png",
+        "species": "dracozolt",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0881A.png",
+        "species": "arctozolt",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0882A.png",
+        "species": "dracovish",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0883A.png",
+        "species": "arctovish",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0884A.png",
+        "species": "duraludon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0885A.png",
+        "species": "dreepy",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0886A.png",
+        "species": "drakloak",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0891A.png",
+        "species": "kubfu",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0892A.png",
+        "species": "urshifu",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0894A.png",
+        "species": "regieleki",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0900A.png",
+        "species": "kleavor",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0901A.png",
+        "species": "ursaluna",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0902A.png",
+        "species": "basculegionf",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "8. Generation VIII/0903A.png",
+        "species": "sneasler",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0906A.png",
+        "species": "sprigatito",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0907A.png",
+        "species": "floragato",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0908A.png",
+        "species": "meowscarada",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0909A.png",
+        "species": "fuecoco",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0910A.png",
+        "species": "crocalor",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0911A.png",
+        "species": "skeledirge",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0912A.png",
+        "species": "quaxly",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0913A.png",
+        "species": "quaxwell",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0914A.png",
+        "species": "quaquaval",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0915A.png",
+        "species": "lechonk",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0916A.png",
+        "species": "oinkolognef",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0917A.png",
+        "species": "tarountula",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0918A.png",
+        "species": "spidops",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0921A.png",
+        "species": "pawmi",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0922A.png",
+        "species": "pawmo",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0923A.png",
+        "species": "pawmot",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0924A.png",
+        "species": "tandemaus",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0926A.png",
+        "species": "fidough",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0927A.png",
+        "species": "dachsbun",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0935A.png",
+        "species": "charcadet",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0936A.png",
+        "species": "armarouge",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0937A.png",
+        "species": "ceruledge",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0940A.png",
+        "species": "wattrel",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0941A.png",
+        "species": "kilowattrel",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0942A.png",
+        "species": "maschiff",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0943A.png",
+        "species": "mabosstiff",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0944A.png",
+        "species": "shroodle",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0948A.png",
+        "species": "toedscool",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0949A.png",
+        "species": "toedscruel",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0950A.png",
+        "species": "klawf",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0955A.png",
+        "species": "flittle",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0956A.png",
+        "species": "espathra",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0957A.png",
+        "species": "tinkatink",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0958A.png",
+        "species": "tinkatuff",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0959A.png",
+        "species": "tinkaton",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0962A.png",
+        "species": "bombirdier",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0963A.png",
+        "species": "finizen",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0964A.png",
+        "species": "palafin",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0967A.png",
+        "species": "cyclizar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0968A.png",
+        "species": "orthworm",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0971A.png",
+        "species": "greavard",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0978A.png",
+        "species": "tatsugiri",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0979A.png",
+        "species": "annihilape",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0980A.png",
+        "species": "clodsire",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0981A.png",
+        "species": "farigiraf",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0982A.png",
+        "species": "dudunsparce",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0984A.png",
+        "species": "greattusk",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0985A.png",
+        "species": "screamtail",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0986A.png",
+        "species": "brutebonnet",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0988A.png",
+        "species": "slitherwing",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0989A.png",
+        "species": "sandyshocks",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0990A.png",
+        "species": "irontreads",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0991A.png",
+        "species": "ironbundle",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0993A.png",
+        "species": "ironjugulis",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0994A.png",
+        "species": "ironmoth",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0996A.png",
+        "species": "frigibax",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0997A.png",
+        "species": "arctibax",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/0998A.png",
+        "species": "baxcalibur",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/1003A.png",
+        "species": "tinglu",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/1004A.png",
+        "species": "chiyu",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/1005A.png",
+        "species": "roaringmoon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/1006A.png",
+        "species": "ironvaliant",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/1009A.png",
+        "species": "walkingwake",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/1011A.png",
+        "species": "dipplin",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/1012A.png",
+        "species": "poltchageist",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/1013A.png",
+        "species": "sinistcha",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/1014A.png",
+        "species": "okidogi",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/1015A.png",
+        "species": "munkidori",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/1016A.png",
+        "species": "fezandipiti",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/1017A.png",
+        "species": "ogerpon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/1018A.png",
+        "species": "archaludon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/1019A.png",
+        "species": "hydrapple",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/1021A.png",
+        "species": "ragingbolt",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "9. Generation IX/1025A.png",
+        "species": "pecharunt",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Gigantamax/0012A_G.png",
+        "species": "butterfreegmax",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Gigantamax/0099A_G.png",
+        "species": "kinglergmax",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Gigantamax/0869A_G.png",
+        "species": "alcremiegmax",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0003A_M.png",
+        "species": "venusaurmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0006A_MX.png",
+        "species": "charizardmegax",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0006A_MY.png",
+        "species": "charizardmegay",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0009A_M.png",
+        "species": "blastoisemega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0015A_M.png",
+        "species": "beedrillmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0080A_M.png",
+        "species": "slowbromega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0115A_M.png",
+        "species": "kangaskhanmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0121A_M.png",
+        "species": "starmiemega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0127A_M.png",
+        "species": "pinsirmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0130A_M.png",
+        "species": "gyaradosmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0142A_M.png",
+        "species": "aerodactylmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0150A_MX.png",
+        "species": "mewtwomegax",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0150A_MY.png",
+        "species": "mewtwomegay",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0181A_M.png",
+        "species": "ampharosmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0208A_M.png",
+        "species": "steelixmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0214A_M.png",
+        "species": "heracrossmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0229A_M.png",
+        "species": "houndoommega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0248A_M.png",
+        "species": "tyranitarmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0254A_M.png",
+        "species": "sceptilemega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0282A_M.png",
+        "species": "gardevoirmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0303A_M.png",
+        "species": "mawilemega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0308A_M.png",
+        "species": "medichammega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0323A_M.png",
+        "species": "cameruptmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0334A_M.png",
+        "species": "altariamega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0359A_M.png",
+        "species": "absolmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0362A_M.png",
+        "species": "glaliemega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0376A_M.png",
+        "species": "metagrossmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0445A_M.png",
+        "species": "garchompmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0448A_MZ.png",
+        "species": "lucariomegaz",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0475A_M.png",
+        "species": "gallademega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0478A_M.png",
+        "species": "froslassmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0531A_M.png",
+        "species": "audinomega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0604A_M.png",
+        "species": "eelektrossmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0678_M.png",
+        "species": "meowsticfmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0740A_M.png",
+        "species": "crabominablemega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Megas/0952A_M.png",
+        "species": "scovillainmega",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0025A_Libre.png",
+        "species": "pikachulibre",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0025A_Rock.png",
+        "species": "pikachurockstar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0150A_Shadow.png",
+        "species": "mewtwo",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0172A_Spiky.png",
+        "species": "pichuspikyeared",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_B.png",
+        "species": "unownb",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_C.png",
+        "species": "unownc",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_D.png",
+        "species": "unownd",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_E.png",
+        "species": "unowne",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_Exclamation.png",
+        "species": "unownexclamation",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_F.png",
+        "species": "unownf",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_G.png",
+        "species": "unowng",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_H.png",
+        "species": "unownh",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_I.png",
+        "species": "unowni",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_J.png",
+        "species": "unownj",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_K.png",
+        "species": "unownk",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_L.png",
+        "species": "unownl",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_M.png",
+        "species": "unownm",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_N.png",
+        "species": "unownn",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_O.png",
+        "species": "unowno",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_P.png",
+        "species": "unownp",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_Q.png",
+        "species": "unownq",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_Question.png",
+        "species": "unownquestion",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_R.png",
+        "species": "unownr",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_S.png",
+        "species": "unowns",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_T.png",
+        "species": "unownt",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_U.png",
+        "species": "unownu",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_V.png",
+        "species": "unownv",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_W.png",
+        "species": "unownw",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_X.png",
+        "species": "unownx",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_Y.png",
+        "species": "unowny",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0201A_Z.png",
+        "species": "unownz",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0249A_Shadow.png",
+        "species": "lugia",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0351A_Rainy.png",
+        "species": "castformrainy",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0351A_Snowy.png",
+        "species": "castformsnowy",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0351A_Sunny.png",
+        "species": "castformsunny",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0386A_Attack.png",
+        "species": "deoxysattack",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0386A_Defense.png",
+        "species": "deoxysdefense",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0386A_Speed.png",
+        "species": "deoxysspeed",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0412A_Sandy.png",
+        "species": "burmysandy",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0412A_Trash.png",
+        "species": "burmytrash",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0423A_East.png",
+        "species": "gastrodoneast",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0479A_Fan.png",
+        "species": "rotomfan",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0479A_Heat.png",
+        "species": "rotomheat",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0479A_Mow.png",
+        "species": "rotommow",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0487A_Origin.png",
+        "species": "giratinaorigin",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0492A_Sky.png",
+        "species": "shayminsky",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0555A_ZenG.png",
+        "species": "darmanitangalarzen",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0585A_Autumn.png",
+        "species": "deerlingautumn",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0585A_Summer.png",
+        "species": "deerlingsummer",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0585A_Winter.png",
+        "species": "deerlingwinter",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0586A_AUtumn.png",
+        "species": "sawsbuckautumn",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0586A_Summer.png",
+        "species": "sawsbucksummer",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0586A_Winter.png",
+        "species": "sawsbuckwinter",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0647A_Resolute.png",
+        "species": "keldeoresolute",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0649A_Shock.png",
+        "species": "genesectshock",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_Archipelago.png",
+        "species": "vivillonarchipelago",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_Continental.png",
+        "species": "vivilloncontinental",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_Elegant.png",
+        "species": "vivillonelegant",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_Fancy.png",
+        "species": "vivillonfancy",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_Garden.png",
+        "species": "vivillongarden",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_HighPlains.png",
+        "species": "vivillonhighplains",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_IcySnow.png",
+        "species": "vivillonicysnow",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_Jungle.png",
+        "species": "vivillonjungle",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_Marine.png",
+        "species": "vivillonmarine",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_Modern.png",
+        "species": "vivillonmodern",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_Monsoon.png",
+        "species": "vivillonmonsoon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_Ocean.png",
+        "species": "vivillonocean",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_Pokeball.png",
+        "species": "vivillonpokeball",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_Polar.png",
+        "species": "vivillonpolar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_River.png",
+        "species": "vivillonriver",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_Sandstorm.png",
+        "species": "vivillonsandstorm",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_Savanna.png",
+        "species": "vivillonsavanna",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_Sun.png",
+        "species": "vivillonsun",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0666A_Tundra.png",
+        "species": "vivillontundra",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0671A_Blue.png",
+        "species": "florgesblue",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0671A_Orange.png",
+        "species": "florgesorange",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0676A_Dandy.png",
+        "species": "furfroudandy",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0676A_Debutante.png",
+        "species": "furfroudebutante",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0676A_Diamond.png",
+        "species": "furfroudiamond",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0676A_Heart.png",
+        "species": "furfrouheart",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0676A_Kabuki.png",
+        "species": "furfroukabuki",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0676A_LaReine.png",
+        "species": "furfroulareine",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0676A_Matron.png",
+        "species": "furfroumatron",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0676A_Pharaoh.png",
+        "species": "furfroupharaoh",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0676A_Star.png",
+        "species": "furfroustar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0710A_Jumbo.png",
+        "species": "pumpkaboosuper",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0710A_Large.png",
+        "species": "pumpkaboolarge",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0710A_Small.png",
+        "species": "pumpkaboosmall",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0711A_Jumbo.png",
+        "species": "gourgeistsuper",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0718A_10.png",
+        "species": "zygarde10",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0718A_Complete.png",
+        "species": "zygardecomplete",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0720A_Unbound.png",
+        "species": "hoopaunbound",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0741A_Pau.png",
+        "species": "oricoriopau",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0741A_Pom.png",
+        "species": "oricoriopompom",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0741A_Sensu.png",
+        "species": "oricoriosensu",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0745A_Midnight.png",
+        "species": "lycanrocmidnight",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0778A_Busted.png",
+        "species": "mimikyubusted",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0849A_Low.png",
+        "species": "toxtricitylowkey",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0877A_Hangry.png",
+        "species": "morpekohangry",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0892A_Rapid.png",
+        "species": "urshifurapidstrike",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0901A_Blood.png",
+        "species": "ursalunabloodmoon",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0902A_Male.png",
+        "species": "basculegion",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0964A_Hero.png",
+        "species": "palafinhero",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0982A_Three.png",
+        "species": "dudunsparcethreesegment",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/1017A_Cornerstone.png",
+        "species": "ogerponcornerstone",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/1017A_Hearthflame.png",
+        "species": "ogerponhearthflame",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/1017A_Wellspring.png",
+        "species": "ogerponwellspring",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0020A_Alola.png",
+        "species": "raticatealola",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0026A_Alola.png",
+        "species": "raichualola",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0037A_Alola.png",
+        "species": "vulpixalola",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0038A_Alola.png",
+        "species": "ninetalesalola",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0058A_Hisui.png",
+        "species": "growlithehisui",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0059A_Hisui.png",
+        "species": "arcaninehisui",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0074A_Alola.png",
+        "species": "geodudealola",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0075A_Alola.png",
+        "species": "graveleralola",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0076A_Alola.png",
+        "species": "golemalola",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0077A_Galar.png",
+        "species": "ponytagalar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0078A_Galar.png",
+        "species": "rapidashgalar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0079A_Galar.png",
+        "species": "slowpokegalar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0080A_Galar.png",
+        "species": "slowbrogalar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0100A_Hisui.png",
+        "species": "voltorbhisui",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0101A_Hisui.png",
+        "species": "electrodehisui",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0103A_Alola.png",
+        "species": "exeggutoralola",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0105A_Alola.png",
+        "species": "marowakalola",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0144A_Galar.png",
+        "species": "articunogalar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0145A_Galar.png",
+        "species": "zapdosgalar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0146A_Galar.png",
+        "species": "moltresgalar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0157A_Hisui.png",
+        "species": "typhlosionhisui",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0194A_Paldea.png",
+        "species": "wooperpaldea",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0199A_Galar.png",
+        "species": "slowkinggalar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0211A_Hisui.png",
+        "species": "qwilfishhisui",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0215A_Hisui.png",
+        "species": "sneaselhisui",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0263A_Galar.png",
+        "species": "zigzagoongalar",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0503A_Hisui.png",
+        "species": "samurotthisui",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0571A_Hisui.png",
+        "species": "zoroarkhisui",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0706A_Hisui.png",
+        "species": "goodrahisui",
+        "action": "added"
+      },
+      {
+        "source": "MAIN",
+        "file": "Regional Forms/0724A_Hisui.png",
+        "species": "decidueyehisui",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0006C.png",
+        "species": "charizard",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0006D.png",
+        "species": "charizard",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0024B.png",
+        "species": "arbok",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0025B.png",
+        "species": "pikachu",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0040B.png",
+        "species": "wigglytuff",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0047B.png",
+        "species": "parasect",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0047C.png",
+        "species": "parasect",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0063B.png",
+        "species": "abra",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0065B.png",
+        "species": "alakazam",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0082B.png",
+        "species": "magneton",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0084C.png",
+        "species": "doduo",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0085B.png",
+        "species": "dodrio",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0089B.png",
+        "species": "muk",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0094B.png",
+        "species": "gengar",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0094C.png",
+        "species": "gengar",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0120B.png",
+        "species": "staryu",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0120C.png",
+        "species": "staryu",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0121B.png",
+        "species": "starmie",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0123B.png",
+        "species": "scyther",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0127D.png",
+        "species": "pinsir",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0127E.png",
+        "species": "pinsir",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0132B.png",
+        "species": "ditto",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0134B.png",
+        "species": "vaporeon",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0141B.png",
+        "species": "kabutops",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0149B.png",
+        "species": "dragonite",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "1. Generation I/0151B.png",
+        "species": "mew",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "2. Generation II/0158B.png",
+        "species": "totodile",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "2. Generation II/0159B.png",
+        "species": "croconaw",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "2. Generation II/0164B.png",
+        "species": "noctowl",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "2. Generation II/0166B.png",
+        "species": "ledian",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "2. Generation II/0186B.png",
+        "species": "politoed",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "2. Generation II/0194B.png",
+        "species": "wooper",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "2. Generation II/0194C.png",
+        "species": "wooper",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "2. Generation II/0195B.png",
+        "species": "quagsire",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "2. Generation II/0195C.png",
+        "species": "quagsire",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "2. Generation II/0203B.png",
+        "species": "girafarig",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "2. Generation II/0212B.png",
+        "species": "scizor",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "2. Generation II/0214B.png",
+        "species": "heracross",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "2. Generation II/0226B.png",
+        "species": "mantine",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "2. Generation II/0227B.png",
+        "species": "skarmory",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "2. Generation II/0229B.png",
+        "species": "houndoom",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "2. Generation II/0230C.png",
+        "species": "kingdra",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "3. Generation III/0254B.png",
+        "species": "sceptile",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "3. Generation III/0291B.PNG",
+        "species": "ninjask",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "3. Generation III/0292B.png",
+        "species": "shedinja",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "3. Generation III/0328B.png",
+        "species": "trapinch",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "3. Generation III/0329B.png",
+        "species": "vibrava",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "3. Generation III/0330B.png",
+        "species": "flygon",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "3. Generation III/0337B.png",
+        "species": "lunatone",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "3. Generation III/0338B.png",
+        "species": "solrock",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "3. Generation III/0368B.png",
+        "species": "gorebyss",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "3. Generation III/0370B.png",
+        "species": "luvdisc",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "3. Generation III/0376B.png",
+        "species": "metagross",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "3. Generation III/0376C.png",
+        "species": "metagross",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "3. Generation III/0383B.png",
+        "species": "groudon",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0388B.png",
+        "species": "grotle",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0389D.png",
+        "species": "torterra",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0389E.png",
+        "species": "torterra",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0395B.png",
+        "species": "empoleon",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0415D.png",
+        "species": "combee",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0442C.png",
+        "species": "spiritomb",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0445B.png",
+        "species": "garchomp",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0447B.png",
+        "species": "riolu",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0451B.png",
+        "species": "skorupi",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0451C.png",
+        "species": "skorupi",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0452B.png",
+        "species": "drapion",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0453B.png",
+        "species": "croagunk",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0454B.png",
+        "species": "toxicroak",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0460B.png",
+        "species": "abomasnow",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0462B.png",
+        "species": "magnezone",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0463B.png",
+        "species": "lickilicky",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0466B.png",
+        "species": "electivire",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0466D.png",
+        "species": "electivire",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0468B.png",
+        "species": "togekiss",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0470C.png",
+        "species": "leafeon",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0471B.png",
+        "species": "glaceon",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0473B.png",
+        "species": "mamoswine",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0474B.png",
+        "species": "porygonz",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0478C.png",
+        "species": "froslass",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0479B.png",
+        "species": "rotom",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0487B.png",
+        "species": "giratina",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "4. Generation IV/0493D.png",
+        "species": "arceus",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0494B.png",
+        "species": "victini",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0508B.png",
+        "species": "stoutland",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0518B.png",
+        "species": "musharna",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0545D.png",
+        "species": "scolipede",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0547B.png",
+        "species": "whimsicott",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0556B.png",
+        "species": "maractus",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0556C.png",
+        "species": "maractus",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0560C.png",
+        "species": "scrafty",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0571B.png",
+        "species": "zoroark",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0576B.png",
+        "species": "gothitelle",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0600B.png",
+        "species": "klang",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0610B.png",
+        "species": "axew",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0611B.png",
+        "species": "fraxure",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0612B.png",
+        "species": "haxorus",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0615C.png",
+        "species": "cryogonal",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0618B.png",
+        "species": "stunfisk",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0620B.png",
+        "species": "mienshao",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0621B.png",
+        "species": "druddigon",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0623B.png",
+        "species": "golurk",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0625B.png",
+        "species": "bisharp",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0632B.png",
+        "species": "durant",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0635D.png",
+        "species": "hydreigon",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0636B.png",
+        "species": "larvesta",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "5. Generation V/0636C.png",
+        "species": "larvesta",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "6. Generation VI/0658C.png",
+        "species": "greninja",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "6. Generation VI/0667B.png",
+        "species": "litleo",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "6. Generation VI/0668B.png",
+        "species": "pyroar",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "6. Generation VI/0674B.png",
+        "species": "pancham",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "6. Generation VI/0675B.png",
+        "species": "pangoro",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "6. Generation VI/0693B.png",
+        "species": "clawitzer",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "6. Generation VI/0699B.png",
+        "species": "aurorus",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "6. Generation VI/0699C.png",
+        "species": "aurorus",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "6. Generation VI/0707B.png",
+        "species": "klefki",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "6. Generation VI/0708B.png",
+        "species": "phantump",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "6. Generation VI/0709B.png",
+        "species": "trevenant",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0727B.png",
+        "species": "incineroar",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0730B.png",
+        "species": "primarina",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0730C.png",
+        "species": "primarina",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0736B.png",
+        "species": "grubbin",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0737B.png",
+        "species": "charjabug",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0738B.png",
+        "species": "vikavolt",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0740D.png",
+        "species": "crabominable",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0741B.png",
+        "species": "oricorio",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0759B.png",
+        "species": "stufful",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0760B.png",
+        "species": "bewear",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0767B.png",
+        "species": "wimpod",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0768B.png",
+        "species": "golisopod",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0771B.png",
+        "species": "pyukumuku",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0773B.png",
+        "species": "silvally",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0775B.png",
+        "species": "komala",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0778B.png",
+        "species": "mimikyu",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0780C.png",
+        "species": "drampa",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0783B.png",
+        "species": "hakamoo",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0795B.png",
+        "species": "pheromosa",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0797B.png",
+        "species": "celesteela",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "7. Generation VII/0802B.png",
+        "species": "marshadow",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0822B.png",
+        "species": "corvisquire",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0823B.png",
+        "species": "corviknight",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0823C.png",
+        "species": "corviknight",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0828B.png",
+        "species": "thievul",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0842B.png",
+        "species": "appletun",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0846B.png",
+        "species": "arrokuda",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0847B.png",
+        "species": "barraskewda",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0848B.png",
+        "species": "toxel",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0849B.png",
+        "species": "toxtricity",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0850B.png",
+        "species": "sizzlipede",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0850C.png",
+        "species": "sizzlipede",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0851B.png",
+        "species": "centiskorch",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0856B.png",
+        "species": "hatenna",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0858B.png",
+        "species": "hatterene",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0870B.png",
+        "species": "falinks",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0873B.png",
+        "species": "frosmoth",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0884B.png",
+        "species": "duraludon",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0884C.png",
+        "species": "duraludon",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0886C.png",
+        "species": "drakloak",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0901B.png",
+        "species": "ursaluna",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "8. Generation VIII/0902B.png",
+        "species": "basculegionf",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/0920B.png",
+        "species": "lokix",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/0930B.png",
+        "species": "arboliva",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/0945B.png",
+        "species": "grafaiai",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/0948B.png",
+        "species": "toedscool",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/0969B.png",
+        "species": "glimmet",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/0969C.png",
+        "species": "glimmet",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/0970B.png",
+        "species": "glimmora",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/0970C.png",
+        "species": "glimmora",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/0976B.png",
+        "species": "veluza",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/0979B.png",
+        "species": "annihilape",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/0980B.png",
+        "species": "clodsire",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/0988B.png",
+        "species": "slitherwing",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/0991B.png",
+        "species": "ironbundle",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/0994B.png",
+        "species": "ironmoth",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/1006B.png",
+        "species": "ironvaliant",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/1011B.png",
+        "species": "dipplin",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/1018B.png",
+        "species": "archaludon",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/1019B.png",
+        "species": "hydrapple",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "9. Generation IX/1020B.png",
+        "species": "gougingfire",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0006A_Berry.png",
+        "species": "charizard",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0025A_Witch.png",
+        "species": "pikachu",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0078A_Magma.png",
+        "species": "rapidash",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0080A_Gyaru.png",
+        "species": "slowbro",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0095A_Crystal.png",
+        "species": "onix",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0103A_Maid.png",
+        "species": "exeggutor",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0319A_Aqua.png",
+        "species": "sharpedo",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0323A_Magma.png",
+        "species": "camerupt",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0472A_Bunny.png",
+        "species": "gliscor",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0475A_Female.png",
+        "species": "gallade",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0483A_Primal.png",
+        "species": "dialga",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0484-A_Primal.png",
+        "species": "palkia",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0486A_Bunny.png",
+        "species": "regigigas",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0526A_M.png",
+        "species": "gigalith",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0663B_Summer.png",
+        "species": "talonflame",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0715A_Bunny.png",
+        "species": "noivern",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0715B_Bunny.png",
+        "species": "noivern",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0738A_Bunny.png",
+        "species": "vikavolt",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0738B_Bunny.png",
+        "species": "vikavolt",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0748A_Bunny.png",
+        "species": "toxapex",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Alts/0908A_Bunny.png",
+        "species": "meowscarada",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Gigantamax/0012B_G.png",
+        "species": "butterfreegmax",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Megas/0003B_M.png",
+        "species": "venusaurmega",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Megas/0303B_M.png",
+        "species": "mawilemega",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Megas/0308B_M.png",
+        "species": "medichammega",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Other Canon Forms/0383B_Primal.png",
+        "species": "groudonprimal",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Other Canon Forms/0479B-Fan.png",
+        "species": "rotomfan",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Other Canon Forms/0479B-Frost.png",
+        "species": "rotomfrost",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Other Canon Forms/0479B-Heat.png",
+        "species": "rotomheat",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Other Canon Forms/0479B-Wash.png",
+        "species": "rotomwash",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Other Canon Forms/0479B_Mow.png",
+        "species": "rotommow",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Other Canon Forms/0479C_Mow.png",
+        "species": "rotommow",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Other Canon Forms/0681B_Blade.png",
+        "species": "aegislashblade",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Other Canon Forms/0902B_Male.png",
+        "species": "basculegion",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Regional Forms/0026B_Alola.png",
+        "species": "raichualola",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Regional Forms/0100B_Hisui.png",
+        "species": "voltorbhisui",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Regional Forms/0105B_Alola.png",
+        "species": "marowakalola",
+        "action": "added"
+      },
+      {
+        "source": "ADDITIONAL",
+        "file": "Regional Forms/0194B_Paldea.png",
+        "species": "wooperpaldea",
+        "action": "added"
+      }
+    ],
+    "skipped": [
+      {
+        "source": "MAIN",
+        "file": "Egg.png",
+        "reason": "unmapped species or form"
+      },
+      {
+        "source": "MAIN",
+        "file": "Other Canon Forms/0000A.png",
+        "reason": "unmapped species or form"
+      }
+    ]
+  }
 }

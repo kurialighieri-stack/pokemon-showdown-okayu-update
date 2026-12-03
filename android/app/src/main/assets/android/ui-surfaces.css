@@ -150,10 +150,10 @@ html.okayu-battle body .ps-room:not(.okayu-active-battle):not([data-okayu-calc-h
  html.okayu-battle[data-okayu-menu="target"] body .ps-room.okayu-active-battle .battle-controls {width:min(96.9vw,943.5px)!important;padding:21px 27px 27px!important}
  html.okayu-battle[data-okayu-menu="target"] body .ps-room.okayu-active-battle .battle-controls .switchmenu {gap:24px 30px!important}
  html.okayu-battle[data-okayu-menu="target"] body .ps-room.okayu-active-battle .battle-controls .switchmenu button {min-height:79.5px!important;font-size:21px!important;line-height:28.5px!important;padding:10.5px 18px!important}
- html.okayu-battle:is([data-okayu-menu="pokemon"],[data-okayu-menu="forced"]) body .ps-room.okayu-active-battle .battle-controls .switchcontrols {top:48px;bottom:87px}
- html.okayu-battle:is([data-okayu-menu="pokemon"],[data-okayu-menu="forced"]) body .ps-room.okayu-active-battle .battle-controls .switchmenu {gap:6px!important;min-height:462px}
- html.okayu-battle:is([data-okayu-menu="pokemon"],[data-okayu-menu="forced"]) body .ps-room.okayu-active-battle .battle-controls .switchmenu button {min-height:72px!important;max-height:84px!important;font-size:18px!important;line-height:21px!important;padding:3px 15px 3px 69px!important;border-width:4.5px!important}
- html.okayu-battle:is([data-okayu-menu="pokemon"],[data-okayu-menu="forced"]) body .ps-room.okayu-active-battle .battle-controls .switchmenu button .picon {scale:1.275}
+ html.okayu-battle:is([data-okayu-menu="pokemon"],[data-okayu-menu="forced"],[data-okayu-leads]) body .ps-room.okayu-active-battle .battle-controls .switchcontrols {top:48px;bottom:87px}
+ html.okayu-battle:is([data-okayu-menu="pokemon"],[data-okayu-menu="forced"],[data-okayu-leads]) body .ps-room.okayu-active-battle .battle-controls .switchmenu {gap:6px!important;min-height:462px}
+ html.okayu-battle:is([data-okayu-menu="pokemon"],[data-okayu-menu="forced"],[data-okayu-leads]) body .ps-room.okayu-active-battle .battle-controls .switchmenu button {min-height:72px!important;max-height:84px!important;font-size:18px!important;line-height:21px!important;padding:3px 15px 3px 69px!important;border-width:4.5px!important}
+ html.okayu-battle:is([data-okayu-menu="pokemon"],[data-okayu-menu="forced"],[data-okayu-leads]) body .ps-room.okayu-active-battle .battle-controls .switchmenu button .picon {scale:1.275}
  html.okayu-battle body .okayu-team-health {font-size:13.5px!important;line-height:15px!important}
  html.okayu-battle body #okayu-team-detail {bottom:90px}
  html.okayu-battle body .okayu-team-move {min-height:66px;font-size:21px;padding:15px 21px}

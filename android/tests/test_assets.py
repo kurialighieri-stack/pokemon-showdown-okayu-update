@@ -12,7 +12,11 @@ class PackagedClient(unittest.TestCase):
   for forbidden in ['electron','streamer-mode','okayu-glass','file://','chrome-extension://']:self.assertNotIn(forbidden,html)
   self.assertIn('/showdex/main.js',html);self.assertIn('/okayu/plus-loader.js',html)
  def test_local_data_matches_lock(self):
-  for name,expected in json.loads((ROOT/'client-data.lock.json').read_text()).items():self.assertEqual(hashlib.sha256((ASSETS/name.lstrip('/')).read_bytes()).hexdigest(),expected)
+  for name,expected in json.loads((ROOT/'client-data.lock.json').read_text()).items():
+   with self.subTest(name=name):
+    # Packaging verifies the upstream graphics archive before applying Android adapters.
+    base=ROOT/'build/data-cache' if name=='/data/graphics.js' else ASSETS
+    self.assertEqual(hashlib.sha256((base/name.lstrip('/')).read_bytes()).hexdigest(),expected)
  def test_offline_entry_and_worker_are_packaged(self):
   html=(ASSETS/'index.html').read_text()
   self.assertIn('/okayu/offline/client.js',html)
@@ -36,12 +40,23 @@ class PackagedClient(unittest.TestCase):
    self.assertTrue((ASSETS/'okayu'/name).is_file())
   pack=json.loads((ASSETS/'okayu/moemon-pack.json').read_text())
   self.assertEqual(pack['schema'],'okayu-moemon-1')
-  self.assertTrue({'manaphy','alomomola','empoleon','toxapex','samurotthisui','gastrodoneast'}<=set(pack['species']))
+  self.assertTrue({'manaphy','alomomola','empoleon','toxapex','samurotthisui','gastrodoneast','unowng'}<=set(pack['species']))
+  self.assertGreater(len(pack['species']['charizard']),6)
+  self.assertTrue(any(int.from_bytes(base64.b64decode(v['frames'][2])[16:20],'big')>64
+                      for v in pack['species']['porygonz']))
   for variants in pack['species'].values():
    for variant in variants:
     frames=[base64.b64decode(frame,validate=True) for frame in variant['frames']]
     self.assertEqual(len(frames),4)
     self.assertEqual(hashlib.sha256(b''.join(frames)).hexdigest(),variant['sha256'])
+ def test_mechanic_activations_are_packaged(self):
+  html=(ASSETS/'index.html').read_text()
+  for name in ['activation-effects.js','activation-effects.css']:
+   self.assertIn('/okayu/'+name,html)
+   self.assertTrue((ASSETS/'okayu'/name).is_file(),name)
+  for mechanic in ['mega','dynamax','tera','z']:
+   data=(ASSETS/'okayu'/f'activation-{mechanic}.wav').read_bytes()
+   self.assertEqual((data[:4],data[8:12]),(b'RIFF',b'WAVE'))
  def test_battle_audio_fallback_is_packaged(self):
   self.assertTrue((ASSETS/'audio/okayu-arena.ogg').read_bytes().startswith(b'OggS'))
   for name in ['battle-extras.js','battle-extras.css']:

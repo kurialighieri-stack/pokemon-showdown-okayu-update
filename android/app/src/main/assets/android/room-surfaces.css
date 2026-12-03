@@ -211,25 +211,42 @@ html body .ps-room[data-okayu-room-surface] :is(.roomlist,.page-html-container,.
  color:var(--room-ink)!important;text-shadow:none!important;
 }
 html body #okayu-plus-options {
- position:fixed;inset:0;margin:auto;width:min(92vw,650px);height:max-content;
- max-height:90dvh!important;
+ position:fixed;inset:0;margin:auto;padding:0!important;
+ box-sizing:border-box;width:min(94vw,880px);height:min(94dvh,620px);
+ background:var(--room-paper);color:var(--room-ink);
+}
+html body #okayu-plus-options[open] {
+ display:grid!important;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden!important;
 }
 #okayu-plus-options::backdrop {background:#150e1ac2}
+#okayu-plus-options .okayu-room-head {padding-inline:clamp(12px,3vw,24px)}
 .okayu-plus-options-list {
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--room-gap);padding:var(--room-gap);
+ min-height:0;overflow:auto;overscroll-behavior:contain;align-content:start;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+ gap:clamp(8px,2vw,16px);padding:clamp(8px,2vw,16px);
+}
+.okayu-plus-option-group {
+ min-width:0;margin:0;padding:0;border:1px solid var(--room-edge);
+ border-radius:14px;background:white;
+}
+.okayu-plus-option-group legend {
+ margin-inline:.65em;padding:.25em .75em;
+ border-radius:999px;background:var(--room-banner);color:var(--room-banner-text);
+ font-size:clamp(12px,2.8dvh,17px);font-weight:700;
 }
 .okayu-plus-option {
- display:flex;justify-content:space-between;align-items:center;gap:.55em;
- padding:.45em .65em;min-height:var(--room-control);font-size:clamp(12px,2.65dvh,17px);
- background:white;border:1px solid var(--room-edge);border-radius:12px;
+ display:flex;justify-content:space-between;align-items:center;gap:.6em;
+ padding:.5em .75em;min-height:var(--room-control);font-size:clamp(12px,2.65dvh,17px);
 }
-.okayu-plus-option :is(select,input) {max-width:55%;font:inherit}
+.okayu-plus-option + .okayu-plus-option {border-top:1px solid var(--room-edge)}
+.okayu-plus-option:has(:focus-visible,[data-okayu-pad-focus]) {background:var(--room-tint)}
+.okayu-plus-option:has(:disabled) > span {opacity:.63}
+.okayu-plus-option :is(select,input) {flex-shrink:0;max-width:56%;font:inherit}
 .okayu-plus-option input[type=number] {width:4em}
-.okayu-plus-options-status {margin:0 var(--room-gap);min-height:1.2em;font-size:.85em}
-@media (max-width:680px){
- .okayu-plus-options-list {gap:5px}
- .okayu-plus-option {flex-wrap:wrap}
- .okayu-plus-option :is(select,input) {max-width:100%}
+#okayu-plus-options > .okayu-window-footer {position:static;justify-content:space-between;gap:8px}
+.okayu-plus-options-status {font-size:clamp(12px,2.5dvh,15px)}
+@media (max-width:560px) {
+ .okayu-plus-options-list {grid-template-columns:1fr}
 }
 
 .okayu-window-footer {

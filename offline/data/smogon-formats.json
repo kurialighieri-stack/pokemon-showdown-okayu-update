@@ -1,0 +1,2733 @@
+{
+ "revision": "0e0041bb5ae5813806ed5514409aaa0a6232b0b4",
+ "entries": [
+  {
+   "id": "gen9randombattle",
+   "name": "[Gen 9] Random Battle",
+   "section": "S/V Singles",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9unratedrandombattle",
+   "name": "[Gen 9] Unrated Random Battle",
+   "section": "S/V Singles",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9freeforallrandombattle",
+   "name": "[Gen 9] Free-For-All Random Battle",
+   "section": "S/V Singles",
+   "generation": 9,
+   "game": "freeforall",
+   "generated": true
+  },
+  {
+   "id": "gen9randombattleblitz",
+   "name": "[Gen 9] Random Battle (Blitz)",
+   "section": "S/V Singles",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9multirandombattle",
+   "name": "[Gen 9] Multi Random Battle",
+   "section": "S/V Singles",
+   "generation": 9,
+   "game": "multi",
+   "generated": true
+  },
+  {
+   "id": "gen9ou",
+   "name": "[Gen 9] OU",
+   "section": "S/V Singles",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9ubers",
+   "name": "[Gen 9] Ubers",
+   "section": "S/V Singles",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9uu",
+   "name": "[Gen 9] UU",
+   "section": "S/V Singles",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9ru",
+   "name": "[Gen 9] RU",
+   "section": "S/V Singles",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nu",
+   "name": "[Gen 9] NU",
+   "section": "S/V Singles",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9pu",
+   "name": "[Gen 9] PU",
+   "section": "S/V Singles",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9lc",
+   "name": "[Gen 9] LC",
+   "section": "S/V Singles",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9monotype",
+   "name": "[Gen 9] Monotype",
+   "section": "S/V Singles",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9cap",
+   "name": "[Gen 9] CAP",
+   "section": "S/V Singles",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9bssregi",
+   "name": "[Gen 9] BSS Reg I",
+   "section": "S/V Singles",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9customgame",
+   "name": "[Gen 9] Custom Game",
+   "section": "S/V Singles",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9randomdoublesbattle",
+   "name": "[Gen 9] Random Doubles Battle",
+   "section": "S/V Doubles",
+   "generation": 9,
+   "game": "doubles",
+   "generated": true
+  },
+  {
+   "id": "gen9doublesou",
+   "name": "[Gen 9] Doubles OU",
+   "section": "S/V Doubles",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9doublesubers",
+   "name": "[Gen 9] Doubles Ubers",
+   "section": "S/V Doubles",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9doublesuu",
+   "name": "[Gen 9] Doubles UU",
+   "section": "S/V Doubles",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9doubleslc",
+   "name": "[Gen 9] Doubles LC",
+   "section": "S/V Doubles",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9vgc2023regc",
+   "name": "[Gen 9] VGC 2023 Reg C",
+   "section": "S/V Doubles",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9vgc2023regd",
+   "name": "[Gen 9] VGC 2023 Reg D",
+   "section": "S/V Doubles",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9vgc2024regg",
+   "name": "[Gen 9] VGC 2024 Reg G",
+   "section": "S/V Doubles",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9vgc2025regi",
+   "name": "[Gen 9] VGC 2025 Reg I",
+   "section": "S/V Doubles",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9doublescustomgame",
+   "name": "[Gen 9] Doubles Custom Game",
+   "section": "S/V Doubles",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9championsrandombattle",
+   "name": "[Gen 9 Champions] Random Battle",
+   "section": "Champions",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9championsou",
+   "name": "[Gen 9 Champions] OU",
+   "section": "Champions",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9championsuu",
+   "name": "[Gen 9 Champions] UU",
+   "section": "Champions",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9championsdoubles",
+   "name": "[Gen 9 Champions] Doubles",
+   "section": "Champions",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9championsbssregmd",
+   "name": "[Gen 9 Champions] BSS Reg M-D",
+   "section": "Champions",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9championsbssregmc",
+   "name": "[Gen 9 Champions] BSS Reg M-C",
+   "section": "Champions",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9championsrandomdoublesbattle",
+   "name": "[Gen 9 Champions] Random Doubles Battle",
+   "section": "Champions",
+   "generation": 9,
+   "game": "doubles",
+   "generated": true
+  },
+  {
+   "id": "gen9championsvgc2026regmd",
+   "name": "[Gen 9 Champions] VGC 2026 Reg M-D",
+   "section": "Champions",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9championsvgc2026regmdbo3",
+   "name": "[Gen 9 Champions] VGC 2026 Reg M-D (Bo3)",
+   "section": "Champions",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9championsvgc2026regmc",
+   "name": "[Gen 9 Champions] VGC 2026 Reg M-C",
+   "section": "Champions",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9championsvgc2026regmcbo3",
+   "name": "[Gen 9 Champions] VGC 2026 Reg M-C (Bo3)",
+   "section": "Champions",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9championsvgc2026regmb",
+   "name": "[Gen 9 Champions] VGC 2026 Reg M-B",
+   "section": "Champions",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9championsvgc2026regmbbo3",
+   "name": "[Gen 9 Champions] VGC 2026 Reg M-B (Bo3)",
+   "section": "Champions",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9championsrosterranchrumble",
+   "name": "[Gen 9 Champions] Roster Ranch Rumble",
+   "section": "Champions",
+   "generation": 9,
+   "game": "doubles",
+   "generated": true
+  },
+  {
+   "id": "gen9championscustomgame",
+   "name": "[Gen 9 Champions] Custom Game",
+   "section": "Champions",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9championsdoublescustomgame",
+   "name": "[Gen 9 Champions] Doubles Custom Game",
+   "section": "Champions",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen91v1",
+   "name": "[Gen 9] 1v1",
+   "section": "Unofficial Metagames",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen92v2doubles",
+   "name": "[Gen 9] 2v2 Doubles",
+   "section": "Unofficial Metagames",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9champions4v4doublesuu",
+   "name": "[Gen 9 Champions] 4v4 Doubles UU",
+   "section": "Unofficial Metagames",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9anythinggoes",
+   "name": "[Gen 9] Anything Goes",
+   "section": "Unofficial Metagames",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9zu",
+   "name": "[Gen 9] ZU",
+   "section": "Unofficial Metagames",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9freeforall",
+   "name": "[Gen 9] Free-For-All",
+   "section": "Unofficial Metagames",
+   "generation": 9,
+   "game": "freeforall",
+   "generated": false
+  },
+  {
+   "id": "gen9lcuu",
+   "name": "[Gen 9] LC UU",
+   "section": "Unofficial Metagames",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9monocolor",
+   "name": "[Gen 9] Monocolor",
+   "section": "Unofficial Metagames",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9statmons",
+   "name": "[Gen 9] Statmons",
+   "section": "Unofficial Metagames",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9ubersuu",
+   "name": "[Gen 9] Ubers UU",
+   "section": "Unofficial Metagames",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9draft",
+   "name": "[Gen 9] Draft",
+   "section": "Draft",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen96v6doublesdraft",
+   "name": "[Gen 9] 6v6 Doubles Draft",
+   "section": "Draft",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen94v4doublesdraft",
+   "name": "[Gen 9] 4v4 Doubles Draft",
+   "section": "Draft",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9natdexdraft",
+   "name": "[Gen 9] NatDex Draft",
+   "section": "Draft",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9natdex6v6doublesdraft",
+   "name": "[Gen 9] NatDex 6v6 Doubles Draft",
+   "section": "Draft",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9natdexlcdraft",
+   "name": "[Gen 9] NatDex LC Draft",
+   "section": "Draft",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9championsdraft",
+   "name": "[Gen 9 Champions] Draft",
+   "section": "Draft",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9champions4v4doublesdraft",
+   "name": "[Gen 9 Champions] 4v4 Doubles Draft",
+   "section": "Draft",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9championsnatdexdraft",
+   "name": "[Gen 9 Champions] NatDex Draft",
+   "section": "Draft",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8draft",
+   "name": "[Gen 8] Draft",
+   "section": "Draft",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8natdexdraft",
+   "name": "[Gen 8] NatDex Draft",
+   "section": "Draft",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8natdex4v4doublesdraft",
+   "name": "[Gen 8] NatDex 4v4 Doubles Draft",
+   "section": "Draft",
+   "generation": 8,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen7draft",
+   "name": "[Gen 7] Draft",
+   "section": "Draft",
+   "generation": 7,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen6draft",
+   "name": "[Gen 6] Draft",
+   "section": "Draft",
+   "generation": 6,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen5draft",
+   "name": "[Gen 5] Draft",
+   "section": "Draft",
+   "generation": 5,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen4draft",
+   "name": "[Gen 4] Draft",
+   "section": "Draft",
+   "generation": 4,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen3draft",
+   "name": "[Gen 3] Draft",
+   "section": "Draft",
+   "generation": 3,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen99for9randombattle",
+   "name": "[Gen 9] 9 for 9 Random Battle",
+   "section": "Ladder Spotlight",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9typemons",
+   "name": "[Gen 9] Typemons",
+   "section": "Ladder Spotlight",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9camomons",
+   "name": "[Gen 9] Camomons",
+   "section": "Ladder Spotlight",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldexpokebilitiesaaa",
+   "name": "[Gen 9] National Dex Pokebilities AAA",
+   "section": "Ladder Spotlight",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nfe",
+   "name": "[Gen 9] NFE",
+   "section": "Ladder Spotlight",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldexubersuu",
+   "name": "[Gen 9] National Dex Ubers UU",
+   "section": "Ladder Spotlight",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9resetmonsrandombattle",
+   "name": "[Gen 9] Resetmons Random Battle",
+   "section": "Ladder Spotlight",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen5uu",
+   "name": "[Gen 5] UU",
+   "section": "Ladder Spotlight",
+   "generation": 5,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen1su",
+   "name": "[Gen 1] SU",
+   "section": "Ladder Spotlight",
+   "generation": 1,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen6vgc2016",
+   "name": "[Gen 6] VGC 2016",
+   "section": "Ladder Spotlight",
+   "generation": 6,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9almostanyability",
+   "name": "[Gen 9] Almost Any Ability",
+   "section": "Other Metagames",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9balancedhackmons",
+   "name": "[Gen 9] Balanced Hackmons",
+   "section": "Other Metagames",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9godlygift",
+   "name": "[Gen 9] Godly Gift",
+   "section": "Other Metagames",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9mixandmega",
+   "name": "[Gen 9] Mix and Mega",
+   "section": "Other Metagames",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9pokebilitiesaaa",
+   "name": "[Gen 9] Pokebilities AAA",
+   "section": "Other Metagames",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9sharedpower",
+   "name": "[Gen 9] Shared Power",
+   "section": "Other Metagames",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9stabmons",
+   "name": "[Gen 9] STABmons",
+   "section": "Other Metagames",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen6purehackmons",
+   "name": "[Gen 6] Pure Hackmons",
+   "section": "Other Metagames",
+   "generation": 6,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen912switch",
+   "name": "[Gen 9] 1-2 Switch",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9350cup",
+   "name": "[Gen 9] 350 Cup",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9alphabetcup",
+   "name": "[Gen 9] Alphabet Cup",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9badnboosted",
+   "name": "[Gen 9] Bad 'n Boosted",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9battlefields",
+   "name": "[Gen 9] Battlefields",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9biomechmons",
+   "name": "[Gen 9] Bio Mech Mons",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9categoryswap",
+   "name": "[Gen 9] Category Swap",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9convergence",
+   "name": "[Gen 9] Convergence",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9crossevolution",
+   "name": "[Gen 9] Cross Evolution",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9ferventimpersonation",
+   "name": "[Gen 9] Fervent Impersonation",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9flipped",
+   "name": "[Gen 9] Flipped",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9forceofthefallen",
+   "name": "[Gen 9] Force of the Fallen",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9foresighters",
+   "name": "[Gen 9] Foresighters",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9formemons",
+   "name": "[Gen 9] Formemons",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9fortemons",
+   "name": "[Gen 9] Fortemons",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9franticfusions",
+   "name": "[Gen 9] Frantic Fusions",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9fullpotential",
+   "name": "[Gen 9] Full Potential",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9inheritance",
+   "name": "[Gen 9] Inheritance",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9inverse",
+   "name": "[Gen 9] Inverse",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9linked",
+   "name": "[Gen 9] Linked",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9natureswap",
+   "name": "[Gen 9] Nature Swap",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9noholdsbarred",
+   "name": "[Gen 9] No Holds Barred!",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9partnersincrime",
+   "name": "[Gen 9] Partners in Crime",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9passiveaggressive",
+   "name": "[Gen 9] Passive Aggressive",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9pokebilities",
+   "name": "[Gen 9] Pokebilities",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9pokemoves",
+   "name": "[Gen 9] Pokemoves",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9purehackmons",
+   "name": "[Gen 9] Pure Hackmons",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9relayrace",
+   "name": "[Gen 9] Relay Race",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9revelationmons",
+   "name": "[Gen 9] Revelationmons",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9sharingiscaring",
+   "name": "[Gen 9] Sharing is Caring",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9sketchmons",
+   "name": "[Gen 9] Sketchmons",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9teradonation",
+   "name": "[Gen 9] Tera Donation",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9teraoverride",
+   "name": "[Gen 9] Tera Override",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9thecardgame",
+   "name": "[Gen 9] The Card Game",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9thelosersgame",
+   "name": "[Gen 9] The Loser's Game",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9tiershift",
+   "name": "[Gen 9] Tier Shift",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9trademarked",
+   "name": "[Gen 9] Trademarked",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9triples",
+   "name": "[Gen 9] Triples",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "triples",
+   "generated": false
+  },
+  {
+   "id": "gen9typesplit",
+   "name": "[Gen 9] Type Split",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9voltturnmayhem",
+   "name": "[Gen 9] VoltTurn Mayhem",
+   "section": "Challengeable OMs",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen7purehackmons",
+   "name": "[Gen 7] Pure Hackmons",
+   "section": "Challengeable OMs",
+   "generation": 7,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldexmixandmega",
+   "name": "[Gen 9] National Dex Mix and Mega",
+   "section": "Temporary Tour Metas",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9championsnationaldex",
+   "name": "[Gen 9 Champions] National Dex",
+   "section": "National Dex",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldex",
+   "name": "[Gen 9] National Dex",
+   "section": "National Dex",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8nationaldex",
+   "name": "[Gen 8] National Dex",
+   "section": "National Dex",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldexubers",
+   "name": "[Gen 9] National Dex Ubers",
+   "section": "National Dex Other Tiers",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldexuu",
+   "name": "[Gen 9] National Dex UU",
+   "section": "National Dex Other Tiers",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldexru",
+   "name": "[Gen 9] National Dex RU",
+   "section": "National Dex Other Tiers",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldexlc",
+   "name": "[Gen 9] National Dex LC",
+   "section": "National Dex Other Tiers",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldexdoublesubers",
+   "name": "[Gen 9] National Dex Doubles Ubers",
+   "section": "National Dex Other Tiers",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldexmonotype",
+   "name": "[Gen 9] National Dex Monotype",
+   "section": "National Dex Other Tiers",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldexdoubles",
+   "name": "[Gen 9] National Dex Doubles",
+   "section": "National Dex Other Tiers",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldex1v1",
+   "name": "[Gen 9] National Dex 1v1",
+   "section": "National Dex Other Tiers",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldex35pokes",
+   "name": "[Gen 9] National Dex 35 Pokes",
+   "section": "National Dex Other Tiers",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldexag",
+   "name": "[Gen 9] National Dex AG",
+   "section": "National Dex Other Tiers",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldexaaa",
+   "name": "[Gen 9] National Dex AAA",
+   "section": "National Dex Other Tiers",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldexbh",
+   "name": "[Gen 9] National Dex BH",
+   "section": "National Dex Other Tiers",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldexgodlygift",
+   "name": "[Gen 9] National Dex Godly Gift",
+   "section": "National Dex Other Tiers",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldexmonoletter",
+   "name": "[Gen 9] National Dex Monoletter",
+   "section": "National Dex Other Tiers",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9nationaldexstabmons",
+   "name": "[Gen 9] National Dex STABmons",
+   "section": "National Dex Other Tiers",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8nationaldexubers",
+   "name": "[Gen 8] National Dex Ubers",
+   "section": "National Dex Other Tiers",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8nationaldexuu",
+   "name": "[Gen 8] National Dex UU",
+   "section": "National Dex Other Tiers",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8nationaldexru",
+   "name": "[Gen 8] National Dex RU",
+   "section": "National Dex Other Tiers",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8nationaldexdoubles",
+   "name": "[Gen 8] National Dex Doubles",
+   "section": "National Dex Other Tiers",
+   "generation": 8,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen8nationaldexmonotype",
+   "name": "[Gen 8] National Dex Monotype",
+   "section": "National Dex Other Tiers",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8dlc1nationaldexag",
+   "name": "[Gen 8 DLC 1] National Dex AG",
+   "section": "National Dex Other Tiers",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9mixandmegalimitedsupplyrandombattle",
+   "name": "[Gen 9] Mix and Mega: Limited Supply Random Battle",
+   "section": "Pet Mods",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9chatbats",
+   "name": "[Gen 9] ChatBats",
+   "section": "Pet Mods",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9resetmons",
+   "name": "[Gen 9] Resetmons",
+   "section": "Pet Mods",
+   "generation": 9,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen9randomroulette",
+   "name": "[Gen 9] Random Roulette",
+   "section": "Randomized Metas",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9superstaffbrosultimate",
+   "name": "[Gen 9] Super Staff Bros Ultimate",
+   "section": "Randomized Metas",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9monotyperandombattle",
+   "name": "[Gen 9] Monotype Random Battle",
+   "section": "Randomized Metas",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9randombattlesharedpowerb12p6",
+   "name": "[Gen 9] Random Battle (Shared Power, B12P6)",
+   "section": "Randomized Metas",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9randombattlemayhem",
+   "name": "[Gen 9] Random Battle Mayhem",
+   "section": "Randomized Metas",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9battlefactory",
+   "name": "[Gen 9] Battle Factory",
+   "section": "Randomized Metas",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen91v1factory",
+   "name": "[Gen 9] 1v1 Factory",
+   "section": "Randomized Metas",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9bssfactory",
+   "name": "[Gen 9] BSS Factory",
+   "section": "Randomized Metas",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9draftfactory",
+   "name": "[Gen 9] Draft Factory",
+   "section": "Randomized Metas",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9babyrandombattle",
+   "name": "[Gen 9] Baby Random Battle",
+   "section": "Randomized Metas",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9hackmonscup",
+   "name": "[Gen 9] Hackmons Cup",
+   "section": "Randomized Metas",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9doubleshackmonscup",
+   "name": "[Gen 9] Doubles Hackmons Cup",
+   "section": "Randomized Metas",
+   "generation": 9,
+   "game": "doubles",
+   "generated": true
+  },
+  {
+   "id": "gen9brokencup",
+   "name": "[Gen 9] Broken Cup",
+   "section": "Randomized Metas",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9challengecup1v1",
+   "name": "[Gen 9] Challenge Cup 1v1",
+   "section": "Randomized Metas",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9challengecup2v2",
+   "name": "[Gen 9] Challenge Cup 2v2",
+   "section": "Randomized Metas",
+   "generation": 9,
+   "game": "doubles",
+   "generated": true
+  },
+  {
+   "id": "gen9challengecup6v6",
+   "name": "[Gen 9] Challenge Cup 6v6",
+   "section": "Randomized Metas",
+   "generation": 9,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen9metronomebattle",
+   "name": "[Gen 9] Metronome Battle",
+   "section": "Randomized Metas",
+   "generation": 9,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen8randombattle",
+   "name": "[Gen 8] Random Battle",
+   "section": "Randomized Metas",
+   "generation": 8,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen8freeforallrandombattle",
+   "name": "[Gen 8] Free-For-All Random Battle",
+   "section": "Randomized Metas",
+   "generation": 8,
+   "game": "freeforall",
+   "generated": true
+  },
+  {
+   "id": "gen8multirandombattle",
+   "name": "[Gen 8] Multi Random Battle",
+   "section": "Randomized Metas",
+   "generation": 8,
+   "game": "multi",
+   "generated": true
+  },
+  {
+   "id": "gen8battlefactory",
+   "name": "[Gen 8] Battle Factory",
+   "section": "Randomized Metas",
+   "generation": 8,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen8bssfactory",
+   "name": "[Gen 8] BSS Factory",
+   "section": "Randomized Metas",
+   "generation": 8,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen8hackmonscup",
+   "name": "[Gen 8] Hackmons Cup",
+   "section": "Randomized Metas",
+   "generation": 8,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen8cap1v1",
+   "name": "[Gen 8] CAP 1v1",
+   "section": "Randomized Metas",
+   "generation": 8,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen8bdsprandombattle",
+   "name": "[Gen 8 BDSP] Random Battle",
+   "section": "Randomized Metas",
+   "generation": 8,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen7randombattle",
+   "name": "[Gen 7] Random Battle",
+   "section": "Randomized Metas",
+   "generation": 7,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen7battlefactory",
+   "name": "[Gen 7] Battle Factory",
+   "section": "Randomized Metas",
+   "generation": 7,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen7bssfactory",
+   "name": "[Gen 7] BSS Factory",
+   "section": "Randomized Metas",
+   "generation": 7,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen7hackmonscup",
+   "name": "[Gen 7] Hackmons Cup",
+   "section": "Randomized Metas",
+   "generation": 7,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen7letsgorandombattle",
+   "name": "[Gen 7 Let's Go] Random Battle",
+   "section": "Randomized Metas",
+   "generation": 7,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen6randombattle",
+   "name": "[Gen 6] Random Battle",
+   "section": "Randomized Metas",
+   "generation": 6,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen6battlefactory",
+   "name": "[Gen 6] Battle Factory",
+   "section": "Randomized Metas",
+   "generation": 6,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen5randombattle",
+   "name": "[Gen 5] Random Battle",
+   "section": "Randomized Metas",
+   "generation": 5,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen4randombattle",
+   "name": "[Gen 4] Random Battle",
+   "section": "Randomized Metas",
+   "generation": 4,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen3randombattle",
+   "name": "[Gen 3] Random Battle",
+   "section": "Randomized Metas",
+   "generation": 3,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen2randombattle",
+   "name": "[Gen 2] Random Battle",
+   "section": "Randomized Metas",
+   "generation": 2,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen1randombattle",
+   "name": "[Gen 1] Random Battle",
+   "section": "Randomized Metas",
+   "generation": 1,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen1challengecup",
+   "name": "[Gen 1] Challenge Cup",
+   "section": "Randomized Metas",
+   "generation": 1,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen1hackmonscup",
+   "name": "[Gen 1] Hackmons Cup",
+   "section": "Randomized Metas",
+   "generation": 1,
+   "game": "singles",
+   "generated": true
+  },
+  {
+   "id": "gen8ou",
+   "name": "[Gen 8] OU",
+   "section": "Past Gens OU",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen7ou",
+   "name": "[Gen 7] OU",
+   "section": "Past Gens OU",
+   "generation": 7,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen6ou",
+   "name": "[Gen 6] OU",
+   "section": "Past Gens OU",
+   "generation": 6,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen5ou",
+   "name": "[Gen 5] OU",
+   "section": "Past Gens OU",
+   "generation": 5,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen4ou",
+   "name": "[Gen 4] OU",
+   "section": "Past Gens OU",
+   "generation": 4,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen3ou",
+   "name": "[Gen 3] OU",
+   "section": "Past Gens OU",
+   "generation": 3,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen2ou",
+   "name": "[Gen 2] OU",
+   "section": "Past Gens OU",
+   "generation": 2,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen1ou",
+   "name": "[Gen 1] OU",
+   "section": "Past Gens OU",
+   "generation": 1,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8doublesou",
+   "name": "[Gen 8] Doubles OU",
+   "section": "Past Gens Doubles OU",
+   "generation": 8,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen7doublesou",
+   "name": "[Gen 7] Doubles OU",
+   "section": "Past Gens Doubles OU",
+   "generation": 7,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen6doublesou",
+   "name": "[Gen 6] Doubles OU",
+   "section": "Past Gens Doubles OU",
+   "generation": 6,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen5doublesou",
+   "name": "[Gen 5] Doubles OU",
+   "section": "Past Gens Doubles OU",
+   "generation": 5,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen4doublesou",
+   "name": "[Gen 4] Doubles OU",
+   "section": "Past Gens Doubles OU",
+   "generation": 4,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen3doublesou",
+   "name": "[Gen 3] Doubles OU",
+   "section": "Past Gens Doubles OU",
+   "generation": 3,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen8ubers",
+   "name": "[Gen 8] Ubers",
+   "section": "Sw/Sh Singles",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8uu",
+   "name": "[Gen 8] UU",
+   "section": "Sw/Sh Singles",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8ru",
+   "name": "[Gen 8] RU",
+   "section": "Sw/Sh Singles",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8nu",
+   "name": "[Gen 8] NU",
+   "section": "Sw/Sh Singles",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8pu",
+   "name": "[Gen 8] PU",
+   "section": "Sw/Sh Singles",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8lc",
+   "name": "[Gen 8] LC",
+   "section": "Sw/Sh Singles",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8monotype",
+   "name": "[Gen 8] Monotype",
+   "section": "Sw/Sh Singles",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen81v1",
+   "name": "[Gen 8] 1v1",
+   "section": "Sw/Sh Singles",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8anythinggoes",
+   "name": "[Gen 8] Anything Goes",
+   "section": "Sw/Sh Singles",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8zu",
+   "name": "[Gen 8] ZU",
+   "section": "Sw/Sh Singles",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8cap",
+   "name": "[Gen 8] CAP",
+   "section": "Sw/Sh Singles",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8battlestadiumsingles",
+   "name": "[Gen 8] Battle Stadium Singles",
+   "section": "Sw/Sh Singles",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8bdspou",
+   "name": "[Gen 8 BDSP] OU",
+   "section": "Sw/Sh Singles",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8bdspubers",
+   "name": "[Gen 8 BDSP] Ubers",
+   "section": "Sw/Sh Singles",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8customgame",
+   "name": "[Gen 8] Custom Game",
+   "section": "Sw/Sh Singles",
+   "generation": 8,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen8doublesubers",
+   "name": "[Gen 8] Doubles Ubers",
+   "section": "Sw/Sh Doubles",
+   "generation": 8,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen8doublesuu",
+   "name": "[Gen 8] Doubles UU",
+   "section": "Sw/Sh Doubles",
+   "generation": 8,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen8vgc2022",
+   "name": "[Gen 8] VGC 2022",
+   "section": "Sw/Sh Doubles",
+   "generation": 8,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen8vgc2021",
+   "name": "[Gen 8] VGC 2021",
+   "section": "Sw/Sh Doubles",
+   "generation": 8,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen8vgc2020",
+   "name": "[Gen 8] VGC 2020",
+   "section": "Sw/Sh Doubles",
+   "generation": 8,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen8bdspdoublesou",
+   "name": "[Gen 8 BDSP] Doubles OU",
+   "section": "Sw/Sh Doubles",
+   "generation": 8,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen8bdspbattlefestivaldoubles",
+   "name": "[Gen 8 BDSP] Battle Festival Doubles",
+   "section": "Sw/Sh Doubles",
+   "generation": 8,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen8doublescustomgame",
+   "name": "[Gen 8] Doubles Custom Game",
+   "section": "Sw/Sh Doubles",
+   "generation": 8,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen7ubers",
+   "name": "[Gen 7] Ubers",
+   "section": "US/UM Singles",
+   "generation": 7,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen7uu",
+   "name": "[Gen 7] UU",
+   "section": "US/UM Singles",
+   "generation": 7,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen7ru",
+   "name": "[Gen 7] RU",
+   "section": "US/UM Singles",
+   "generation": 7,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen7nu",
+   "name": "[Gen 7] NU",
+   "section": "US/UM Singles",
+   "generation": 7,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen7pu",
+   "name": "[Gen 7] PU",
+   "section": "US/UM Singles",
+   "generation": 7,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen7lc",
+   "name": "[Gen 7] LC",
+   "section": "US/UM Singles",
+   "generation": 7,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen7monotype",
+   "name": "[Gen 7] Monotype",
+   "section": "US/UM Singles",
+   "generation": 7,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen71v1",
+   "name": "[Gen 7] 1v1",
+   "section": "US/UM Singles",
+   "generation": 7,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen7anythinggoes",
+   "name": "[Gen 7] Anything Goes",
+   "section": "US/UM Singles",
+   "generation": 7,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen7zu",
+   "name": "[Gen 7] ZU",
+   "section": "US/UM Singles",
+   "generation": 7,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen7cap",
+   "name": "[Gen 7] CAP",
+   "section": "US/UM Singles",
+   "generation": 7,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen7battlespotsingles",
+   "name": "[Gen 7] Battle Spot Singles",
+   "section": "US/UM Singles",
+   "generation": 7,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen7letsgoou",
+   "name": "[Gen 7 Let's Go] OU",
+   "section": "US/UM Singles",
+   "generation": 7,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen7customgame",
+   "name": "[Gen 7] Custom Game",
+   "section": "US/UM Singles",
+   "generation": 7,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen7doublesuu",
+   "name": "[Gen 7] Doubles UU",
+   "section": "US/UM Doubles",
+   "generation": 7,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen7vgc2019",
+   "name": "[Gen 7] VGC 2019",
+   "section": "US/UM Doubles",
+   "generation": 7,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen7vgc2018",
+   "name": "[Gen 7] VGC 2018",
+   "section": "US/UM Doubles",
+   "generation": 7,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen7vgc2017",
+   "name": "[Gen 7] VGC 2017",
+   "section": "US/UM Doubles",
+   "generation": 7,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen7battlespotdoubles",
+   "name": "[Gen 7] Battle Spot Doubles",
+   "section": "US/UM Doubles",
+   "generation": 7,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen7letsgodoublesou",
+   "name": "[Gen 7 Let's Go] Doubles OU",
+   "section": "US/UM Doubles",
+   "generation": 7,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen7doublescustomgame",
+   "name": "[Gen 7] Doubles Custom Game",
+   "section": "US/UM Doubles",
+   "generation": 7,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen6ubers",
+   "name": "[Gen 6] Ubers",
+   "section": "OR/AS Singles",
+   "generation": 6,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen6uu",
+   "name": "[Gen 6] UU",
+   "section": "OR/AS Singles",
+   "generation": 6,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen6ru",
+   "name": "[Gen 6] RU",
+   "section": "OR/AS Singles",
+   "generation": 6,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen6nu",
+   "name": "[Gen 6] NU",
+   "section": "OR/AS Singles",
+   "generation": 6,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen6pu",
+   "name": "[Gen 6] PU",
+   "section": "OR/AS Singles",
+   "generation": 6,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen6lc",
+   "name": "[Gen 6] LC",
+   "section": "OR/AS Singles",
+   "generation": 6,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen6monotype",
+   "name": "[Gen 6] Monotype",
+   "section": "OR/AS Singles",
+   "generation": 6,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen61v1",
+   "name": "[Gen 6] 1v1",
+   "section": "OR/AS Singles",
+   "generation": 6,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen6anythinggoes",
+   "name": "[Gen 6] Anything Goes",
+   "section": "OR/AS Singles",
+   "generation": 6,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen6zu",
+   "name": "[Gen 6] ZU",
+   "section": "OR/AS Singles",
+   "generation": 6,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen6cap",
+   "name": "[Gen 6] CAP",
+   "section": "OR/AS Singles",
+   "generation": 6,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen6battlespotsingles",
+   "name": "[Gen 6] Battle Spot Singles",
+   "section": "OR/AS Singles",
+   "generation": 6,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen6customgame",
+   "name": "[Gen 6] Custom Game",
+   "section": "OR/AS Singles",
+   "generation": 6,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen6vgc2015",
+   "name": "[Gen 6] VGC 2015",
+   "section": "OR/AS Doubles/Triples",
+   "generation": 6,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen6vgc2014",
+   "name": "[Gen 6] VGC 2014",
+   "section": "OR/AS Doubles/Triples",
+   "generation": 6,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen6battlespotdoubles",
+   "name": "[Gen 6] Battle Spot Doubles",
+   "section": "OR/AS Doubles/Triples",
+   "generation": 6,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen6doublescustomgame",
+   "name": "[Gen 6] Doubles Custom Game",
+   "section": "OR/AS Doubles/Triples",
+   "generation": 6,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen6battlespottriples",
+   "name": "[Gen 6] Battle Spot Triples",
+   "section": "OR/AS Doubles/Triples",
+   "generation": 6,
+   "game": "triples",
+   "generated": false
+  },
+  {
+   "id": "gen6triplescustomgame",
+   "name": "[Gen 6] Triples Custom Game",
+   "section": "OR/AS Doubles/Triples",
+   "generation": 6,
+   "game": "triples",
+   "generated": false
+  },
+  {
+   "id": "gen5ubers",
+   "name": "[Gen 5] Ubers",
+   "section": "B2/W2 Singles",
+   "generation": 5,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen5ru",
+   "name": "[Gen 5] RU",
+   "section": "B2/W2 Singles",
+   "generation": 5,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen5nu",
+   "name": "[Gen 5] NU",
+   "section": "B2/W2 Singles",
+   "generation": 5,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen5pu",
+   "name": "[Gen 5] PU",
+   "section": "B2/W2 Singles",
+   "generation": 5,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen5monotype",
+   "name": "[Gen 5] Monotype",
+   "section": "B2/W2 Singles",
+   "generation": 5,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen5lc",
+   "name": "[Gen 5] LC",
+   "section": "B2/W2 Singles",
+   "generation": 5,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen51v1",
+   "name": "[Gen 5] 1v1",
+   "section": "B2/W2 Singles",
+   "generation": 5,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen5cap",
+   "name": "[Gen 5] CAP",
+   "section": "B2/W2 Singles",
+   "generation": 5,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen5zu",
+   "name": "[Gen 5] ZU",
+   "section": "B2/W2 Singles",
+   "generation": 5,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen5gbusingles",
+   "name": "[Gen 5] GBU Singles",
+   "section": "B2/W2 Singles",
+   "generation": 5,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen5bw1ou",
+   "name": "[Gen 5] BW1 OU",
+   "section": "B2/W2 Singles",
+   "generation": 5,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen5customgame",
+   "name": "[Gen 5] Custom Game",
+   "section": "B2/W2 Singles",
+   "generation": 5,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen5vgc2013",
+   "name": "[Gen 5] VGC 2013",
+   "section": "B2/W2 Doubles",
+   "generation": 5,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen5vgc2012",
+   "name": "[Gen 5] VGC 2012",
+   "section": "B2/W2 Doubles",
+   "generation": 5,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen5vgc2011",
+   "name": "[Gen 5] VGC 2011",
+   "section": "B2/W2 Doubles",
+   "generation": 5,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen5doublescustomgame",
+   "name": "[Gen 5] Doubles Custom Game",
+   "section": "B2/W2 Doubles",
+   "generation": 5,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen5triplescustomgame",
+   "name": "[Gen 5] Triples Custom Game",
+   "section": "B2/W2 Doubles",
+   "generation": 5,
+   "game": "triples",
+   "generated": false
+  },
+  {
+   "id": "gen4ubers",
+   "name": "[Gen 4] Ubers",
+   "section": "DPP Singles",
+   "generation": 4,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen4uu",
+   "name": "[Gen 4] UU",
+   "section": "DPP Singles",
+   "generation": 4,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen4nu",
+   "name": "[Gen 4] NU",
+   "section": "DPP Singles",
+   "generation": 4,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen4lc",
+   "name": "[Gen 4] LC",
+   "section": "DPP Singles",
+   "generation": 4,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen4anythinggoes",
+   "name": "[Gen 4] Anything Goes",
+   "section": "DPP Singles",
+   "generation": 4,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen41v1",
+   "name": "[Gen 4] 1v1",
+   "section": "DPP Singles",
+   "generation": 4,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen4cap",
+   "name": "[Gen 4] CAP",
+   "section": "DPP Singles",
+   "generation": 4,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen4pu",
+   "name": "[Gen 4] PU",
+   "section": "DPP Singles",
+   "generation": 4,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen4zu",
+   "name": "[Gen 4] ZU",
+   "section": "DPP Singles",
+   "generation": 4,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen4platinumou",
+   "name": "[Gen 4] Platinum OU",
+   "section": "DPP Singles",
+   "generation": 4,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen4customgame",
+   "name": "[Gen 4] Custom Game",
+   "section": "DPP Singles",
+   "generation": 4,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen4vgc2010",
+   "name": "[Gen 4] VGC 2010",
+   "section": "DPP Doubles",
+   "generation": 4,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen4vgc2009",
+   "name": "[Gen 4] VGC 2009",
+   "section": "DPP Doubles",
+   "generation": 4,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen4doublescustomgame",
+   "name": "[Gen 4] Doubles Custom Game",
+   "section": "DPP Doubles",
+   "generation": 4,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen3ubers",
+   "name": "[Gen 3] Ubers",
+   "section": "Past Generations",
+   "generation": 3,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen3ru",
+   "name": "[Gen 3] RU",
+   "section": "Past Generations",
+   "generation": 3,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen3uu",
+   "name": "[Gen 3] UU",
+   "section": "Past Generations",
+   "generation": 3,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen3nu",
+   "name": "[Gen 3] NU",
+   "section": "Past Generations",
+   "generation": 3,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen3pu",
+   "name": "[Gen 3] PU",
+   "section": "Past Generations",
+   "generation": 3,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen31v1",
+   "name": "[Gen 3] 1v1",
+   "section": "Past Generations",
+   "generation": 3,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen3uubl",
+   "name": "[Gen 3] UUBL",
+   "section": "Past Generations",
+   "generation": 3,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen3zu",
+   "name": "[Gen 3] ZU",
+   "section": "Past Generations",
+   "generation": 3,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen3lc",
+   "name": "[Gen 3] LC",
+   "section": "Past Generations",
+   "generation": 3,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen3frlgou",
+   "name": "[Gen 3] FRLG OU",
+   "section": "Past Generations",
+   "generation": 3,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen3adv200",
+   "name": "[Gen 3] ADV 200",
+   "section": "Past Generations",
+   "generation": 3,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen3adv200doubles",
+   "name": "[Gen 3] ADV 200 Doubles",
+   "section": "Past Generations",
+   "generation": 3,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen3orrecolosseum",
+   "name": "[Gen 3] Orre Colosseum",
+   "section": "Past Generations",
+   "generation": 3,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen3hoennstadium",
+   "name": "[Gen 3] Hoenn Stadium",
+   "section": "Past Generations",
+   "generation": 3,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen3customgame",
+   "name": "[Gen 3] Custom Game",
+   "section": "Past Generations",
+   "generation": 3,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen3doublescustomgame",
+   "name": "[Gen 3] Doubles Custom Game",
+   "section": "Past Generations",
+   "generation": 3,
+   "game": "doubles",
+   "generated": false
+  },
+  {
+   "id": "gen2ubers",
+   "name": "[Gen 2] Ubers",
+   "section": "Past Generations",
+   "generation": 2,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen2uu",
+   "name": "[Gen 2] UU",
+   "section": "Past Generations",
+   "generation": 2,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen2nu",
+   "name": "[Gen 2] NU",
+   "section": "Past Generations",
+   "generation": 2,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen2pu",
+   "name": "[Gen 2] PU",
+   "section": "Past Generations",
+   "generation": 2,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen21v1",
+   "name": "[Gen 2] 1v1",
+   "section": "Past Generations",
+   "generation": 2,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen2zu",
+   "name": "[Gen 2] ZU",
+   "section": "Past Generations",
+   "generation": 2,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen2nc2000",
+   "name": "[Gen 2] NC 2000",
+   "section": "Past Generations",
+   "generation": 2,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen2stadiumou",
+   "name": "[Gen 2] Stadium OU",
+   "section": "Past Generations",
+   "generation": 2,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen2customgame",
+   "name": "[Gen 2] Custom Game",
+   "section": "Past Generations",
+   "generation": 2,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen1ubers",
+   "name": "[Gen 1] Ubers",
+   "section": "Past Generations",
+   "generation": 1,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen1uu",
+   "name": "[Gen 1] UU",
+   "section": "Past Generations",
+   "generation": 1,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen1nu",
+   "name": "[Gen 1] NU",
+   "section": "Past Generations",
+   "generation": 1,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen1pu",
+   "name": "[Gen 1] PU",
+   "section": "Past Generations",
+   "generation": 1,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen1zu",
+   "name": "[Gen 1] ZU",
+   "section": "Past Generations",
+   "generation": 1,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen1lc",
+   "name": "[Gen 1] LC",
+   "section": "Past Generations",
+   "generation": 1,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen11v1",
+   "name": "[Gen 1] 1v1",
+   "section": "Past Generations",
+   "generation": 1,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen1nc1997",
+   "name": "[Gen 1] NC 1997",
+   "section": "Past Generations",
+   "generation": 1,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen1japaneseou",
+   "name": "[Gen 1] Japanese OU",
+   "section": "Past Generations",
+   "generation": 1,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen1stadiumou",
+   "name": "[Gen 1] Stadium OU",
+   "section": "Past Generations",
+   "generation": 1,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen1stadiumrentals",
+   "name": "[Gen 1] Stadium Rentals",
+   "section": "Past Generations",
+   "generation": 1,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen1tradebacksou",
+   "name": "[Gen 1] Tradebacks OU",
+   "section": "Past Generations",
+   "generation": 1,
+   "game": "singles",
+   "generated": false
+  },
+  {
+   "id": "gen1customgame",
+   "name": "[Gen 1] Custom Game",
+   "section": "Past Generations",
+   "generation": 1,
+   "game": "singles",
+   "generated": false
+  }
+ ]
+}

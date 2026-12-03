@@ -107,3 +107,11 @@ button:focus-visible,input:focus-visible,select:focus-visible {outline:2px solid
  position:absolute;right:.45em;bottom:.42em;display:grid;place-items:center;
  width:2.15em;height:2.15em;border:1px solid var(--edge);border-radius:50%;background:#fff;color:var(--ink);
 }
+
+.manager-team-approved {
+ display:inline-flex;align-items:center;gap:.25em;flex:0 1 auto;min-width:0;max-width:29%;
+ color:#17663a;background:#def4e5;border-radius:999px;padding:.22em .42em;
+ font-size:.74em;font-weight:750;line-height:1.25;
+}
+.manager-team-approved > span {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.manager-team-approved > .menu-icon {flex:none;width:1.05em;height:1.05em;stroke-width:2.7}

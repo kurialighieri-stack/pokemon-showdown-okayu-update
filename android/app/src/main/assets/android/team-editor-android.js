@@ -10,9 +10,10 @@
  const originalType = Object.fromEntries(Object.entries(typeLabels).map(([en,es])=>[es,en]));
  const categories = {Physical:'Físico',Special:'Especial',Status:'Estado'};
  const skipped = new WeakSet();
- let active,validation;
+ let active;
  let frame;
  let nextTextRoom;
+ let classicActions;
 
  function attach(room, editor) {
   const team = room.getTeam();
@@ -42,6 +43,7 @@
   }
   const emptyMove = {name:tr('No move','Sin movimiento'),detail:'— · —',description:tr('Choose a move for this slot.','Elige un movimiento para este espacio.'),value:''};
   let lastPacked = team.packedTeam;
+  const format = team.format;
   const entry = (kind,value) => {
    const table = {species:'species',move:'moves',item:'items',ability:'abilities',nature:'natures',tera:'types'}[kind];
    if (!value) return kind==='move'?emptyMove:{name:tr('None','Sin selección'),detail:'',description:tr('Leave this field empty.','Deja este campo vacío.'),value:''};
@@ -52,10 +54,15 @@
    if(kind==='nature') detail = data.plus ? '↑ '+statLabels[data.plus]+' · ↓ '+statLabels[data.minus] : 'Neutra';
    const text = ['move','item','ability'].includes(kind) ? dex.text.get(data) : data;
    const moveInfo = kind==='move'&&data.basePower ? tr('Power','Potencia')+' '+data.basePower+' · '+tr('Accuracy','Precisión')+' '+(data.accuracy===true?'—':data.accuracy+'%')+'. ' : '';
-   return {name:display(kind,data.name||value), detail, basePower:data.basePower||0, moveClass:data.category, description:moveInfo+(text.shortDesc||text.desc||detail),value:data.name||value,
+   return {name:display(kind,data.name||value), detail, basePower:data.basePower||0, accuracy:data.accuracy, moveClass:data.category, description:moveInfo+(text.shortDesc||text.desc||detail),value:data.name||value,
+    ...(kind==='species'?{speciesTypes:data.types.map(type=>typeLabels[type]||type),generation:data.gen,dexNumber:data.num}:{}),
     id:toID(value),category:kind==='move'?categories[data.category]:null,pp:data.pp,
-    maxPP:kind==='move'?(data.noPPBoosts?data.pp:Math.floor(data.pp*8/5)):null,type:kind==='tera'?(typeLabels[data.name]||data.name):typeLabels[data.type]};
+    maxPP:kind==='move'?(editor.isChampions?championsPP(data):data.noPPBoosts?data.pp:Math.floor(data.pp*8/5)):null,type:kind==='tera'?(typeLabels[data.name]||data.name):typeLabels[data.type]};
   };
+  function championsPP(move) {
+   const base=Math.min(move.pp,20);
+   return move.noPPBoosts?base:(base/5+1)*4;
+  }
   const moveList = set => Array.from({length:Math.max(4,set.moves.length)},(_,i)=>entry('move',set.moves[i]));
   function load(i) {
    const raw = editor.sets[i];
@@ -63,7 +70,7 @@
    const data = raw||{};
    slots[i] = {
     set:{ability:data.ability||'Sin habilidad',item:data.item||'Sin objeto',nature:data.nature||'Serious',tera:data.teraType||dex.species.get(data.species||'').types?.[0]||'Normal',
-     level:data.level||editor.defaultLevel,gender:data.gender==='M'?'Masculino':data.gender==='F'?'Femenino':'Aleatorio',
+     level:editor.isChampions?editor.defaultLevel:data.level||editor.defaultLevel,gender:data.gender==='M'?'Masculino':data.gender==='F'?'Femenino':'Aleatorio',
      shiny:!!data.shiny,happiness:data.happiness??255,ball:data.pokeball||'Poké Ball'},
     moves:raw?moveList(raw):Array(4).fill(emptyMove),
     training:{evs:keys.map(k=>data.evs?.[k]??0),ivs:keys.map(k=>data.ivs?.[k]??31)},
@@ -163,11 +170,23 @@
   gamepad.rel='stylesheet';gamepad.href='/okayu/gamepad.css';
   shadow.append(sheet,controls,gamepad,root);
   const adapter = {
-   roster,slots,get label(){return team.name+' · '+(team.format||'Equipo');},
+   roster,slots,get label(){return team.name+' · '+(window.okayuTeamManager?.formatName(team.format)||team.format||'Equipo');},
    theme:()=>PS.prefs.theme,
+   champions:editor.isChampions,
+   dark:()=>document.documentElement.classList.contains('dark'),
+   quietMotion:()=>!!PS.prefs.noanim,
+   saveSummaryImage:markup=>window.okayuBridge.request('summary.saveImage',markup),
    translate:tr,
    ballOptions:value=>window.okayuBalls.options(value,tr),
    display,elementName,
+   summary(i) {
+    const raw=editor.sets[i];
+    const species=dex.species.get(raw.species);
+    const ability=dex.text.get(dex.abilities.get(raw.ability||''));
+    return {number:species.num,base:keys.map(key=>species.baseStats[key]),
+     gender:raw.gender||species.gender,evLimit:editor.isChampions?66:editor.gen>=3&&!editor.isLetsGo?510:0,
+     evPerStat:editor.isChampions?32:editor.gen>=3?252:255,ability:ability.shortDesc||ability.desc};
+   },
    available:count=>tr('{0} points available','{0} puntos disponibles').replace('{0}',count),
    searchLabel:label=>tr('Search','Buscar')+' · '+label,
    itemIcon:value=>dex.items.get(value).exists?Dex.getItemIcon(dex.items.get(value)):'',
@@ -191,33 +210,20 @@
     const target=list[list.indexOf(team)+delta];
     if(target)openTeam(target);
    },
-   createTeam() {
-    const target={name:tr('New team','Nuevo equipo'),format:team.format,folder:team.folder,packedTeam:'',iconCache:null};
-    PS.teams.push(target);
-    PS.teams.save();
-    openTeam(target);
+   createTeam(trigger) {
+    window.okayuTeamManager?.createTeam(trigger,PS.rooms.teambuilder,{
+     folder:team.folder,format:team.format,bottom:true,name:tr('New team','Nuevo equipo'),
+    });
    },
    rename(name) {team.name=name;save();},
    exportFile(text,scope,slot) {
     const name=scope==='team'?team.name:(editor.sets[slot].name||editor.sets[slot].species);
     return window.okayuBridge.request('documents.export',{text,name:name.replace(/[^\p{L}\p{N} ._-]/gu,'_')+'.txt'});
    },
-   validate(trigger,status){
-    const send=format=>{
-     validation={status,until:Date.now()+20000};
-     status.textContent=tr('Validation requested','Validación solicitada');
-     room.send('/utm '+team.packedTeam);
-     room.send('/vtm '+format);
-    };
-    if(team.format.length>4){send(team.format);return;}
-    trigger.dataset.href='/formatdropdown';
-    trigger.dataset.selecttype='teambuilder';
-    trigger.onchange=()=>{
-     const format=window.BattleFormats?.[toID(trigger.value)]?.id||toID(trigger.value);
-     if(format.length>4)send(format);
-    };
-    PS.join('formatdropdown',{parentElem:trigger,autofocus:true});
-   },
+   canChooseSprites:()=>window.okayuMoemon?.canChooseTeam(),
+   chooseSprites:trigger=>window.okayuMoemon?.openTeam(editor.sets,trigger),
+   chooseRules:trigger=>window.okayuTeamManager?.chooseRules(team,trigger),
+   validate:trigger=>window.okayuTeamManager?.validate(team,trigger),
    catalog(kind,i,moveSlot) {
     if(kind==='tera')return [...Object.keys(typeLabels)].filter(t=>dex.types.get(t).exists||t==='Stellar').map(t=>{
      return entry(kind,t);
@@ -226,8 +232,21 @@
     const type=kind==='species'?'pokemon':kind;
     editor.setSearchType(type,i,'',moveSlot);
     const rows=editor.search.results||[];
-    const values=[...new Set(rows.filter(([category,id])=>category===type&&id&&!id.startsWith('_')).map(row=>row[1]))];
-    const results=values.map(id=>{
+    const values=new Set(rows.filter(([category,id])=>category===type&&id&&!id.startsWith('_')).map(row=>row[1]));
+    // The format search supplies legality labels. Offline sets also need the full catalogs.
+    if(kind==='species'){
+     for(const [id,record] of Object.entries(BattlePokedex)){
+      if(dex.species.get(id).exists)values.add(id);
+      for(const forme of record.cosmeticFormes||[]){
+       if(dex.species.get(forme).exists)values.add(toID(forme));
+      }
+     }
+    } else if(kind==='move'){
+     for(const id of Object.keys(BattleMovedex)){
+      if(dex.moves.get(id).exists)values.add(id);
+     }
+    }
+    const results=Array.from(values,id=>{
      const item=entry(kind,id);
      const warning=editor.search.illegalLabel(id);
      if(warning)item.detail += ' · '+warning;
@@ -267,7 +286,19 @@
     const nature=BattleNatures[name];
     return nature?.plus===keys[index]?' ↑':nature?.minus===keys[index]?' ↓':'';
    },
-   stats(i,model) {return keys.map((k,j)=>editor.getStat(k,editor.sets[i],model.ivs[j],model.evs[j]));},
+   stats(i,model) {
+    const set=editor.sets[i];
+    if(!editor.isChampions)return keys.map((k,j)=>editor.getStat(k,set,model.ivs[j],model.evs[j]));
+    const {baseStats}=dex.species.get(set.species);
+    const nature=BattleNatures[set.nature];
+    // Champions uses fixed level-50 stat offsets and applies nature after investment.
+    return keys.map((key,j)=>{
+     const value=baseStats[key]+model.evs[j]+(key==='hp'?75:20);
+     if(key==='hp')return value;
+     const percent=nature?.plus===key?110:nature?.minus===key?90:100;
+     return Math.floor(value*percent/100);
+    });
+   },
    saveTraining(i,model) {
     const set=editor.sets[i];
     set.evs=Object.fromEntries(keys.map((k,j)=>[k,model.evs[j]]));
@@ -277,10 +308,12 @@
   };
   const ui=window.mountOkayuTeam(root,adapter);
   document.body.append(host);
-  active={room,host,ui,editor,changed:()=>team.packedTeam!==lastPacked||Dex.text.getLanguage()!==language};
+  active={room,host,ui,editor,changed:()=>team.format!==format||team.packedTeam!==lastPacked||Dex.text.getLanguage()!==language};
   if(nextTextRoom===room.id){nextTextRoom=null;ui.openTeamText();}
  }
  function detach() {
+  if(active)window.okayuMoemon?.closeTeam();
+  active?.ui.stopPreview();
   active?.host.remove();
   active=null;
  }
@@ -289,25 +322,59 @@
   const room=window.PS?.room;
   const editor=room?.editor;
   const team=editor?.team;
-  const eligible = room?.id?.startsWith('team-') && editor && team && room.getTeam()===team &&
-   !skipped.has(room) && !editor.readonly && !editor.fetching && !team.isBox &&
-   editor.gen===9 && editor.formeLegality==='normal' && !editor.isChampions && !editor.isLetsGo &&
+  const editable = room?.id?.startsWith('team-') && editor && team && room.getTeam()===team &&
+   !editor.readonly && !editor.fetching && !team.isBox;
+  const eligible = editable && !skipped.has(room) &&
+   editor.gen===9 && (editor.formeLegality==='normal'||editor.isChampions) && !editor.isLetsGo &&
    editor.sets.length<=6 && editor.sets.every(set=>set.species&&set.moves.length<=4);
   if(active?.room===room&&eligible&&!active.changed())return;
   detach();
   if(eligible)attach(room,editor);
+
+  const classic = editable && !eligible &&
+   document.getElementById('room-'+room.id)?.querySelector('.teameditor .tabbar');
+  if(classicActions&&classicActions.parentElement===classic){
+   classicActions.querySelector('[data-okayu-team-sprites]').hidden=!editor.sets.length||!window.okayuMoemon?.canChooseTeam();
+   return;
+  }
+  if(classicActions){
+   window.okayuMoemon?.closeTeam();
+   classicActions.remove();
+   classicActions=null;
+  }
+  if(!classic)return;
+  classicActions=document.createElement('li');
+  const spanish=Dex.text.getLanguage()==='es';
+  for(const [method,en,es] of [['chooseRules','Ruleset','Reglamento'],['validate','Validate team','Validar equipo']]){
+   const control=document.createElement('button');
+   control.type='button';
+   control.className='button';
+   control.textContent=spanish?es:en;
+   control.onclick=()=>window.okayuTeamManager?.[method](team,control);
+   classicActions.append(control);
+  }
+  const sprites=document.createElement('button');
+  sprites.type='button';
+  sprites.className='button';
+  sprites.dataset.okayuTeamSprites='';
+  sprites.textContent=spanish?'Sprites predilectos':'Favorite sprites';
+  sprites.hidden=!editor.sets.length||!window.okayuMoemon?.canChooseTeam();
+  sprites.onclick=()=>window.okayuMoemon?.openTeam(editor.sets,sprites);
+  classicActions.append(sprites);
+  classic.append(classicActions);
  }
  function schedule() {if(!frame)frame=requestAnimationFrame(update);}
  window.okayuLiveTeam={
-  takeValidationResult(message){
-   if(!validation||Date.now()>validation.until||!/(team|equipo|valid)/i.test(message||''))return false;
-   validation.status.textContent='';
-   validation=null;
-   return true;
-  },
   surface:()=>active?.host.shadowRoot,back(){if(!active)return false;active.ui.back();return true;}};
  function start() {
   PS.subscribe(schedule);
+  window.addEventListener('okayu:sprite-styles',()=>{
+   if(active)active.ui.refreshSprites();
+   else if(classicActions?.isConnected){
+    PS.room?.update(null);
+    schedule();
+   }
+  });
   new MutationObserver(schedule).observe(document.getElementById('ps-frame')||document.body,{childList:true,subtree:true});
   schedule();
  }

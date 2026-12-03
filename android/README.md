@@ -1,6 +1,6 @@
-# Okayu Update Android 0.2.1
+# Okayu Update Android 0.3.0
 
-La distribución publicada funciona en Android 10 o posterior y se puede instalar sobre la versión 0.2.0 con el mismo certificado. [Descarga y notas de la versión](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/tag/android-v0.2.1)
+La distribución publicada funciona en Android 10 o posterior y conserva el certificado de 0.2.3 para instalaciones existentes que usen esa misma firma. [Descarga y notas de la versión](https://github.com/theflanproject/pokemon-showdown-okayu-update/releases/tag/android-v0.3.0)
 
 Desarrollado con asistencia de IA; véase ../AI_DISCLOSURE.md. **No es todavía la versión completa del plan.** Glass y streamer se excluyen. Se publica el código y la documentación; el APK se publica como prueba con recursos y créditos de terceros.
 
@@ -90,10 +90,11 @@ El APK incluye los sprites Moemon y los carga cuando activas **Sprites Moemon** 
 
 En combate, pulsa **− / Select / View / Share** o toca **Diseños de Moemon** en la barra superior. Elige un Pokémon activo y después su diseño. La elección se guarda por especie y forma para futuras partidas. El número más bajo de la serie se usa inicialmente. Los archivos MASC quedan excluidos.
 
-El paquete se genera desde las hojas originales con Pillow y la Pokédex local que prepara el empaquetador de Android. El informe JSON registra las hojas duplicadas de referencia, las formas sin correspondencia y las omisiones MASC. La opción `--cleaned` guarda las hojas con transparencia en una carpeta independiente.
+El paquete se genera desde las hojas originales con Pillow y la Pokédex local que prepara el empaquetador de Android. El informe JSON registra las hojas de referencia, las formas sin correspondencia, las omisiones MASC y los diseños añadidos desde Sprite sets. Usa la carpeta extraída que contiene MAIN y ADDITIONAL para incorporar los diseños distintos de las dos secciones. El generador compara las vistas con transparencia por especie y conserva el orden de las hojas originales. La opción `--cleaned` guarda las hojas con transparencia en una carpeta independiente.
 
 ```bash
-python3 android/tools/prepare-moemon.py /ruta/a/Moemon android/moemon/Moemon-Okayu.json --cleaned /ruta/a/hojas-limpias
+python3 android/tools/prepare-moemon.py /ruta/a/Moemon android/moemon/Moemon-Okayu.json \
+  --supplement "/ruta/a/Sprite sets" --missing /ruta/a/moemon-faltantes-showdown.md
 ```
 
 ### Entradas de Moemon
@@ -111,3 +112,19 @@ Las entradas usan la imagen estática existente con pivote inferior y una capa d
 El selector de **Detalles** del editor incluye las 28 esferas de la tabla de combate de [Pokéemerald Expansion](https://github.com/rh-hideout/pokeemerald-expansion/blob/master/src/pokeball.c). Las familias de partículas se inspiran en [battle_anim_throw.c](https://github.com/rh-hideout/pokeemerald-expansion/blob/master/src/battle_anim_throw.c). La representación, los efectos y los sonidos de Okayu reutilizan la hoja de objetos local o se generan para Android. El interruptor en **Animaciones** es independiente del de las animaciones de especie y respeta la preferencia de movimiento reducido.
 
 Las partidas offline usan la esfera del equipo cuando se puede identificar al ejemplar. En online, se usa la esfera del equipo propio que comunica el servidor. Cuando la información falta o la coincidencia es ambigua, se muestra una Poké Ball. Los valores de equipos importados se conservan hasta que se elige otra esfera en el editor.
+
+### Paquete opcional Emerald Expansion
+
+El APK incluye los sprites y activa **Placeholder** por defecto. En **Animaciones** puedes elegir **Paquete principal**, **Placeholder** o **Desactivado** por separado para online y offline. Los cambios se aplican en la siguiente entrada o transformación.
+
+Emerald y Moemon usan los mismos anclajes de combate, el mismo factor de escala sobre la silueta recortada y el mismo interruptor de animaciones de entrada.
+
+El editor muestra los sprites del último modo de combate abierto. Antes de abrir un modo, usa las opciones online si hay conexión y las offline si la aplicación está sin red. Elegir Emerald como paquete principal desactiva Moemon y Moemon Beta. Activar Moemon pone Emerald en **Placeholder** para ambos modos.
+
+El paquete usa hojas indexadas y paletas de [Pokéemerald Expansion](https://github.com/rh-hideout/pokeemerald-expansion/tree/36d10277063731f3d5ff0d8781093a64d814be4f/graphics/pokemon). Para regenerar el archivo incluido, ejecuta `python3 android/tools/prepare-emerald.py DIRECTORIO_EXPANSION android/moemon/emerald-sprites.zip`. El exportador conserva la transparencia del índice cero, reutiliza las paletas compartidas declaradas para Unown, Minior, Arceus y Silvally, y toma la pose inicial para las animaciones procedurales. Las formas que carecen de recursos identificables pasan al siguiente estilo disponible.
+
+### Activaciones de Moemon y Emerald
+
+En **Animaciones → Efectos de combate**, el interruptor **Animaciones de mecánicas de Moemon y Emerald** controla la presentación de Mega, Dinamax/Gigamax, Tera y movimientos Z. La selección usa el sprite del Pokémon al confirmar la activación. Incluye Moemon Beta y Emerald en modo Placeholder. Cada cambio de forma y tamaño sigue usando el estado y el resolver del combate.
+
+La puesta en escena se inspira en [los efectos de RHH / Pokéemerald Expansion](https://github.com/rh-hideout/pokeemerald-expansion/blob/01abcebe1054d2846f0d2af2d1b18cd1697ab964/data/battle_anim_scripts.s) y en [el orden de sus scripts de combate](https://github.com/rh-hideout/pokeemerald-expansion/blob/01abcebe1054d2846f0d2af2d1b18cd1697ab964/data/battle_scripts_1.s). Okayu dibuja sus propias partículas, destellos e insignias con CSS y SVG, y sintetiza sus cuatro pistas de activación con `android/tools/generate-activation-audio.py`. Los tiempos están adaptados al cliente web. Los permisos sobre los sprites y muestras de GBA de esas secuencias no se pudieron confirmar, por lo que la presentación usa exclusivamente estos efectos originales.

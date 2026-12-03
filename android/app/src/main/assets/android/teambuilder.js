@@ -118,6 +118,8 @@
   ['HP', 'Atk', 'Def', 'Spe', 'Sp. Def', 'Sp. Atk'];
  let preview;
  let previewKey;
+ let previewedMember;
+ let cancelPreview;
  let training = null;
 
  function statValues(editor, set) {
@@ -127,6 +129,8 @@
 
  function renderPreview(editor) {
   if (!selected) {
+   cancelPreview?.();
+   previewedMember = null;
    preview?.remove();
    preview = null;
    return;
@@ -137,20 +141,27 @@
    room.append(preview);
    previewKey = '';
   }
-  const key = JSON.stringify([selected, tab, page, editor.defaultLevel, editor.format, spanish()]);
+  const key = JSON.stringify([editor.sets.indexOf(selected), selected, tab, page, editor.defaultLevel, editor.format, spanish()]);
   if (key === previewKey) return;
   previewKey = key;
   const species = editor.dex.species.get(selected.species);
-  const name = editor.getNickname(selected);
+  const speciesName = editor.dex.text.get(species).name || species.name;
+  const nickname = selected.name?.trim();
+  const hasNickname = nickname && nickname.toLowerCase() !== species.name.toLowerCase() &&
+   nickname.toLowerCase() !== speciesName.toLowerCase();
   const heading = document.createElement('h2');
-  heading.textContent = name;
+  heading.textContent = hasNickname ? nickname : speciesName;
   const sprite = document.createElement('img');
-  const data = Dex.getTeambuilderSpriteData(selected, editor.dex);
+  const form = window.okayuSpritePreview?.form(species.name) || species.name;
+  const data = Dex.getTeambuilderSpriteData({...selected,species:form}, editor.dex);
   const still = Dex.resourcePrefix + data.spriteDir + (data.shiny ? '-shiny' : '') + '/' + data.spriteid + '.png';
   const animate = page === 'pokemon' && tab === 'general' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const art = animate ? Dex.getSpriteData(species.name, true, {
+  const options = {
    gen: editor.gen, shiny: selected.shiny, gender: selected.gender, noScale: true,
-  }).url : still;
+  };
+  const alternate = window.okayuSpritePreview?.get(species.name, options);
+  const art = alternate?.url || (animate ? Dex.getSpriteData(form, true, options).url : still);
+  if (alternate?.okayuStatic) sprite.style.imageRendering = 'pixelated';
   sprite.src = art || still;
   sprite.alt = species.name;
   sprite.addEventListener('error', () => {
@@ -158,9 +169,15 @@
    else sprite.hidden = true;
   });
   const meta = document.createElement('p');
-  meta.textContent = [species.name, (spanish() ? 'Nv. ' : 'Lv. ') + (selected.level || editor.defaultLevel),
-   ...species.types.map(type => window.TL?.(editor.dex.types.get(type)) || type)].join(' · ');
+  meta.textContent = [hasNickname ? speciesName : '', (spanish() ? 'Nv. ' : 'Lv. ') + (selected.level || editor.defaultLevel),
+   ...species.types.map(type => window.TL?.(editor.dex.types.get(type)) || type)].filter(Boolean).join(' · ');
   preview.replaceChildren(heading, sprite, meta);
+  if(previewedMember&&previewedMember!==selected&&!window.okayuLiveTeam?.surface()&&sprite.getClientRects().length){
+   cancelPreview?.();
+   cancelPreview=window.okayuMoemonEntry?.preview(sprite,species.name,
+    ()=>sprite.getAttribute('src')===alternate?.url?alternate:undefined,options);
+  }
+  previewedMember=selected;
   if (page === 'team') {
    const summary = document.createElement('p');
    summary.textContent = [selected.ability && TL(editor.dex.abilities.get(selected.ability)),
@@ -461,6 +478,8 @@
   scheduled = false;
   const next = document.getElementById('room-' + PS.room?.id);
   if (room && room !== next) {
+   cancelPreview?.();
+   previewedMember = null;
    training?.dialog.close();
    room.removeAttribute('data-okayu-editor');
    toolbar?.remove();
@@ -518,6 +537,11 @@
 
  function start() {
   PS.subscribe(schedule);
+  window.addEventListener('okayu:sprite-styles', () => {
+   previewKey = '';
+   if (room && !window.okayuLiveTeam?.surface()) PS.room?.update(null);
+   schedule();
+  });
   document.addEventListener('keydown', directionalInput, true);
   document.addEventListener('click', selectCandidate, true);
   document.addEventListener('keydown', event => {

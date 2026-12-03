@@ -1,11 +1,15 @@
-import {difficulties, type BattleMode, type GameType, type Match, type Result, type Ruleset} from './protocol.ts';
+import {difficulties, freeRuleset, type BattleMode, type CatalogGame, type GameType, type Match, type Result, type Ruleset, type ValidationCommand, type ValidationEvent} from './protocol.ts';
 import {RoomTransport, type Showdown} from './transport.ts';
 import {OfflineStore} from './store.ts';
 import {randomOpponentName} from './opponent-names.ts';
-import {defaultRules, loadRules, renderRules} from './rules-view.ts';
+import {defaultRules, loadRules, loadValidationCatalog, modeLabel, renderRules} from './rules-view.ts';
 import type * as Media from './media.ts';
 
 type BallMember = {species: string; name?: string; pokeball?: string; shiny?: boolean};
+type SpriteMember = {speciesForme?: string; getSpeciesForme?(): string; shiny?: boolean; volatiles?: {dynamax?: unknown[]}; side?: {battle?: {id: string; atQueueEnd?: boolean}}};
+type Sprite = {url: string; cryurl: string; w: number; h: number; y: number; pixelated: boolean; shiny?: boolean; okayuStatic?: boolean};
+type SpriteOptions = {noScale?: boolean; dynamax?: boolean; gen?: number; shiny?: boolean; gender?: string};
+type SpriteScope = 'online' | 'offline';
 
 interface AppWindow extends Window {
   PS?: Showdown;
@@ -14,16 +18,31 @@ interface AppWindow extends Window {
   BattleSound?: {getSound(url: string): HTMLAudioElement | undefined; muted: boolean; bgmVolume: number};
   Dex?: {
     text: {getLanguage(): string};
-    species: {get(name: string): {name: string; types: string[]; spriteid?: string}};
+    species: {get(name: string): {id: string; name: string; types: string[]; spriteid?: string; exists?: boolean}};
     getPokemonIconNum(name: string, isFemale?: boolean, facingLeft?: boolean): number;
-    getSpriteData(pokemon: string | {speciesForme?: string; getSpeciesForme?(): string}, ...args: unknown[]): {url: string; cryurl: string; w: number; h: number; y: number; pixelated: boolean; shiny?: boolean};
+    getSpriteData(pokemon: string | SpriteMember, ...args: unknown[]): Sprite;
+    getTeambuilderSprite?(pokemon: BallMember & {gender?: string}, dex?: {gen?: number}, x?: number, y?: number): string;
   };
-  okayuGamepad?: {configure(swap: boolean): void};
+  okayuGamepad?: {configure(swap: boolean): void; restoreFocus?(control: HTMLElement): void};
+  okayuPlusStorage?: {get(keys: string[]): Promise<Record<string, unknown>>};
+  okayuTeamFormats?: () => Promise<Ruleset<CatalogGame>[]>;
+  okayuEmeraldSprites?: Record<string, [string, number, number]>;
+  okayuEmerald?: {setMode(key: string, mode: unknown): void};
+  okayuSpritePreview?: {
+    get(name: string, options: SpriteOptions): Sprite | undefined;
+    setScope(scope: SpriteScope): void;
+    form(name: string): string;
+    crySource(path: string): Promise<string | undefined>;
+  };
   okayuMoemon?: {
-    sprite(pokemon: unknown, front: boolean, original: object, options?: unknown):
-      ReturnType<NonNullable<AppWindow['Dex']>['getSpriteData']> | undefined;
+    staticSprite<T>(original: T, width: number, height: number, gmax: boolean, pokemon: unknown, options: unknown):
+      T & {w: number; h: number; y: number; pixelated: boolean; okayuStatic: boolean; okayuStaticEnlarged: boolean};
+    scopeEnabled(battle: unknown, previewLocal?: boolean): boolean;
+    sprite(pokemon: unknown, front: boolean, original: object, options?: unknown, previewLocal?: boolean): Sprite | undefined;
   };
   okayuBridge?: {request(method: string, value: unknown): Promise<unknown>};
+  okayuChooseTeamRules?: (name: string, format: string, trigger: HTMLElement, apply: (rule: Ruleset<CatalogGame>) => void) => void;
+  okayuTeamValidation?: (packed: string, name: string, format: string, trigger: HTMLElement, approved: (rule: Ruleset<CatalogGame>) => void) => void;
   okayuOffline?: {open(): void; active(id: string): boolean; plusAsset(url:string): boolean; ballTeam(id: string, side: string): BallMember[] | undefined};
 }
 
@@ -83,7 +102,28 @@ function setup(ps: Showdown) {
   let plusIdle = new Set<string>();
   let plusActions = new Set<string>();
   let canDownloadSprites = false;
+  let spriteConnectivityKnown = false;
+  let previewScope: SpriteScope | undefined;
   const spriteFallbacks = new Map<string, string>();
+  const pendingSprites = new Set<string>();
+  const modes = {emeraldOnline: 'placeholder', emeraldOffline: 'placeholder'};
+  const emeraldIndex = app.okayuEmeraldSprites;
+  const normalizeEmeraldMode = (mode: unknown) => mode === 'off' || mode === 'main' ? mode : 'placeholder';
+  const notifyPreviews = () => app.dispatchEvent(new Event('okayu:sprite-styles'));
+  app.okayuEmerald = {
+    setMode(key, mode) {
+      if (key !== 'emeraldOnline' && key !== 'emeraldOffline') return;
+      modes[key] = normalizeEmeraldMode(mode);
+      notifyPreviews();
+      if (emeraldIndex && modes[key] !== 'off') void readPlus().catch(() => {});
+    },
+  };
+  const emeraldPreferences = app.okayuPlusStorage?.get(Object.keys(modes)).then(values => {
+    modes.emeraldOnline = normalizeEmeraldMode(values.emeraldOnline);
+    modes.emeraldOffline = normalizeEmeraldMode(values.emeraldOffline);
+    notifyPreviews();
+    if (emeraldIndex) return readPlus();
+  }).catch(() => {});
   let savingPlus = false;
   let iconSheet: HTMLImageElement | undefined;
   let iconSheetReady: Promise<void> | undefined;
@@ -101,6 +141,8 @@ function setup(ps: Showdown) {
       plusIdle = new Set(list.idle);
       plusActions = new Set(list.actions);
       canDownloadSprites = list.online;
+      spriteConnectivityKnown = true;
+      notifyPreviews();
     }
   }
   let pack: Awaited<ReturnType<typeof Media.readPack>>;
@@ -152,6 +194,8 @@ function setup(ps: Showdown) {
   }
 
   function sync() {
+    const battleId = [ps.panel?.id, ps.room?.id].find(id => id?.startsWith('battle-'));
+    if (battleId) app.okayuSpritePreview?.setScope(battleId === transport.id ? 'offline' : 'online');
     const mode = localFocused() ? 'battle' : dialog.open ? 'menu' : 'online';
     if (lastNativeMode !== mode) {
       lastNativeMode = mode;
@@ -172,6 +216,7 @@ function setup(ps: Showdown) {
   }
 
   function open() {
+    app.okayuSpritePreview?.setScope('offline');
     returnFocus = document.activeElement as HTMLElement;
     if (outcome && localFocused()) showResult();
     else menu();
@@ -187,8 +232,8 @@ function setup(ps: Showdown) {
     else menu();
   }
 
-  function frame(title: string, subtitle: string) {
-    dialog.setAttribute('aria-label', title);
+  function frame(title: string, subtitle: string, target = dialog, onBack = back) {
+    target.setAttribute('aria-label', title);
     const header = node('header', 'offline-head');
     const sign = node('span', 'offline-sign');
     sign.append(app.okayuMenuIcon?.('team') || node('span', '', '◈'));
@@ -196,12 +241,150 @@ function setup(ps: Showdown) {
     header.lastElementChild!.append(node('h1', '', title), node('p', '', subtitle));
     const body = node('section', 'offline-body');
     const footer = node('footer', 'offline-footer');
-    const backButton = button('‹  ' + t('Back', 'Volver'), back);
+    const backButton = button('‹  ' + t('Back', 'Volver'), onBack);
     backButton.dataset.okayuOfflineBack = '';
     footer.append(backButton);
-    dialog.replaceChildren(header, body, footer);
+    target.replaceChildren(header, body, footer);
     return {body, footer};
   }
+
+  app.okayuTeamFormats = () => loadValidationCatalog('all', t);
+
+  async function savedTeamRules(game: CatalogGame | 'all') {
+    const catalog = await loadValidationCatalog(game, t);
+    return catalog.filter(rule => rule.id && rule.group !== 'random').map(rule =>
+      rule.id === freeRuleset ? {...rule, id: 'gen9' + freeRuleset + rule.game} : rule);
+  }
+
+  function teamDialog(id: string, trigger: HTMLElement) {
+    const previous = document.getElementById(id) as HTMLDialogElement | null;
+    if (previous?.open) return;
+    previous?.remove();
+    const modal = node('dialog', 'okayu-offline');
+    modal.id = id;
+    modal.addEventListener('close', () => {
+      modal.remove();
+      if (document.querySelector('dialog.okayu-offline[open]') || !trigger.isConnected) return;
+      if (app.okayuGamepad?.restoreFocus) app.okayuGamepad.restoreFocus(trigger);
+      else trigger.focus();
+    }, {once: true});
+    document.body.append(modal);
+    return modal;
+  }
+
+  app.okayuChooseTeamRules = (name, format, trigger, apply) => {
+    const dialog = teamDialog('okayu-team-rules', trigger);
+    if (!dialog) return;
+    const modal = dialog;
+    let game: CatalogGame | 'all' = 'all';
+    const stepBack = () => modal.close();
+
+    async function pick() {
+      const picker = frame(t('Ruleset', 'Reglamento'), name, modal, stepBack);
+      picker.body.classList.add('offline-rules-body');
+      picker.body.append(node('p', 'offline-message', t('Loading rulesets…', 'Cargando reglamentos…')));
+      const mode = node('select', 'offline-select offline-validation-game');
+      mode.setAttribute('aria-label', t('Battle type', 'Tipo de combate'));
+      for (const [value, title] of [
+        ['all', t('All battle types', 'Todas las modalidades')],
+        ['singles', gameName('singles')], ['doubles', gameName('doubles')],
+        ['triples', 'Triples'], ['multi', t('Multi Battle', 'Combate múltiple')],
+        ['freeforall', t('Free-for-all', 'Todos contra todos')],
+      ]) mode.add(new Option(title, value));
+      mode.value = game;
+      mode.onchange = () => { game = mode.value as CatalogGame | 'all'; void pick(); };
+      const confirm = button(t('Confirm ruleset', 'Confirmar reglamento'), () => {}, 'offline-primary');
+      confirm.disabled = true;
+      picker.footer.append(mode, confirm);
+      if (!modal.open) modal.showModal();
+      const available = await savedTeamRules(game);
+      if (!modal.open || !picker.body.isConnected) return;
+      if (!available.length) {
+        picker.body.classList.remove('offline-rules-body');
+        picker.body.replaceChildren(node('p', 'offline-message', t('No formats available.', 'No hay formatos disponibles.')));
+        return;
+      }
+      const current = available.find(rule => rule.id === format);
+      renderRules(picker.body, confirm, available, current || available[0], choice => {
+        modal.close();
+        apply(choice);
+      }, {t, node, button, icon: app.okayuMenuIcon}, current ? 'assigned' : 'all');
+    }
+
+    void pick();
+  };
+
+  app.okayuTeamValidation = (packed, name, format, trigger, approved) => {
+    const dialog = teamDialog('okayu-team-validation', trigger);
+    if (!dialog) return;
+    const modal = dialog;
+    let worker: Worker | undefined;
+    const cancelWorker = () => { worker?.terminate(); worker = undefined; };
+    const stepBack = () => modal.close();
+    modal.addEventListener('close', cancelWorker, {once: true});
+
+    async function check() {
+      const {body} = frame(t('Validate team', 'Validar equipo'), name, modal, stepBack);
+      body.append(node('p', 'offline-message', t('Loading ruleset…', 'Cargando reglamento…')));
+      modal.showModal();
+      const choice = (await savedTeamRules('all')).find(rule => rule.id === format);
+      if (!modal.open) return;
+      if (!choice || choice.reference) {
+        const message = choice ? t('This ruleset is unavailable in the bundled simulator.',
+          'Este reglamento aún no está disponible en el simulador incluido.') :
+          t('Choose a ruleset for this team using the Ruleset button.',
+            'Elige un reglamento para este equipo con el botón Reglamento.');
+        body.replaceChildren(node('p', 'offline-message', message));
+        return;
+      }
+      validate(choice);
+    }
+
+    function validate(choice: Ruleset<CatalogGame>) {
+      const label = choice.name + ' · Gen ' + choice.generation + ' · ' + modeLabel(choice.game, t);
+      const {body} = frame(t('Validating team', 'Validando equipo'), label, modal, stepBack);
+      body.append(node('p', 'offline-message', t('Checking team…', 'Comprobando equipo…')));
+      const finish = (result: ValidationEvent) => {
+        cancelWorker();
+        if (!modal.open) return;
+        const failed = 'error' in result;
+        const issues = failed ? [result.error] : result.issues;
+        const heading = failed ? t('Could not validate the team', 'No se pudo validar el equipo') :
+          issues.length ? t('Changes required', 'Cambios necesarios') : t('Team is valid', 'El equipo es válido');
+        const resultFrame = frame(heading, label, modal, stepBack);
+        if (issues.length) {
+          const list = node('ul', 'offline-validation-issues');
+          for (const issue of issues) {
+            const item = node('li', '', issue);
+            item.tabIndex = 0;
+            item.dataset.okayuValidationIssue = '';
+            list.append(item);
+          }
+          resultFrame.body.append(list);
+        } else {
+          approved(choice);
+          resultFrame.body.append(node('p', 'offline-message', t('This team meets the selected ruleset.', 'El equipo cumple el reglamento elegido.')));
+        }
+        resultFrame.footer.append(button(t('Close', 'Cerrar'), () => modal.close(), 'offline-primary'));
+        resultFrame.footer.querySelector('button')?.focus();
+      };
+      if (!packed) {
+        finish({issues: [t('Add at least one Pokémon.', 'Añade al menos un Pokémon.')]});
+        return;
+      }
+      try {
+        worker = new Worker(new URL('./worker.js', import.meta.url), {type: 'module', name: 'okayu-team-validation'});
+        worker.onmessage = ({data}: MessageEvent<ValidationEvent>) => finish(data);
+        worker.onerror = () => finish({error: t('The local validator could not start.', 'No pudo iniciarse el validador local.')});
+        const request: ValidationCommand = {type: 'validate', packed, game: choice.game, ruleset: choice.id === 'gen9' + freeRuleset + choice.game ? freeRuleset : choice.id};
+        worker.postMessage(request);
+      } catch {
+        finish({error: t('The local validator could not start.', 'No pudo iniciarse el validador local.')});
+      }
+    }
+
+    void check();
+  };
 
   function menu() {
     screen = 'home';
@@ -368,7 +551,7 @@ function setup(ps: Showdown) {
     const {body} = frame(headings()[match.mode], subtitle.join(' · '));
     body.append(node('p', 'offline-message', message));
     show();
-    void Promise.allSettled([getMedia(), loadIconSheet(), readPlus()]).then(() => {
+    void Promise.allSettled([getMedia(), loadIconSheet(), readPlus(), emeraldPreferences]).then(() => {
       if (!waiting || selected !== match) return;
       try { transport.start(match); } catch (error) {
         waiting = false;
@@ -380,7 +563,9 @@ function setup(ps: Showdown) {
   function displayError(message: string) {
     screen = 'error';
     const mode = selected?.mode ?? 'custom';
-    const {body, footer} = frame(t('Could not start the battle', 'No se pudo iniciar el combate'), headings()[mode]);
+    const rules = selected && thisSessionRules.get(mode + selected.game);
+    const label = rules?.id === selected?.ruleset && rules?.name ? rules.name : headings()[mode];
+    const {body, footer} = frame(t('Could not start the battle', 'No se pudo iniciar el combate'), label);
     body.append(node('pre', 'offline-error', message));
     footer.append(button(t('Edit setup', 'Editar configuración'),
       () => mode === 'trainers' ? void catalog() : configure(mode), 'offline-primary'));
@@ -422,8 +607,18 @@ function setup(ps: Showdown) {
       };
       const saved = thisSessionRules.get(mode + game.input.value);
       if (saved) setRules(saved);
-      game.input.onchange = () => setRules(thisSessionRules.get(mode + game.input.value) ||
-        defaultRules(game.input.value as GameType, randomMode, t));
+      game.input.onchange = () => {
+        const gameType = gameOptions.find(value => value === game.input.value);
+        if (!gameType) return;
+        const key = mode + gameType;
+        if (rules.id === freeRuleset) {
+          const next = {...rules, game: gameType};
+          thisSessionRules.set(key, next);
+          setRules(next);
+        } else {
+          setRules(thisSessionRules.get(key) || defaultRules(gameType, randomMode, t));
+        }
+      };
 
       async function chooseRules() {
         const setup = [...dialog.children];
@@ -548,9 +743,9 @@ function setup(ps: Showdown) {
   watcher.observe(document.getElementById('ps-frame') || document.body, {childList: true, subtree: true});
 
   function refreshSpriteAvailability() {
-    if (transport.id) void readPlus().catch(() => {});
+    if (transport.id || modes.emeraldOnline==='placeholder') void readPlus().catch(() => {});
   }
-  addEventListener('online', refreshSpriteAvailability);
+  addEventListener('online', () => { pendingSprites.clear(); refreshSpriteAvailability(); });
   addEventListener('offline', refreshSpriteAvailability);
   addEventListener('okayu:resume', refreshSpriteAvailability);
   document.addEventListener('error', event => {
@@ -563,19 +758,105 @@ function setup(ps: Showdown) {
   const dex = app.Dex;
   if (dex) {
     const original = dex.getSpriteData;
+    const previewForm = (name: string) => dex.species.get(name).id === 'xerneas' ? 'Xerneas-Neutral' : name;
+    function spriteKeys(name: string, sprite: Sprite, front: boolean) {
+      const species = dex!.species.get(name);
+      const slug = species.spriteid || species.name.toLowerCase().replaceAll(/[^a-z0-9-]/g, '');
+      const direction = front ? 'front' : 'back';
+      const shiny = sprite.shiny ? '-shiny' : '';
+      return {species, slug, asset: direction + shiny + '/' + slug,
+        path: '/sprites/ani' + (front ? '' : '-back') + shiny + '/' + slug + '.gif'};
+    }
+    function alternateSprite(keys: ReturnType<typeof spriteKeys>, sprite: Sprite, member: SpriteMember,
+      front: boolean, local: boolean, options?: SpriteOptions, preview = false) {
+      const {species, slug, path} = keys;
+      const mode = modes[local ? 'emeraldOffline' : 'emeraldOnline'];
+      const gmax = !!member.volatiles?.dynamax?.[1];
+      const alternate = gmax && dex!.species.get(species.name + '-Gmax');
+      const emeraldSpecies = alternate && alternate.exists ? alternate : species;
+      const direction = front ? 'front' : 'back';
+      const emeraldKey = direction + (sprite.shiny ? '-shiny' : '') + '/' + emeraldSpecies.id;
+      const emerald = mode !== 'off' && emeraldIndex?.[emeraldKey];
+      const previewLocal = preview ? local : undefined;
+      if (mode !== 'main' || !emerald) {
+        const moemon = app.okayuMoemon?.sprite(member, front, sprite, options, previewLocal);
+        if (moemon) return moemon;
+      }
+      const moemonScoped = app.okayuMoemon?.scopeEnabled(member.side?.battle, previewLocal);
+      if (emerald && (mode === 'main' || moemonScoped || !plusIdle.has(path))) {
+        if (!preview && mode === 'placeholder' && !moemonScoped && slug && canDownloadSprites && !pendingSprites.has(path)) {
+          pendingSprites.add(path);
+          const probe = new Image();
+          probe.onload = () => { plusIdle.add(path); notifyPreviews(); };
+          probe.src = 'https://play.pokemonshowdown.com' + path;
+        }
+        const [filename, width, height] = emerald;
+        return app.okayuMoemon?.staticSprite(
+          {...sprite, url: '/okayu/emerald/' + filename, okayuEmerald: true, cryurl: local ? '' : sprite.cryurl},
+          width, height, gmax || !!emeraldSpecies.spriteid?.endsWith('-gmax'), member, options);
+      }
+      if (preview && mode === 'placeholder' && !moemonScoped && plusIdle.has(path)) {
+        return {...sprite, url: 'https://play.pokemonshowdown.com' + path};
+      }
+    }
+    app.okayuSpritePreview = {
+      form: previewForm,
+      setScope(scope) {
+        if (previewScope === scope) return;
+        previewScope = scope;
+        notifyPreviews();
+      },
+      async crySource(path) {
+        await getMedia().catch(() => {});
+        return mediaURL(path) || app.BattleSound?.getSound(path)?.src;
+      },
+      get(name, options) {
+        const form = previewForm(name);
+        const sprite = original.call(dex, form, true, {...options, noScale: true});
+        const keys = spriteKeys(form, sprite, true);
+        const member = {getSpeciesForme: () => form, shiny: !!sprite.shiny, volatiles: {}};
+        const online = spriteConnectivityKnown ? canDownloadSprites : navigator.onLine;
+        const local = previewScope ? previewScope === 'offline' : !online;
+        return alternateSprite(keys, sprite, member, true, local, options, true);
+      },
+    };
+    const teamSprite = dex.getTeambuilderSprite;
+    if (teamSprite) {
+      dex.getTeambuilderSprite = function (pokemon, mod, x = 0, y = 0) {
+        const art = pokemon?.species && app.okayuSpritePreview?.get(pokemon.species,
+          {gen: mod?.gen, shiny: pokemon.shiny, gender: pokemon.gender});
+        if (!art) {
+          const previewSet = pokemon?.species ? {...pokemon, species: previewForm(pokemon.species)} : pokemon;
+          return teamSprite.call(this, previewSet, mod, x, y);
+        }
+        const scale = art.okayuStatic ? 84 / Math.max(art.w, art.h) : 1;
+        const width = Math.min(84, art.w * scale), height = Math.min(84, art.h * scale);
+        return `background-image:url("${art.url}");background-size:${width}px ${height}px;background-position:${x + (96 - width) / 2}px ${y + (88 - height) / 2}px;background-repeat:no-repeat`;
+      };
+    }
     dex.getSpriteData = function (pokemon, ...args) {
-      const sprite = original.call(this, pokemon, ...args);
-      const moemon = app.okayuMoemon?.sprite(pokemon, !!args[0], sprite, args[1]);
-      if (moemon) return moemon;
-      if (!localFocused()) return sprite;
-      const name = typeof pokemon === 'string' ? pokemon : pokemon?.getSpeciesForme?.() || pokemon?.speciesForme || '';
-      const species = dex.species.get(name);
-      const asset = (args[0] ? 'front' : 'back') + (sprite.shiny ? '-shiny' : '') + '/' +
-        (species.spriteid || species.name.toLowerCase().replaceAll(/[^a-z0-9-]/g, ''));
+      let sprite = original.call(this, pokemon, ...args);
+      const front = !!args[0];
+      const options = args[1] as SpriteOptions | undefined;
+      const member = typeof pokemon === 'object' ? pokemon : undefined;
+      const battle = member?.side?.battle;
+      const local = battle ? !!app.okayuOffline?.active(battle.id) : localFocused();
+      let name = typeof pokemon === 'string' ? pokemon : member?.getSpeciesForme?.() || member?.speciesForme || '';
+      if (battle && dex.species.get(name).id === 'xerneasneutral') {
+        name = 'Xerneas';
+        sprite = original.call(this, name, front, {...options, shiny: sprite.shiny,
+          dynamax: !!member?.volatiles?.dynamax && options?.dynamax !== false});
+      }
+      const keys = spriteKeys(name, sprite, front);
+      if (member && battle) {
+        const art = alternateSprite(keys, sprite, member, front, local, options);
+        if (art) return art;
+      }
+      if (!local) return sprite;
+      const {species, asset, path} = keys;
       const localSprite = mediaURL(asset);
       const cryurl = mediaURL(sprite.cryurl || '') ? sprite.cryurl : '';
       if (localSprite) return {...sprite, url: localSprite, cryurl};
-      const path = '/sprites/ani' + (args[0] ? '' : '-back') + (sprite.shiny ? '-shiny' : '') + '/' + species.spriteid + '.gif';
       const key = species.name + '|' + sprite.url;
       let uri = fallbackAssets.get(key);
       if (!uri) {

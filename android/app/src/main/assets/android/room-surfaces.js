@@ -128,12 +128,7 @@
   const element=document.getElementById('room-'+id);
   if(!element?.classList.contains('ps-popup'))return;
   const room=PS.rooms[id];
-  if(room?.type==='popup'&&!room.args?.callback&&window.okayuLiveTeam?.takeValidationResult(room.args?.message)){
-   element.dataset.okayuValidationResult='';
-  }
-  const descriptor=element.hasAttribute('data-okayu-validation-result')
-   ?['check','Team validation','Validación del equipo']
-   :dialogs[room?.type]||dialogs[id.split('-')[0]];
+  const descriptor=dialogs[room?.type]||dialogs[id.split('-')[0]];
   element.dataset.okayuRoomPopup=descriptor?'named':'plain';
   if(!descriptor){
    if(!element.querySelector(':scope > .okayu-window-footer')){
@@ -187,66 +182,115 @@
    label:phrase('Animations','Animaciones'),icon:'settings',
    iconAction:'back',labelAction:phrase('Close','Cerrar'),action:()=>dialog.close(),
   });
-  const settings=[
-   ['hpStyle',phrase('HP bars','Barras de vida'),'standard',[
-    ['standard',phrase('Standard','Estándar')],['compact',phrase('Compact doubles','Compactas en dobles')],
+  const emeraldModes=[
+   ['off',phrase('Disabled','Desactivado')],['main',phrase('Main pack','Paquete principal')],
+   ['placeholder',phrase('Placeholder','Placeholder')],
+  ];
+  const groups=[
+   ['Moemon',[
+    ['moemonEnabled',phrase('Use Moemon sprites','Usar sprites de Moemon'),false],
+    ['moemonScope',phrase('Apply in','Aplicar en'),'both',[
+     ['online',phrase('Online only','Solo online')],['offline',phrase('Offline only','Solo offline')],
+     ['both',phrase('Online and offline','Ambos')],
+    ]],
+    ['moemonBeta','Moemon Beta',false],
    ]],
-   ['megaStyle',phrase('Mega outline','Contorno de megaevolución'),'wobble',[
-    ['wobble',phrase('Animated','Animado')],['minimal',phrase('Minimal','Discreto')],['none',phrase('Off','Desactivado')],
+   ['Emerald Expansion',[
+    ['emeraldOnline',phrase('Online battles','Combates online'),'placeholder',emeraldModes],
+    ['emeraldOffline',phrase('Offline battles','Combates offline'),'placeholder',emeraldModes],
    ]],
-   ['pauseColors',phrase('Pause animated colors','Pausar los colores animados'),false],
-   ['teraEffect',phrase('Terastallization effect','Efecto de teracristalización'),true],
-   ['teraCache',phrase('Cache Tera sprites','Guardar sprites Tera en caché'),true],
-   ['teraCacheSize',phrase('Tera cache limit','Límite de sprites Tera en caché'),12],
-   ['ballAnimations',phrase('Poké Ball animations','Animaciones de Poké Balls'),true],
-   ['moemonEnabled',phrase('Moemon sprites','Sprites Moemon'),false],
-   ['moemonEntryAnimations',phrase('Moemon entry animations','Animaciones de entrada de Moemon'),true],
-   ['moemonScope',phrase('Use Moemon in','Usar Moemon en'),'both',[
-    ['online',phrase('Online only','Solo online')],['offline',phrase('Offline only','Solo offline')],
-    ['both',phrase('Online and offline','Ambos')],
+   [phrase('Pokémon entrances','Entradas de Pokémon'),[
+    ['ballAnimations',phrase('Poké Ball animations','Animaciones de Poké Balls'),true],
+    ['moemonEntryAnimations',phrase('Moemon and Emerald entry animations','Animaciones de Moemon y Emerald'),true],
+   ]],
+   [phrase('Battle effects','Efectos de combate'),[
+    ['pixelActivationAnimations',phrase('Moemon and Emerald mechanic animations','Animaciones de mecánicas de Moemon y Emerald'),true],
+    ['hpStyle',phrase('HP bars','Barras de vida'),'standard',[
+     ['standard',phrase('Standard','Estándar')],['compact',phrase('Compact doubles','Compactas en dobles')],
+    ]],
+    ['megaStyle',phrase('Mega outline','Contorno de megaevolución'),'wobble',[
+     ['wobble',phrase('Animated','Animado')],['minimal',phrase('Minimal','Discreto')],['none',phrase('Off','Desactivado')],
+    ]],
+    ['pauseColors',phrase('Pause animated colors','Pausar los colores animados'),false],
+    ['teraEffect',phrase('Terastallization effect','Efecto de teracristalización'),true],
+    ['teraCache',phrase('Cache Tera sprites','Guardar sprites Tera en caché'),true],
+    ['teraCacheSize',phrase('Tera cache limit','Límite de sprites Tera en caché'),12],
    ]],
   ];
   const panel=document.createElement('div');
   panel.className='okayu-plus-options-list';
-  const feedback=document.createElement('p');
+  const feedback=document.createElement('span');
   feedback.className='okayu-plus-options-status';
   feedback.setAttribute('role','status');
-  dialog.append(panel,feedback,dialog.querySelector('.okayu-window-footer'));
-  dialog.showModal();
+  const bottom=dialog.querySelector('.okayu-window-footer');
+  bottom.prepend(feedback);
+  dialog.insertBefore(panel,bottom);
+  dialog.querySelector('.okayu-room-heading').id='okayu-plus-options-title';
+  dialog.setAttribute('aria-labelledby','okayu-plus-options-title');
   try {
-   const stored=await storage.get(settings.map(setting=>setting[0]));
-   if(!dialog.open)return;
-   for(const [key,label,initial,options] of settings) {
-    const row=document.createElement('label');
-    row.className='okayu-plus-option';
-    const title=document.createElement('span');
-    title.textContent=label;
-    const input=document.createElement(options?'select':'input');
-    input.name=key;
-    input.className=options?'select':'textbox';
-    const value=stored[key]??initial;
-    if(options) {
-     for(const [id,text] of options)input.append(new Option(text,id,false,id===value));
-    } else if(typeof initial==='boolean') {
-     input.type='checkbox';input.setAttribute('role','switch');input.checked=value;
-    } else {
-     input.type='number';input.min='6';input.max='30';input.value=value;
+   const stored=await storage.get(groups.flatMap(([,settings])=>settings.map(([key])=>key)));
+   const controls=new Map();
+   let saving=Promise.resolve();
+   for(const [heading,settings] of groups) {
+    const group=document.createElement('fieldset');
+    group.className='okayu-plus-option-group';
+    const legend=document.createElement('legend');
+    legend.textContent=heading;
+    group.append(legend);
+    for(const [key,label,initial,options] of settings) {
+     const row=document.createElement('label');
+     row.className='okayu-plus-option';
+     const title=document.createElement('span');
+     title.textContent=label;
+     const input=document.createElement(options?'select':'input');
+     input.name=key;
+     if(key==='moemonEnabled')input.autofocus=true;
+     input.className=options?'select':'textbox';
+     const value=stored[key]??initial;
+     if(options) {
+      for(const [id,text] of options)input.append(new Option(text,id,false,id===value));
+     } else if(typeof initial==='boolean') {
+      input.type='checkbox';input.setAttribute('role','switch');input.checked=value;
+     } else {
+      input.type='number';input.min='6';input.max='30';input.value=value;
+     }
+     controls.set(key,input);
+     if(key==='moemonBeta')input.disabled=stored.moemonEnabled!==true;
+     input.addEventListener('change',()=>{
+      const output=options?input.value:input.type==='checkbox'?input.checked:
+       Math.min(30,Math.max(6,Math.round(Number(input.value)||initial)));
+      if(input.type==='number')input.value=output;
+      const changes={[key]:output};
+      if(key==='moemonEnabled'&&output)Object.assign(changes,{emeraldOnline:'placeholder',emeraldOffline:'placeholder'});
+      if((key==='emeraldOnline'||key==='emeraldOffline')&&output==='main'){
+       Object.assign(changes,{moemonEnabled:false,moemonBeta:false});
+      }
+      saving=saving.then(async()=>{
+       try {
+        await storage.set(changes);
+        Object.assign(stored,changes);
+        const entries=Object.entries(changes);
+        for(const [name,value] of entries){
+         const control=controls.get(name);
+         if(control.type==='checkbox')control.checked=value;
+         else control.value=value;
+         window.okayuEmerald?.setMode(name,value);
+         if(name==='ballAnimations')window.okayuBalls?.setEnabled(value);
+         if(name==='pixelActivationAnimations')window.okayuActivations?.setEnabled(value);
+        }
+        controls.get('moemonBeta').disabled=stored.moemonEnabled!==true;
+        for(const [name,value] of entries)await window.okayuMoemon?.setPreference(name,value);
+        feedback.textContent=phrase('Saved','Guardado');
+       } catch {feedback.textContent=phrase('Could not save','No se pudo guardar');}
+      });
+     });
+     row.append(title,input);
+     group.append(row);
     }
-    input.addEventListener('change',async()=>{
-     const output=options?input.value:input.type==='checkbox'?input.checked:
-      Math.min(30,Math.max(6,Math.round(Number(input.value)||initial)));
-     if(input.type==='number')input.value=output;
-     try {
-      await storage.set({[key]:output});
-      if(key==='ballAnimations')window.okayuBalls?.setEnabled(output);
-      await window.okayuMoemon?.setPreference(key,output);
-      feedback.textContent=phrase('Saved','Guardado');
-     } catch {feedback.textContent=phrase('Could not save','No se pudo guardar');}
-    });
-    row.append(title,input);
-    panel.append(row);
+    panel.append(group);
    }
   } catch {feedback.textContent=phrase('Could not load settings','No se pudieron cargar las opciones');}
+  dialog.showModal();
  }
  function start() {
   PS.subscribe(schedule);

@@ -41,6 +41,7 @@
   const nav=element('nav','okayu-home-nav');
   nav.setAttribute('aria-label',tr('Main menu','Menú principal'));
   const active=control(tr('Play online','Combate online'),'team',()=>{
+   window.okayuSpritePreview?.setScope('online');
    toggleNews(false);
    menu.querySelector('form.menugroup button[name=format]')?.focus();
   },'okayu-home-current');

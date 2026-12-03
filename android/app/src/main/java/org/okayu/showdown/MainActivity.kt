@@ -90,6 +90,7 @@ class MainActivity : Activity() {
  private var savingSprites = false
  private var fileCallback: ValueCallback<Array<Uri>>? = null
  private var exportText: String? = null
+ private var summaryExport: SummaryImageExport? = null
  private val origin = "https://appassets.androidplatform.net"
  override fun onCreate(savedInstanceState: Bundle?) {
   super.onCreate(savedInstanceState)
@@ -250,6 +251,14 @@ class MainActivity : Activity() {
      if (text != null && text.length > 65536) result.put("error", "Text is too long")
      else result.put("value", text?.toString() ?: "")
     }
+    "summary.saveImage" -> {
+     val exporter = summaryExport ?: SummaryImageExport(this, web, origin).also { summaryExport = it }
+     exporter.save(input.optString("value")) { uri ->
+      if (uri == null) result.put("error", "Image export failed") else result.put("value", uri.toString())
+      reply.postMessage(result.toString())
+     }
+     return@addWebMessageListener
+    }
     "documents.export" -> {
      val value = input.optJSONObject("value")
      val text = value?.optString("text") ?: ""
@@ -332,5 +341,5 @@ class MainActivity : Activity() {
   }
   web.evaluateJavascript("Boolean(window.okayuAndroid?.back?.())") { handled -> if (handled != "true") { if (web.canGoBack()) web.goBack() else super.onBackPressed() } }
  }
- override fun onDestroy() { if (::web.isInitialized) web.destroy(); super.onDestroy() }
+ override fun onDestroy() { summaryExport?.dispose(); if (::web.isInitialized) web.destroy(); super.onDestroy() }
 }
