@@ -8,7 +8,7 @@ Okayu Update reúne un **gestor de modificaciones reversibles para Linux y Windo
 
 **Licencia del código propio: [GNU AGPL v3 o posterior — copyleft fuerte](LICENSE) (`AGPL-3.0-or-later`).**
 
-**Escritorio: alpha.4 para Linux y Windows x64, compatible con Pro 1.2.0 cuando sus archivos coinciden con el adaptador de cada plataforma. Android: 0.2.3, para Android 10 o posterior. El port Android todavía no tiene paridad funcional completa con escritorio.**
+**Escritorio: alpha.4 para Linux y Windows x64, compatible con Pro 1.2.0 cuando sus archivos coinciden con el adaptador de cada plataforma. Android: 0.3.0, para Android 10 o posterior. El port Android todavía no tiene paridad funcional completa con escritorio.**
 
 No es una versión oficial de Showdown, Showdex ni Showdown+.
 
@@ -20,7 +20,7 @@ Elige el paquete de tu plataforma. Las versiones de escritorio y Android se publ
 
 | Plataforma | Versión | Descarga | Requisitos |
 | --- | --- | --- | --- |
-| Android | **0.2.3 · APK** | [Descargar APK](https://github.com/theflanproject/pokemon-showdown-okayu-update/releases/download/android-v0.2.3/Pokemon-Showdown-Okayu-Android-0.2.3.apk) · [Release, fuentes y SHA-256](https://github.com/theflanproject/pokemon-showdown-okayu-update/releases/tag/android-v0.2.3) | Android 10+ y Android System WebView actualizado. La conexión se usa para combates online. No necesita Python, una instalación de Pro ni importar un XPI por separado. |
+| Android | **0.3.0 · APK** | [Descargar APK](https://github.com/theflanproject/pokemon-showdown-okayu-update/releases/download/android-v0.3.0/Pokemon-Showdown-Okayu-Android-0.3.0.apk) · [Release, fuentes y SHA-256](https://github.com/theflanproject/pokemon-showdown-okayu-update/releases/tag/android-v0.3.0) | Android 10+ y Android System WebView actualizado. La conexión se usa para combates online. No necesita Python, una instalación de Pro ni importar un XPI por separado. |
 | Linux x86_64 | alpha.4 | [Descargar ZIP Linux](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/download/v0.1.0-alpha.4/Pokemon-Showdown-Okayu-Update-v0.1.0-alpha.4-linux.zip) | Python 3.10+, Zenity y Pro 1.2.0 original en AppImage o extraído. |
 | Windows x64 | alpha.4 | [Descargar ZIP Windows](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/download/v0.1.0-alpha.4/Pokemon-Showdown-Okayu-Update-v0.1.0-alpha.4-windows.zip) | [Python 3.10+ con el lanzador `py`](https://www.python.org/downloads/windows/) y ZIP oficial de Pro 1.2.0 Windows x64. |
 
@@ -28,10 +28,21 @@ Elige el paquete de tu plataforma. Las versiones de escritorio y Android se publ
 
 Android incluye los componentes empaquetados en su APK. La release adjunta las fuentes y `SHA256SUMS.txt`; los paquetes de escritorio tienen sus propios archivos de comprobación. Consulta [todas las releases](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases).
 
-### Novedades de Android 0.2.3
+<!-- okayu:android-news:start -->
+### Novedades de Android 0.3.0
 
-- Lanzamiento, apertura y retorno de Poké Balls con efectos locales. En la apertura del combate salen primero los rivales y después los aliados. En dobles, los dos Pokémon de cada lado entran juntos.
-- El editor incluye las 28 esferas del catálogo de combate de Pokéemerald Expansion. El menú **Animaciones** permite controlar por separado las Poké Balls y las entradas de Moemon.
+- Elige el reglamento al crear un equipo o cámbialo desde la barra inferior. **Validar equipo** usa el reglamento guardado, muestra las correcciones y renueva la palomita. Las validaciones anteriores se deben repetir con las reglas actualizadas.
+- La validación sin conexión cubre 290 reglamentos públicos de Showdown que aceptan equipos propios, incluidos Champions OU y VGC 2026 Reg M-D. Validar un reglamento no implica que se pueda jugar offline en todos los formatos.
+- En Champions, el editor respeta 32 puntos por estadística y 66 totales, y recalcula el radar con su fórmula.
+- La antigua **Vista completa** ahora es **Información**. Muestra la ficha horizontal, el icono de Okayu y el objeto equipado; añade radar, tarjetas de movimientos y navegación entre Pokémon con mando.
+- **Compartir** guarda un PNG de alta resolución en la galería del sistema. Omite controles, foco y espacio de la cámara, y añade la firma «Pokemon Showdown: Okayu Edition».
+- Filtros de especies por texto, tipo y generación; orden por nombre o Pokédex. El editor muestra el mote y conserva las formas correctas, como Xerneas neutral fuera de combate.
+- El catálogo de Moemon suma 923 variantes en la compilación probada. **Sprites predilectos** guarda una selección por especie y la aplica en el editor y combate, incluida la variante variocolor.
+- Emerald Expansion se puede usar como paquete principal o como respaldo, con opciones separadas para online y offline. Moemon Beta amplía la cobertura de formas sin sustituir los diseños propios.
+- Moemon y Emerald tienen efectos de activación para Megaevolución, Dinamax/Gigamax, Teracristalización y movimientos Z sin reemplazar el comportamiento de Showdown+. Tera también recibe el acabado cristalino. La opción de movimiento reducido sigue disponible.
+
+[Notas completas de esta versión](https://github.com/theflanproject/pokemon-showdown-okayu-update/releases/tag/android-v0.3.0).
+<!-- okayu:android-news:end -->
 
 ## Inicio rápido (Android)
 
@@ -65,12 +76,14 @@ El port utiliza Kotlin, AndroidX WebKit y un único WebView. Reutiliza el client
 - **Calcdex y Opciones:** tarjetas claras, fondo de acento en Calcdex, colores del tema, controles adaptados y cierres revisados.
 - **Narración:** franja inferior de ancho completo con escritura progresiva y ocultación temporal del HUD. Los controles de replay/espectador permanecen accesibles durante los textos.
 - **Temporizador y ataques:** reloj con tiempo restante y activación/desactivación al tocar; eficacia localizada mediante el cálculo original, diferenciada por rival cuando corresponde en dobles.
-- **Temas:** Okayu, Raora, Ceci, Gura, Bae y Amelia, además de las opciones claro, oscuro y sistema.
+- **Temas:** Okayu, Raora, Ceci, Gura, Bae y Amelia.
+- **Equipos e Información:** reglamento guardado por equipo, validación sin conexión, radar de estadísticas, sprites predilectos y exportación PNG a la galería.
+- **Sprites y combate:** Moemon y Emerald Expansion tienen opciones por modo y efectos para mecánicas especiales; Showdown+ conserva su paquete.
 - **Showdown+ y fondos:** recursos importados al empaquetar; rotación de diez escenarios por combate moderno nuevo, con asignación guardada para sus repeticiones. Inicio elige un escenario del mismo catálogo cada vez que se abre.
 
 **No incluye Glass ni streamer. No es todavía una versión con paridad completa con Showdown Pro.** Siguen pendientes la matriz funcional completa, pruebas de cuenta/matchmaking real, reconexión y terminación de proceso, flujos completos de complementos, actualizador propio y pruebas térmicas prolongadas. Las funciones web heredadas no se consideran verificadas solo por estar presentes.
 
-Consulta [compilación y procedencia](android/README.md), [validaciones y pendientes](android/VALIDATION.md) y el [plan de interfaz](android/spec/UI-plan.md). Los recursos generados y las claves privadas no se guardan en Git. El APK de prueba incluye el [aviso de fans y créditos](android/FAN_PROJECT_NOTICE.md). Para feedback, utiliza **Issues → Android beta issue** e indica versión, modelo, Android/WebView, tema y pasos, ocultando datos personales.
+Consulta [compilación y procedencia](https://github.com/theflanproject/pokemon-showdown-okayu-update/blob/android-v0.3.0/android/README.md), [validaciones y pendientes](android/VALIDATION.md) y el [plan de interfaz](android/spec/UI-plan.md). Los recursos generados y las claves privadas no se guardan en Git. El APK de prueba incluye el [aviso de fans y créditos](android/FAN_PROJECT_NOTICE.md). Para feedback, utiliza **Issues → Android beta issue** e indica versión, modelo, Android/WebView, tema y pasos, ocultando datos personales.
 
 ## Módulos del gestor (Linux y Windows)
 
