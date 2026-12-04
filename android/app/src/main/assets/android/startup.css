@@ -1,0 +1,17 @@
+html[data-okayu-startup],html[data-okayu-startup] body {
+ background:#23142d!important;
+}
+[data-okayu-startup] :is(#ps-frame,.ps-frame) {
+ visibility:hidden!important;
+}
+#okayu-startup {
+ position:fixed;inset:0;z-index:2147483647;
+ display:grid;place-content:center;justify-items:center;gap:.75rem;
+ color:#fff3ff;background:#23142d;font:600 1rem system-ui,sans-serif;text-align:center;
+}
+#okayu-startup img {width:clamp(58px,18dvh,112px);height:auto}
+#okayu-startup button {
+ padding:.55em 1.2em;border:1px solid #e7c9f2;border-radius:999px;
+ background:#fff3ff;color:#23142d;font:inherit;
+}
+#okayu-startup [hidden] {display:none}

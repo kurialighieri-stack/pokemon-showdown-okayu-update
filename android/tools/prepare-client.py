@@ -67,6 +67,7 @@ shutil.copytree(root/'android/app/src/main/assets/android/mechanic-icons',extras
 for name in ['moemon.js','moemon.css','moemon-entry.js','ball-effects.js','activation-effects.js','activation-effects.css','ball-open.wav','ball-throw.wav']:
  shutil.copy2(root/'android/app/src/main/assets/android'/name,extras/name)
 shutil.copy2(root/'android/moemon/Moemon-Okayu.json',extras/'moemon-pack.json')
+shutil.copy2(root/'android/moemon/Moemon-Unleashed.json',extras/'moemon-unleashed.json')
 shutil.copy2(root/'android/moemon/Moemon-Okayu.beta.json',extras/'moemon-beta.json')
 shutil.copy2(root/'android/moemon/entry-data.js',extras/'moemon-entry-data.js')
 subprocess.run(['python3',str(root/'android/tools/generate-activation-audio.py'),str(extras)],check=True)
@@ -99,7 +100,14 @@ css=subprocess.check_output(['node','-e',"const p=require(process.argv[1]);proce
 (extras/'theme.css').write_text(css)
 html=html.replace('</head>','<link rel="stylesheet" href="/okayu/theme.css"><link rel="stylesheet" href="/okayu/combat-skin.css"><link rel="stylesheet" href="/okayu/ui-surfaces.css"><link rel="stylesheet" href="/okayu/teambuilder.css"><link rel="stylesheet" href="/okayu/home-dashboard.css"><link rel="stylesheet" href="/okayu/room-surfaces.css"><link rel="stylesheet" href="/okayu/menu-controls.css"><link rel="stylesheet" href="/okayu/battle-windows.css"><link rel="stylesheet" href="/okayu/gamepad.css"></head>')
 seed="<script>if(location.hash==='#hellodex')history.replaceState(null,'',location.pathname+location.search);try{let p=JSON.parse(localStorage.getItem('showdown_prefs')||'{}');if(!p.okayuDefaultThemeVersion){p.theme='okayu';p.okayuDefaultThemeVersion=1;localStorage.setItem('showdown_prefs',JSON.stringify(p));}}catch{}document.documentElement.classList.add('showdown-pro','showdown-okayu','dark','showdown-new-client');</script>"
-html=html.replace('<body>', '<body>'+seed)
+startup_assets=root/'android/app/src/main/assets/android'
+startup_head='<style>'+ (startup_assets/'startup.css').read_text()+'</style><script>'+ (startup_assets/'startup.js').read_text()+'</script>'
+html=html.replace('<html>', '<html data-okayu-startup>',1).replace('<head>', '<head>'+startup_head,1)
+startup_body='''<div id="okayu-startup">
+ <img src="/okayu/okayu-icon.png" alt="Okayu Update" width="96" height="96">
+ <p role="status"></p><button type="button" hidden></button>
+</div>'''
+html=html.replace('<body>', '<body>'+seed+startup_body,1)
 html=html.replace('<script defer src="/okayu/bridge.js"></script>','<script defer src="/okayu/bridge.js"></script><script defer src="/okayu/client-bridge.js"></script><script defer src="/okayu/client-theme.js"></script>')
 showdex=a.pro/'build/okayu-update-showdex'
 if not showdex.is_dir():showdex=a.pro/'build/showdex'

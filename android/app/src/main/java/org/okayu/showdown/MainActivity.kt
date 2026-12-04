@@ -4,17 +4,22 @@ import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Bundle
 import android.webkit.*
 import android.hardware.input.InputManager
+import android.view.ContextThemeWrapper
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
+import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.webkit.*
 import org.json.JSONObject
@@ -101,7 +106,7 @@ class MainActivity : Activity() {
   val loader = WebViewAssetLoader.Builder().addPathHandler("/", WebViewAssetLoader.PathHandler { path ->
    try { WebResourceResponse(android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(path.substringAfterLast('.')) ?: "application/octet-stream", "UTF-8", assets.open("client/" + path)) } catch (_: Exception) { WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", emptyMap(), java.io.ByteArrayInputStream(byteArrayOf())) }
   }).build()
-  web = WebView(this)
+  web = WebView(this).apply { setBackgroundColor(getColor(R.color.okayu_startup)) }
   web.settings.apply {
    javaScriptEnabled = true; domStorageEnabled = true
    mediaPlaybackRequiresUserGesture = false
@@ -154,12 +159,39 @@ class MainActivity : Activity() {
     return true
    }
   }
+  var startup = true
+  var summary = false
+  val cameraPaint = Paint().apply { color = Color.BLACK }
+  val container = object : FrameLayout(this) {
+   override fun dispatchDraw(canvas: Canvas) {
+    super.dispatchDraw(canvas)
+    if (!summary) return
+    val cutout = rootWindowInsets?.displayCutout ?: return
+    val left = minOf(paddingLeft, cutout.safeInsetLeft)
+    val right = minOf(paddingRight, cutout.safeInsetRight)
+    if (left > 0) canvas.drawRect(0f, 0f, left.toFloat(), height.toFloat(), cameraPaint)
+    if (right > 0) canvas.drawRect((width - right).toFloat(), 0f, width.toFloat(), height.toFloat(), cameraPaint)
+   }
+  }
   WebViewCompat.addWebMessageListener(web, "okayuNative", setOf(origin)) { _, message, source, main, reply ->
    if (!main || source.toString().trimEnd('/') != origin) return@addWebMessageListener
    val input = runCatching { JSONObject(message.data ?: "") }.getOrNull() ?: return@addWebMessageListener
    val result = JSONObject().put("id", input.optString("id"))
    val prefs = getSharedPreferences("okayu", MODE_PRIVATE)
    when (input.optString("method")) {
+    "ui.surface" -> {
+     if (startup) {
+      startup = false
+      val normalTheme = ContextThemeWrapper(applicationContext, R.style.AppTheme)
+      val attributes = normalTheme.obtainStyledAttributes(intArrayOf(android.R.attr.windowBackground))
+      window.setBackgroundDrawable(attributes.getDrawable(0))
+      attributes.recycle()
+      web.setBackgroundColor(Color.WHITE)
+     }
+     summary = input.optString("value") == "summary"
+     container.invalidate()
+     result.put("value", true)
+    }
     "controller.keyboard" -> {
      gamepad.release()
      controllerKeyboard = true
@@ -287,8 +319,7 @@ class MainActivity : Activity() {
    }
    reply.postMessage(result.toString())
   }
-  val container = android.widget.FrameLayout(this)
-  container.addView(web, android.widget.FrameLayout.LayoutParams(-1, -1))
+  container.addView(web, FrameLayout.LayoutParams(-1, -1))
   container.setOnApplyWindowInsetsListener { view, insets ->
    if (android.os.Build.VERSION.SDK_INT >= 30) {
     val ime = insets.getInsets(WindowInsets.Type.ime()).bottom

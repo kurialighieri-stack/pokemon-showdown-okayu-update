@@ -1185,6 +1185,7 @@ function render(){
   footer.append(controls);
  } else footer.append(chooseTheme);
  root.replaceChildren(frame,footer);
+ live?.summarySurface?.(page==='summary');
  const heading=root.querySelector('h1');
  heading.tabIndex=-1;
 }
@@ -1198,7 +1199,7 @@ else {
 root.addEventListener('keydown',event=>{
  if(event.key==='Escape') {event.preventDefault();event.stopPropagation();back();}
 });
-return {back,stopPreview(){cancelSlotPreview?.();summaryResize?.disconnect();},openTeamText(){openText('team');},refreshSprites(){
+return {back,stopPreview(){cancelSlotPreview?.();summaryResize?.disconnect();live?.summarySurface?.(false);},openTeamText(){openText('team');},refreshSprites(){
  const sprites=root.querySelector('[data-okayu-team-sprites]');
  if(sprites)sprites.hidden=!live.canChooseSprites();
  for(const image of root.querySelectorAll('img[data-species]')){

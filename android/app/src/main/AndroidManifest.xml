@@ -3,7 +3,7 @@
  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
  <application android:icon="@drawable/okayu_icon" android:enableOnBackInvokedCallback="false" android:theme="@style/AppTheme" android:label="Okayu Update" android:allowBackup="false" android:usesCleartextTraffic="false">
   <activity android:name=".ReferenceActivity" android:exported="false" android:screenOrientation="sensorLandscape" />
-  <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:windowSoftInputMode="adjustResize">
+  <activity android:name=".MainActivity" android:theme="@style/AppTheme.Startup" android:exported="true" android:screenOrientation="sensorLandscape" android:windowSoftInputMode="adjustResize">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity>
  </application>

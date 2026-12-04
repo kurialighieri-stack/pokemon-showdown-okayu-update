@@ -1,0 +1,104 @@
+(async()=>{
+ const assert=(condition,message)=>{if(!condition)throw Error(message);};
+ const until=async(read,message)=>{
+  for(let i=0;i<400;i++){
+   const value=read();
+   if(value)return value;
+   await new Promise(resolve=>setTimeout(resolve,35));
+  }
+  throw Error(message);
+ };
+ const original=await fetch('/okayu/moemon-pack.json').then(r=>r.json());
+ const unleashed=await fetch('/okayu/moemon-unleashed.json').then(r=>r.json());
+ const expected=name=>(original.species[name]||unleashed.species[name])[0].id;
+ const member=(form,shiny=false)=>({getSpeciesForme:()=>form,volatiles:{},shiny});
+ const resolve=(form,front,shiny)=>okayuMoemon.sprite(member(form,shiny),front,{},undefined,false);
+ const team={name:'Unleashed QA',format:'gen9ou',folder:'',packedTeam:Teams.pack(Teams.import(
+  'Manaphy\n- Surf\n\nEnamorus\nShiny: Yes\n- Moonblast\n\nOrbeetle\n- Psychic\n\nCharizard-Gmax\n- Flamethrower'))};
+ const id='battle-gen9customgame-992842';
+ const send=PS.connection.send;
+ const selector=()=>document.querySelector('#okayu-moemon-menu[open]');
+ try{
+  PS.connection.send=()=>{};
+  okayuMoemon.setPreference('moemonScope','both');
+  okayuEmerald.setMode('emeraldOnline','placeholder');
+  okayuEmerald.setMode('emeraldOffline','placeholder');
+  await okayuMoemon.setPreference('moemonEnabled',true);
+  let checked=0;
+  for(const enabled of [true,false]){
+   await okayuMoemon.setPreference('moemonBeta',enabled);
+   for(const [name,key] of [['Enamorus','enamorus'],['Orbeetle','orbeetle'],['Orbeetle-Gmax','orbeetlegmax']]){
+    const views=[];
+    for(const front of [true,false])for(const shiny of [false,true]){
+     const sprite=resolve(name,front,shiny);
+     assert(sprite?.okayuMoemon===expected(key),'Wrong design for '+[name,front,shiny,enabled]);
+     const actual=new Uint8Array(await fetch(sprite.url).then(r=>r.arrayBuffer()));
+     const frame=unleashed.species[key][0].frames[(front?0:2)+Number(shiny)];
+     const image=Uint8Array.from(atob(frame),c=>c.charCodeAt(0));
+     assert(actual.length===image.length&&actual.every((byte,i)=>byte===image[i]),'Wrong frame for '+name);
+     views.push(sprite.url);
+     checked++;
+    }
+    assert(new Set(views).size===4,'Four view URLs were not preserved for '+name);
+   }
+   assert(resolve('Manaphy',true,false)?.okayuMoemon===expected('manaphy'),'Original art changed');
+   assert(!resolve('Enamorus-Therian',true,false),'Avatar was falsely assigned as a direct Therian design');
+   const hole=resolve('Charizard-Gmax',false,true);
+   assert(enabled?hole?.okayuMoemon===expected('charizard'):!hole,'Beta failed to handle a real art gap');
+   const preview=okayuSpritePreview.get('Charizard-Gmax',{gen:9});
+   assert(enabled?preview?.okayuMoemon===expected('charizard'):preview?.okayuEmerald,'Editor fallback did not follow Beta');
+  }
+
+  await okayuMoemon.setPreference('moemonBeta',true);
+  PS.teams.push(team);
+  PS.join('team-'+team.key);
+  const button=await until(()=>okayuLiveTeam.surface()?.querySelector('[data-okayu-team-sprites]:not([hidden])'),'Team editor did not open');
+  const editor=okayuLiveTeam.surface();
+  const preview=editor.querySelectorAll('.roster img');
+  assert(preview[1].src===resolve('Enamorus',true,true).url&&preview[2].src===resolve('Orbeetle',true,false).url,'Editor showed the wrong art');
+  button.click();
+  const cards=selector().querySelectorAll('.okayu-moemon-card');
+  assert(cards[1].querySelector('img').src===preview[1].src&&cards[2].querySelector('img').src===preview[2].src,
+   'Favorite sprites did not use the same front art');
+  assert(cards[3].querySelector('img').src===preview[3].src,'Selector missed the Beta fallback');
+  okayuMoemon.closeTeam();
+
+  okayuBalls.setEnabled(false);
+  okayuActivations.setEnabled(false);
+  PS.receive('>'+id+'\n'+[
+   '|init|battle','|title|Unleashed QA','|gametype|doubles','|player|p1|Test|1','|player|p2|Other|2','|gen|9',
+   '|tier|[Gen 9] Custom Game','|start',
+   '|switch|p1a: Original|Manaphy|100/100','|switch|p1b: Beetle|Orbeetle, shiny|100/100',
+   '|switch|p2a: Avatar|Enamorus, shiny|100/100','|switch|p2b: Gap|Charizard-Gmax|100/100','|turn|1',
+  ].join('\n'));
+  PS.focusRoom(id);
+  const battle=await until(()=>PS.rooms[id]?.battle,'Battle did not open');
+  battle.seekTurn(Infinity);
+  battle.play();
+  const [ally,beetle,avatar,gap]=await until(()=>{
+   const mons=[...battle.nearSide.active,...battle.farSide.active];
+   return battle.atQueueEnd&&mons.length===4&&mons.every(mon=>mon?.sprite?.$el?.[0]?.isConnected)&&mons;
+  },'Doubles battlefield did not render');
+  assert(ally.sprite.sp.okayuMoemon===expected('manaphy'),'Battle lost original Moemon art');
+  assert(beetle.sprite.sp.url===resolve('Orbeetle',false,true).url,'Battle lost shiny Unleashed back');
+  assert(avatar.sprite.sp.url===resolve('Enamorus',true,true).url,'Battle lost shiny Unleashed front');
+  assert(gap.sprite.sp.okayuMoemon===expected('charizard'),'Battle did not use Beta for the gap');
+
+  PS.receive('>'+id+'\n|-start|p1b: Beetle|Dynamax|Gmax');
+  await until(()=>beetle.sprite.sp.okayuMoemon===expected('orbeetlegmax')&&battle.atQueueEnd,'Gigamax did not use its exact art');
+  assert(beetle.sprite.sp.url===resolve('Orbeetle-Gmax',false,true).url&&beetle.sprite.sp.okayuStaticEnlarged,
+   'Gigamax lost its shiny back or Dynamax scale');
+  await okayuMoemon.setPreference('moemonBeta',false);
+  await until(()=>gap.sprite.sp.okayuEmerald,'Turning off Beta did not reveal the usual battle placeholder');
+  assert(ally.sprite.sp.okayuMoemon===expected('manaphy')&&avatar.sprite.sp.okayuMoemon===expected('enamorus')&&
+   beetle.sprite.sp.okayuMoemon===expected('orbeetlegmax'),'Turning off Beta changed exact battle art');
+  return {framesChecked:checked,teamEditor:true,favorites:true,doubles:true,gigantamax:true,betaFallback:true};
+ }finally{
+  okayuMoemon.closeTeam();
+  if(PS.rooms[id])PS.removeRoom(PS.rooms[id]);
+  PS.connection.send=send;
+  if(team.key&&PS.rooms['team-'+team.key])PS.leave('team-'+team.key);
+  if(team.key){PS.teams.delete(team);if(PS.teams.deletedTeams.at(-1)?.[0]===team)PS.teams.deletedTeams.pop();}
+  PS.focusRoom('');
+ }
+})()

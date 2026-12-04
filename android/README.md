@@ -97,6 +97,14 @@ python3 android/tools/prepare-moemon.py /ruta/a/Moemon android/moemon/Moemon-Oka
   --supplement "/ruta/a/Sprite sets" --missing /ruta/a/moemon-faltantes-showdown.md
 ```
 
+**Moemon Unleashed** viene incluido con Moemon. Aporta los diseños de Enamorus Avatar, Orbeetle y Orbeetle Gigamax. Para cada vista y estado variocolor, el cliente busca primero una ilustración del paquete original y después una de Unleashed. Moemon Beta solo se consulta si ambas fuentes carecen de esa imagen y Beta está activo.
+
+El importador de Unleashed admite exclusivamente los doce PNG aprobados. Recorta los márgenes transparentes al empaquetarlos y conserva los píxeles de la ilustración.
+
+```bash
+python3 android/tools/prepare-moemon-unleashed.py "/ruta/a/Moemon Unleashed" android/moemon/Moemon-Unleashed.json
+```
+
 ### Entradas de Moemon
 
 En **Animaciones → Animaciones de entrada de Moemon** se pueden desactivar las entradas. Se respeta también la preferencia de movimiento reducido de la WebView. La opción se aplica tanto a partidas locales como online según el ámbito de Moemon.

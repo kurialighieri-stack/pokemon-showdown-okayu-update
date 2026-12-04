@@ -4,7 +4,7 @@
  const tr=(en,es)=>window.okayuRoomSurfaces.phrase(en,es);
  const preferences={moemonEnabled:false,moemonBeta:false,moemonScope:'both',moemonEntryAnimations:true};
  const urls=new Map();
- let beta={},pack,loading,dialog,menuRoom,teamMembers,view,toolbarButton,currentRoom,revision=0;
+ let beta={},pack,unleashed,loading,dialog,menuRoom,teamMembers,view,toolbarButton,currentRoom,revision=0;
  const refreshedRooms=new WeakMap();
  let selections={};
  try{
@@ -18,8 +18,12 @@
    if(!response.ok)throw Error('Missing bundled Moemon data: '+path);
    return response.json();
   };
-  return loading??=Promise.all([read('/okayu/moemon-pack.json'),read('/okayu/moemon-beta.json')]).then(([manifest,mapping])=>{
-   pack=decode(manifest);
+  return loading??=Promise.all([
+   read('/okayu/moemon-pack.json'),read('/okayu/moemon-unleashed.json'),read('/okayu/moemon-beta.json'),
+  ]).then(([original,additional,mapping])=>{
+   const originalPack=decode(original);
+   unleashed=decode(additional);
+   pack=originalPack;
    beta=mapping;
    revision++;
    refresh();
@@ -66,13 +70,28 @@
   const base=pokemon.side?.battle&&forme.id==='xerneasneutral'?Dex.species.get('Xerneas'):forme;
   const gmax=pokemon.volatiles.dynamax?.[1]&&Dex.species.get(base.name+'-Gmax');
   const species=gmax?.exists?gmax:base;
-  const substitution=preferences.moemonBeta&&!variants(species.id).length?beta[species.id]:undefined;
-  const id=substitution?.[0]||species.id;
   const shiny=!!(pokemon.volatiles.transform?pokemon.volatiles.transform[2]:pokemon.shiny);
-  return {species,id,shiny:shiny!==!!substitution?.[1],gmax:!!gmax?.exists||species.formeid?.endsWith('gmax')};
+  return {species,shiny,gmax:!!gmax?.exists||species.formeid?.endsWith('gmax')};
  }
- function variants(id){return pack?.species[id]||[];}
- function current(id){const choices=variants(id);return choices.find(variant=>variant.id===selections[id])||choices[0];}
+ function applicable(pack,id,frame){
+  return pack?.species[id]?.filter(variant=>{
+   const {width,height}=variant.frames[frame];
+   return width!==1||height!==1;
+  })||[];
+ }
+ function selection(id,frame){
+  const originals=applicable(pack,id,frame);
+  const choices=originals.length?originals:applicable(unleashed,id,frame);
+  if(!choices.length)return;
+  return {id,frame,choices,design:choices.find(variant=>variant.id===selections[id])||choices[0]};
+ }
+ function resolve({species,shiny},front){
+  const offset=front?0:2;
+  const exact=selection(species.id,offset+Number(shiny));
+  if(exact)return exact;
+  const fallback=preferences.moemonBeta&&beta[species.id];
+  if(fallback)return selection(fallback[0],offset+Number(shiny!==!!fallback[1]));
+ }
  function url(design,frame){
   const key=design.id+':'+frame;
   if(!urls.has(key))urls.set(key,URL.createObjectURL(design.frames[frame].image));
@@ -80,13 +99,12 @@
  }
  function sprite(pokemon,front,original,options,previewLocal){
   if(!pack||typeof pokemon?.getSpeciesForme!=='function'||!scopeEnabled(pokemon.side?.battle,previewLocal))return;
-  const {id,shiny,gmax}=info(pokemon);
-  const design=current(id);
-  if(!design)return;
-  const frame=(front?0:2)+Number(shiny);
+  const details=info(pokemon);
+  const chosen=resolve(details,front);
+  if(!chosen)return;
+  const {design,frame}=chosen;
   const {width,height}=design.frames[frame];
-  if(width===1&&height===1)return;
-  return staticSprite({...original,url:url(design,frame),okayuMoemon:design.id},width,height,gmax,pokemon,options);
+  return staticSprite({...original,url:url(design,frame),okayuMoemon:design.id},width,height,details.gmax,pokemon,options);
  }
  function staticSprite(original,width,height,gmax,pokemon,options){
   const enlarged=!!(!options?.noScale&&(gmax||(pokemon.volatiles?.dynamax&&options?.dynamax!==false)));
@@ -107,7 +125,7 @@
   }
   const list=activePokemon(room);
   const enabled=roomEnabled(room.battle);
-  const hasVariants=enabled&&list.some(pokemon=>variants(info(pokemon).id).length>1);
+  const hasVariants=enabled&&list.some(pokemon=>resolve(info(pokemon),true)?.choices.length>1);
   if(toolbarButton&&toolbarButton.hidden===hasVariants)toolbarButton.hidden=!hasVariants;
   if(dialog?.open&&menuRoom&&(menuRoom!==room||!hasVariants))dialog.close();
   if(!room.battle.atQueueEnd)return;
@@ -167,11 +185,11 @@
   setPreference('moemonEntryAnimations',saved.moemonEntryAnimations!==false);
   await setPreference('moemonEnabled',saved.moemonEnabled===true);
  }
- function imageFor(pokemon,design){
+ function imageFor(pokemon,design,frame){
   const img=document.createElement('img');
   img.alt='';
   const {shiny}=info(pokemon);
-  if(design)img.src=url(design,Number(shiny));
+  if(design)img.src=url(design,frame);
   else if(pokemon.side?.battle)img.src=Dex.getSpriteData(pokemon,true,{gen:pokemon.side.battle.gen}).url;
   else {
    const {species}=info(pokemon);
@@ -180,7 +198,7 @@
   }
   return img;
  }
- function card(pokemon,design,text,subtitle,action){
+ function card(pokemon,design,frame,text,subtitle,action){
   const control=document.createElement('button');
   control.type='button';
   control.className='okayu-moemon-card';
@@ -188,10 +206,12 @@
   if(action)control.onclick=action;
   const name=document.createElement('strong');name.textContent=text;
   const detail=document.createElement('small');detail.textContent=subtitle;
-  control.append(imageFor(pokemon,design),name,detail);
+  control.append(imageFor(pokemon,design,frame),name,detail);
   return control;
  }
  function render(pokemon,focusMember){
+  const chosen=pokemon&&resolve(info(pokemon),true);
+  if(!chosen)pokemon=null;
   view=pokemon;
   const ui=window.okayuRoomSurfaces;
   const title=pokemon?tr('Choose a design','Elegir diseño'):
@@ -203,10 +223,10 @@
   cards.className='okayu-moemon-cards';
   let focusCard;
   if(pokemon){
-   const id=info(pokemon).id;
-   for(const [index,design] of variants(id).entries()){
-    const selected=design.id===current(id)?.id;
-    const control=card(pokemon,design,tr('Design','Diseño')+' '+(index+1),selected?tr('Selected','Elegido'):'',()=>{
+   const {id,frame,choices,design:preferred}=chosen;
+   for(const [index,design] of choices.entries()){
+    const selected=design.id===preferred.id;
+    const control=card(pokemon,design,frame,tr('Design','Diseño')+' '+(index+1),selected?tr('Selected','Elegido'):'',()=>{
      selections[id]=design.id;
      try{localStorage.setItem(prefKey,JSON.stringify(selections));}catch{}
      revision++;
@@ -219,9 +239,10 @@
    }
   }else{
    for(const member of teamMembers||activePokemon(menuRoom)){
-    const id=info(member).id;
-    const count=variants(id).length;
-    const control=card(member,current(id),member.name||info(member).species.name,
+    const details=info(member);
+    const chosen=resolve(details,true);
+    const count=chosen?.choices.length||0;
+    const control=card(member,chosen?.design,chosen?.frame,member.name||details.species.name,
      count>1?count+' '+tr('designs','diseños'):tr('No alternate designs','Sin diseños alternativos'),
      count>1?()=>render(member):null);
     if(member===focusMember&&!control.disabled)focusCard=control;

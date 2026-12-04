@@ -169,12 +169,18 @@
   const gamepad=document.createElement('link');
   gamepad.rel='stylesheet';gamepad.href='/okayu/gamepad.css';
   shadow.append(sheet,controls,gamepad,root);
+  let summaryVisible=false;
   const adapter = {
    roster,slots,get label(){return team.name+' · '+(window.okayuTeamManager?.formatName(team.format)||team.format||'Equipo');},
    theme:()=>PS.prefs.theme,
    champions:editor.isChampions,
    dark:()=>document.documentElement.classList.contains('dark'),
    quietMotion:()=>!!PS.prefs.noanim,
+   summarySurface(visible){
+    if(visible===summaryVisible)return;
+    summaryVisible=visible;
+    void window.okayuBridge.request('ui.surface',visible?'summary':'default').catch(()=>{});
+   },
    saveSummaryImage:markup=>window.okayuBridge.request('summary.saveImage',markup),
    translate:tr,
    ballOptions:value=>window.okayuBalls.options(value,tr),
