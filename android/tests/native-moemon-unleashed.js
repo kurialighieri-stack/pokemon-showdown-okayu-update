@@ -10,7 +10,8 @@
  };
  const original=await fetch('/okayu/moemon-pack.json').then(r=>r.json());
  const unleashed=await fetch('/okayu/moemon-unleashed.json').then(r=>r.json());
- const expected=name=>(original.species[name]||unleashed.species[name])[0].id;
+ let enamorusVariant=0;
+ const expected=name=>(original.species[name]||unleashed.species[name])[name==='enamorus'?enamorusVariant:0].id;
  const member=(form,shiny=false)=>({getSpeciesForme:()=>form,volatiles:{},shiny});
  const resolve=(form,front,shiny)=>okayuMoemon.sprite(member(form,shiny),front,{},undefined,false);
  const team={name:'Unleashed QA',format:'gen9ou',folder:'',packedTeam:Teams.pack(Teams.import(
@@ -61,6 +62,26 @@
   assert(cards[1].querySelector('img').src===preview[1].src&&cards[2].querySelector('img').src===preview[2].src,
    'Favorite sprites did not use the same front art');
   assert(cards[3].querySelector('img').src===preview[3].src,'Selector missed the Beta fallback');
+  cards[1].click();
+  const designs=selector().querySelectorAll('.okayu-moemon-card');
+  assert(designs.length===2&&designs[0].getAttribute('aria-pressed')==='true','Enamorus did not keep both designs in order');
+  designs[1].click();
+  enamorusVariant=1;
+  const selected=JSON.parse(localStorage.getItem('okayu.moemon.variants.v1')).enamorus;
+  assert(selected===expected('enamorus'),'Enamorus C preference was not saved');
+  assert(preview[1].src===resolve('Enamorus',true,true).url,'Editor did not switch to Enamorus C');
+  for(const enabled of [true,false]){
+   await okayuMoemon.setPreference('moemonBeta',enabled);
+   for(const front of [true,false])for(const shiny of [false,true]){
+    const sprite=resolve('Enamorus',front,shiny);
+    assert(sprite?.okayuMoemon===expected('enamorus'),'Wrong motif after selecting Enamorus C');
+    const image=new Uint8Array(await fetch(sprite.url).then(r=>r.arrayBuffer()));
+    const expectedBytes=Uint8Array.from(atob(unleashed.species.enamorus[1].frames[(front?0:2)+Number(shiny)]),c=>c.charCodeAt(0));
+    assert(image.length===expectedBytes.length&&image.every((byte,i)=>byte===expectedBytes[i]),'Enamorus C used the wrong view or palette');
+    checked++;
+   }
+  }
+  await okayuMoemon.setPreference('moemonBeta',true);
   okayuMoemon.closeTeam();
 
   okayuBalls.setEnabled(false);
@@ -92,7 +113,7 @@
   await until(()=>gap.sprite.sp.okayuEmerald,'Turning off Beta did not reveal the usual battle placeholder');
   assert(ally.sprite.sp.okayuMoemon===expected('manaphy')&&avatar.sprite.sp.okayuMoemon===expected('enamorus')&&
    beetle.sprite.sp.okayuMoemon===expected('orbeetlegmax'),'Turning off Beta changed exact battle art');
-  return {framesChecked:checked,teamEditor:true,favorites:true,doubles:true,gigantamax:true,betaFallback:true};
+  return {framesChecked:checked,enamorusC:true,teamEditor:true,favorites:true,doubles:true,gigantamax:true,betaFallback:true};
  }finally{
   okayuMoemon.closeTeam();
   if(PS.rooms[id])PS.removeRoom(PS.rooms[id]);

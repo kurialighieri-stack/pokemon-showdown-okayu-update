@@ -30,7 +30,7 @@
    const spanish=(window.Dex?.text?.getLanguage()||navigator.language).startsWith('es');
    cover.dataset.failed='';
    const message=cover.querySelector('[role="status"]');
-   message.textContent=spanish?'No se pudo abrir Okayu Update.':'Could not open Okayu Update.';
+   message.textContent=spanish?'No se pudo abrir Pokemon Okayu.':'Could not open Pokemon Okayu.';
    const retry=cover.querySelector('button');
    retry.hidden=false;
    retry.textContent=spanish?'Reintentar':'Retry';

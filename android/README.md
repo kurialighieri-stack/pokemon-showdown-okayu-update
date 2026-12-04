@@ -99,10 +99,10 @@ python3 android/tools/prepare-moemon.py /ruta/a/Moemon android/moemon/Moemon-Oka
 
 **Moemon Unleashed** viene incluido con Moemon. Aporta los diseños de Enamorus Avatar, Orbeetle y Orbeetle Gigamax. Para cada vista y estado variocolor, el cliente busca primero una ilustración del paquete original y después una de Unleashed. Moemon Beta solo se consulta si ambas fuentes carecen de esa imagen y Beta está activo.
 
-El importador de Unleashed admite exclusivamente los doce PNG aprobados. Recorta los márgenes transparentes al empaquetarlos y conserva los píxeles de la ilustración.
+El importador de Unleashed recorta los márgenes transparentes y conserva los píxeles de las ilustraciones aprobadas. Usa `--add-enamorus-c` sobre el catálogo publicado para añadir la segunda variante de Enamorus Avatar y conservar los diseños existentes.
 
 ```bash
-python3 android/tools/prepare-moemon-unleashed.py "/ruta/a/Moemon Unleashed" android/moemon/Moemon-Unleashed.json
+python3 android/tools/prepare-moemon-unleashed.py "/ruta/a/Moemon Unleashed" android/moemon/Moemon-Unleashed.json --add-enamorus-c
 ```
 
 ### Entradas de Moemon

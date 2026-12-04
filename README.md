@@ -1,4 +1,4 @@
-# Pokemon Showdown: Okayu Update
+# Pokemon Showdown: Edición Okayu
 
 <img src="modules/theme-okayu/files/app/assets/icons/icon.png" width="100" alt="Logo Okayu" />
 

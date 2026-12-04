@@ -72,7 +72,7 @@
   html.toggleAttribute('data-okayu-home',home);
   const root=document.getElementById('room-');
   const logo=document.querySelector('#header img.logo');
-  if(logo&&logo.alt!=='Pokémon Showdown: Okayu Update')logo.alt='Pokémon Showdown: Okayu Update';
+  if(logo&&logo.alt!=='Pokemon Okayu')logo.alt='Pokemon Okayu';
   if(!home){
    needsBackground=true;
    if(root?.hasAttribute('data-okayu-home-notices'))toggleNews(false);

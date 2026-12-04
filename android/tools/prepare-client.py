@@ -25,7 +25,12 @@ for f in web.rglob('*'):
   dest=out/f.relative_to(web);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(f.resolve(),dest)
 # Upstream local/test-client path keeps local teams and official login endpoint.
 config=out/'config/config.js';config.write_text(config.read_text()+"\nConfig.testclient=true;Config.server=Config.defaultserver;\n")
-html=(web/'index-new.html').read_text().replace('https://play.pokemonshowdown.com/favicon-256.png','/okayu/okayu-icon.png').replace('Pokémon Showdown! (beta)','Pokémon Showdown: Okayu Update');html=html.replace('<meta charset="UTF-8" />','<meta charset="UTF-8" /><base href="/" />')
+html=(web/'index-new.html').read_text().replace('https://play.pokemonshowdown.com/favicon-256.png','/okayu/okayu-icon.png').replace('<title>Showdown!</title>','<title>Pokemon Okayu</title>').replace('alt="Pokémon Showdown! (beta)"','alt="Pokemon Okayu"');html=html.replace('<meta charset="UTF-8" />','<meta charset="UTF-8" /><base href="/" />')
+panels=out/'js/panels.js'
+panel_source=panels.read_text()
+panel_title="var newTitle=roomid===''?'Showdown!':room.getTitle()+\" - Showdown!\";"
+if panel_source.count(panel_title)!=1:raise RuntimeError('Android client title no longer matches')
+panels.write_text(panel_source.replace(panel_title,panel_title.replace('Showdown!','Pokemon Okayu')))
 # The standalone client archive omits the server's chat formatter. Render
 # escaped text in Android when that optional asset is absent.
 if not (out/'js/server/chat-formatter.js').is_file():
@@ -104,7 +109,7 @@ startup_assets=root/'android/app/src/main/assets/android'
 startup_head='<style>'+ (startup_assets/'startup.css').read_text()+'</style><script>'+ (startup_assets/'startup.js').read_text()+'</script>'
 html=html.replace('<html>', '<html data-okayu-startup>',1).replace('<head>', '<head>'+startup_head,1)
 startup_body='''<div id="okayu-startup">
- <img src="/okayu/okayu-icon.png" alt="Okayu Update" width="96" height="96">
+ <img src="/okayu/okayu-icon.png" alt="Pokemon Okayu" width="96" height="96">
  <p role="status"></p><button type="button" hidden></button>
 </div>'''
 html=html.replace('<body>', '<body>'+seed+startup_body,1)
