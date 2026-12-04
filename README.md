@@ -1,14 +1,14 @@
-# Pokemon Showdown: Okayu Update
+# Pokemon Showdown: Edición Okayu
 
 <img src="modules/theme-okayu/files/app/assets/icons/icon.png" width="100" alt="Logo Okayu" />
 
 **Desarrollado con asistencia extensa de IA (OpenAI Codex), bajo la dirección del mantenedor.** Consulta [la declaración de uso de IA](AI_DISCLOSURE.md), las [pruebas de escritorio](docs/VALIDATION.md) y las [pruebas de Android](android/VALIDATION.md).
 
-Okayu Update reúne un **gestor de modificaciones reversibles para Linux y Windows** sobre [Pokémon Showdown Pro](https://github.com/Ryukotsuki/PokemonShowdownPro), y un **port independiente para Android distribuido como APK**.
+Pokemon Showdown: Edición Okayu reúne un **gestor de modificaciones reversibles para Linux y Windows** sobre [Pokémon Showdown Pro](https://github.com/Ryukotsuki/PokemonShowdownPro), y un **port independiente para Android distribuido como APK**.
 
 **Licencia del código propio: [GNU AGPL v3 o posterior — copyleft fuerte](LICENSE) (`AGPL-3.0-or-later`).**
 
-**Escritorio: alpha.4 para Linux y Windows x64, compatible con Pro 1.2.0 cuando sus archivos coinciden con el adaptador de cada plataforma. Android: 0.3.1, para Android 10 o posterior. El port Android todavía no tiene paridad funcional completa con escritorio.**
+**Escritorio: alpha.4 para Linux y Windows x64, compatible con Pro 1.2.0 cuando sus archivos coinciden con el adaptador de cada plataforma. Android: 0.3.2, para Android 10 o posterior. El port Android todavía no tiene paridad funcional completa con escritorio.**
 
 No es una versión oficial de Showdown, Showdex ni Showdown+.
 
@@ -20,7 +20,7 @@ Elige el paquete de tu plataforma. Las versiones de escritorio y Android se publ
 
 | Plataforma | Versión | Descarga | Requisitos |
 | --- | --- | --- | --- |
-| Android | **0.3.1 · APK** | [Descargar APK](https://github.com/theflanproject/pokemon-showdown-okayu-update/releases/download/android-v0.3.1/Pokemon-Showdown-Okayu-Android-0.3.1.apk) · [Release, fuentes y SHA-256](https://github.com/theflanproject/pokemon-showdown-okayu-update/releases/tag/android-v0.3.1) | Android 10+ y Android System WebView actualizado. La conexión se usa para combates online. No necesita Python, una instalación de Pro ni importar un XPI por separado. |
+| Android | **0.3.2 · APK** | [Descargar APK](https://github.com/theflanproject/pokemon-showdown-okayu-update/releases/download/android-v0.3.2/Pokemon-Showdown-Okayu-Android-0.3.2.apk) · [Release, fuentes y SHA-256](https://github.com/theflanproject/pokemon-showdown-okayu-update/releases/tag/android-v0.3.2) | Android 10+ y Android System WebView actualizado. La conexión se usa para combates online. No necesita Python, una instalación de Pro ni importar un XPI por separado. |
 | Linux x86_64 | alpha.4 | [Descargar ZIP Linux](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/download/v0.1.0-alpha.4/Pokemon-Showdown-Okayu-Update-v0.1.0-alpha.4-linux.zip) | Python 3.10+, Zenity y Pro 1.2.0 original en AppImage o extraído. |
 | Windows x64 | alpha.4 | [Descargar ZIP Windows](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/download/v0.1.0-alpha.4/Pokemon-Showdown-Okayu-Update-v0.1.0-alpha.4-windows.zip) | [Python 3.10+ con el lanzador `py`](https://www.python.org/downloads/windows/) y ZIP oficial de Pro 1.2.0 Windows x64. |
 
@@ -29,20 +29,19 @@ Elige el paquete de tu plataforma. Las versiones de escritorio y Android se publ
 Android incluye los componentes empaquetados en su APK. La release adjunta las fuentes y `SHA256SUMS.txt`; los paquetes de escritorio tienen sus propios archivos de comprobación. Consulta [todas las releases](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases).
 
 <!-- okayu:android-news:start -->
-### Novedades de Android 0.3.1
+### Novedades de Android 0.3.2
 
-- **Moemon Unleashed** añade a Enamorus forma Avatar, Orbeetle y Orbeetle Gigamax al catálogo incluido en la app. Las tres formas tienen frente y dorso en normal y variocolor. Enamorus Avatar usa las cuatro ilustraciones aprobadas para esta versión.
-- **Moemon Beta** se aplica únicamente cuando está activo y ni Moemon original ni Unleashed tienen un sprite para esa forma, vista y estado variocolor. Los diseños del paquete original conservan su prioridad y las preferencias de sprites predilectos se mantienen.
-- Al abrir la app, se muestra el logotipo de Okayu hasta que el tema y la pantalla inicial están listos. Si falla la carga inicial, aparece **Reintentar**.
+- **Enamorus C** es el segundo diseño de Enamorus forma Avatar en Moemon Unleashed. Puedes elegirlo en **Sprites predilectos**. Incluye las vistas frontal y trasera en normal y variocolor.
+- El lanzador y las pantallas de la app Android usan el nombre **Pokemon Okayu**. La actualización conserva la aplicación y sus datos cuando se instala con la misma firma.
 
-[Notas completas de esta versión](https://github.com/theflanproject/pokemon-showdown-okayu-update/releases/tag/android-v0.3.1).
+[Notas completas de esta versión](https://github.com/theflanproject/pokemon-showdown-okayu-update/releases/tag/android-v0.3.2).
 <!-- okayu:android-news:end -->
 
 ## Inicio rápido (Android)
 
 1. Descarga el **APK de Android** desde la release enlazada arriba; no descargues el ZIP de Linux o Windows para el teléfono.
 2. Abre el archivo en Android y permite la instalación desde la aplicación que lo abre si el sistema lo solicita. Confirma la instalación con el instalador de Android.
-3. Abre **Okayu Update**. El combate se utiliza en horizontal; no necesitas instalar Showdown Pro ni Showdown+ por separado.
+3. Abre **Pokemon Okayu**. El combate se utiliza en horizontal; no necesitas instalar Showdown Pro ni Showdown+ por separado.
 4. Abre **Opciones** para elegir idioma, sonido y tema. **Créditos y licencias** contiene el aviso de fans y las atribuciones.
 
 El APK de esta versión conserva el certificado con el que se firmaron las betas para permitir la actualización. Consulta [el alcance y las pruebas de Android](android/VALIDATION.md).
@@ -77,7 +76,7 @@ El port utiliza Kotlin, AndroidX WebKit y un único WebView. Reutiliza el client
 
 **No incluye Glass ni streamer. No es todavía una versión con paridad completa con Showdown Pro.** Siguen pendientes la matriz funcional completa, pruebas de cuenta/matchmaking real, reconexión y terminación de proceso, flujos completos de complementos, actualizador propio y pruebas térmicas prolongadas. Las funciones web heredadas no se consideran verificadas solo por estar presentes.
 
-Consulta [compilación y procedencia](https://github.com/theflanproject/pokemon-showdown-okayu-update/blob/android-v0.3.1/android/README.md), [validaciones y pendientes](android/VALIDATION.md) y el [plan de interfaz](android/spec/UI-plan.md). Los recursos generados y las claves privadas no se guardan en Git. El APK de prueba incluye el [aviso de fans y créditos](android/FAN_PROJECT_NOTICE.md). Para feedback, utiliza **Issues → Android beta issue** e indica versión, modelo, Android/WebView, tema y pasos, ocultando datos personales.
+Consulta [compilación y procedencia](https://github.com/theflanproject/pokemon-showdown-okayu-update/blob/android-v0.3.2/android/README.md), [validaciones y pendientes](android/VALIDATION.md) y el [plan de interfaz](android/spec/UI-plan.md). Los recursos generados y las claves privadas no se guardan en Git. El APK de prueba incluye el [aviso de fans y créditos](android/FAN_PROJECT_NOTICE.md). Para feedback, utiliza **Issues → Android beta issue** e indica versión, modelo, Android/WebView, tema y pasos, ocultando datos personales.
 
 ## Módulos del gestor (Linux y Windows)
 
