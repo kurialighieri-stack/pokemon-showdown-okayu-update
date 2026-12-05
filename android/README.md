@@ -90,7 +90,7 @@ El APK incluye los sprites Moemon y los carga cuando activas **Sprites Moemon** 
 
 En combate, pulsa **− / Select / View / Share** o toca **Diseños de Moemon** en la barra superior. Elige un Pokémon activo y después su diseño. La elección se guarda por especie y forma para futuras partidas. El número más bajo de la serie se usa inicialmente. Los archivos MASC quedan excluidos.
 
-El paquete se genera desde las hojas originales con Pillow y la Pokédex local que prepara el empaquetador de Android. El informe JSON registra las hojas de referencia, las formas sin correspondencia, las omisiones MASC y los diseños añadidos desde Sprite sets. Usa la carpeta extraída que contiene MAIN y ADDITIONAL para incorporar los diseños distintos de las dos secciones. El generador compara las vistas con transparencia por especie y conserva el orden de las hojas originales. La opción `--cleaned` guarda las hojas con transparencia en una carpeta independiente.
+El paquete se genera desde las hojas originales con Pillow y la Pokédex local que prepara el empaquetador de Android. El informe JSON registra las hojas de referencia, las formas sin correspondencia, las omisiones MASC y los diseños añadidos desde Sprite sets. Usa la carpeta extraída que contiene MAIN y ADDITIONAL para incorporar los diseños distintos de las dos secciones. El generador compara las vistas con transparencia por especie y conserva el orden de las hojas originales. La opción `--cleaned` guarda las hojas con transparencia en una carpeta independiente. Meowstic usa solo un diseño por forma: el diseño 1 se asigna al macho y el diseño 2 a la hembra, tanto en base como en Mega. Oinkologne también usa un diseño por forma: el 1 queda en la hembra y el 2 pasa al macho con su variocolor rosado. La variante 3 se conserva en las hojas fuente, no en el selector.
 
 ```bash
 python3 android/tools/prepare-moemon.py /ruta/a/Moemon android/moemon/Moemon-Okayu.json \
@@ -99,10 +99,10 @@ python3 android/tools/prepare-moemon.py /ruta/a/Moemon android/moemon/Moemon-Oka
 
 **Moemon Unleashed** viene incluido con Moemon. Aporta los diseños de Enamorus Avatar, Orbeetle y Orbeetle Gigamax. Para cada vista y estado variocolor, el cliente busca primero una ilustración del paquete original y después una de Unleashed. Moemon Beta solo se consulta si ambas fuentes carecen de esa imagen y Beta está activo.
 
-El importador de Unleashed recorta los márgenes transparentes y conserva los píxeles de las ilustraciones aprobadas. Usa `--add-enamorus-c` sobre el catálogo publicado para añadir la segunda variante de Enamorus Avatar y conservar los diseños existentes.
+El importador de Unleashed recorta los márgenes transparentes y conserva los píxeles de las ilustraciones aprobadas. Una sola ejecución empaqueta el catálogo aprobado completo, con ambos diseños de Enamorus Avatar y las variantes indicadas para cada forma. Las hojas ajenas a esa lista quedan fuera.
 
 ```bash
-python3 android/tools/prepare-moemon-unleashed.py "/ruta/a/Moemon Unleashed" android/moemon/Moemon-Unleashed.json --add-enamorus-c
+python3 android/tools/prepare-moemon-unleashed.py "/ruta/a/Moemon Unleashed" android/moemon/Moemon-Unleashed.json
 ```
 
 ### Entradas de Moemon

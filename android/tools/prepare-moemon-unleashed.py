@@ -9,10 +9,30 @@ from pathlib import Path
 
 from PIL import Image
 
+# Each prefix belongs to the exact Showdown form. The counts list only approved
+# designs, so a new or unfinished file in the source directory stays out.
 APPROVED = {
-    "enamorus": "0905",
-    "orbeetle": "0826",
-    "orbeetlegmax": "0826(GMAX)",
+    "orbeetle": ("0826", 1),
+    "orbeetlegmax": ("0826(GMAX)", 1),
+    "indeedee": ("0876", 2),
+    "indeedeef": ("0876(F)", 2),
+    "zarude": ("0893", 1),
+    "zarudedada": ("0893(DADA)", 1),
+    "glastrier": ("0896", 2),
+    "calyrexice": ("0898(IR)", 2),
+    "enamorus": ("0905", 2),
+    "enamorustherian": ("0905(THERIAN)", 1),
+    "squawkabilly": ("0931", 1),
+    "squawkabillyblue": ("0931(BLUE)", 1),
+    "squawkabillyyellow": ("0931(YELLOW)", 1),
+    "squawkabillywhite": ("0931(WHITE)", 1),
+    "bramblin": ("0946", 2),
+    "brambleghast": ("0947", 2),
+    "wiglett": ("0960", 1),
+    "wugtrio": ("0961", 1),
+    "terapagos": ("1024", 2),
+    "terapagosterastal": ("1024(TERASTAL)", 2),
+    "terapagosstellar": ("1024(STELLAR)", 3),
 }
 VIEWS = ("frente", "frente-shiny", "dorso", "dorso-shiny")
 
@@ -47,29 +67,16 @@ def write_pack(output, pack):
 
 
 def build(source, output):
-    species = {name: [design(source, prefix, 1)] for name, prefix in APPROVED.items()}
+    species = {
+        name: [design(source, prefix, number) for number in range(1, count + 1)]
+        for name, (prefix, count) in APPROVED.items()
+    }
     write_pack(output, {"schema": "okayu-moemon-1", "species": species})
-
-
-def add_enamorus_c(source, output):
-    pack = json.loads(output.read_text())
-    if pack.get("schema") != "okayu-moemon-1":
-        raise ValueError("Expected the existing Moemon Unleashed pack")
-    variants = pack["species"]["enamorus"]
-    candidate = design(source, APPROVED["enamorus"], 2)
-    existing = next((variant for variant in variants if variant["number"] == 2), None)
-    if existing:
-        if existing != candidate:
-            raise ValueError("The pack already contains a different Enamorus variant 2")
-        return
-    variants.append(candidate)
-    write_pack(output, pack)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--add-enamorus-c", action="store_true", help="Append Enamorus variant 2 to the published pack")
     args = parser.parse_args()
-    (add_enamorus_c if args.add_enamorus_c else build)(args.source, args.output)
+    build(args.source, args.output)

@@ -28,7 +28,8 @@
   let checked=0;
   for(const enabled of [true,false]){
    await okayuMoemon.setPreference('moemonBeta',enabled);
-   for(const [name,key] of [['Enamorus','enamorus'],['Orbeetle','orbeetle'],['Orbeetle-Gmax','orbeetlegmax']]){
+   for(const key of Object.keys(unleashed.species)){
+    const name=Dex.species.get(key).name;
     const views=[];
     for(const front of [true,false])for(const shiny of [false,true]){
      const sprite=resolve(name,front,shiny);
@@ -43,7 +44,16 @@
     assert(new Set(views).size===4,'Four view URLs were not preserved for '+name);
    }
    assert(resolve('Manaphy',true,false)?.okayuMoemon===expected('manaphy'),'Original art changed');
-   assert(!resolve('Enamorus-Therian',true,false),'Avatar was falsely assigned as a direct Therian design');
+   for(const [form,key] of [
+    ['Meowstic','meowstic'],['Meowstic-F','meowsticf'],
+    ['Meowstic-M-Mega','meowsticmmega'],['Meowstic-F-Mega','meowsticfmega'],
+    ['Oinkologne','oinkologne'],['Oinkologne-F','oinkolognef'],
+   ]) {
+    assert(original.species[key].length===1,'Unexpected alternate design for '+form);
+    assert(resolve(form,false,true)?.okayuMoemon===expected(key),'Wrong original form for '+form);
+   }
+   assert(resolve('Enamorus-Therian',true,false)?.okayuMoemon!==expected('enamorus'),'Avatar replaced Therian');
+   assert(resolve('Calyrex-Ice',false,true)?.okayuMoemon===expected('calyrexice'),'Beta overrode exact Calyrex-Ice art');
    const hole=resolve('Charizard-Gmax',false,true);
    assert(enabled?hole?.okayuMoemon===expected('charizard'):!hole,'Beta failed to handle a real art gap');
    const preview=okayuSpritePreview.get('Charizard-Gmax',{gen:9});
@@ -89,7 +99,7 @@
   PS.receive('>'+id+'\n'+[
    '|init|battle','|title|Unleashed QA','|gametype|doubles','|player|p1|Test|1','|player|p2|Other|2','|gen|9',
    '|tier|[Gen 9] Custom Game','|start',
-   '|switch|p1a: Original|Manaphy|100/100','|switch|p1b: Beetle|Orbeetle, shiny|100/100',
+   '|switch|p1a: Original|Meowstic-F-Mega, shiny|100/100','|switch|p1b: Beetle|Orbeetle, shiny|100/100',
    '|switch|p2a: Avatar|Enamorus, shiny|100/100','|switch|p2b: Gap|Charizard-Gmax|100/100','|turn|1',
   ].join('\n'));
   PS.focusRoom(id);
@@ -100,7 +110,7 @@
    const mons=[...battle.nearSide.active,...battle.farSide.active];
    return battle.atQueueEnd&&mons.length===4&&mons.every(mon=>mon?.sprite?.$el?.[0]?.isConnected)&&mons;
   },'Doubles battlefield did not render');
-  assert(ally.sprite.sp.okayuMoemon===expected('manaphy'),'Battle lost original Moemon art');
+  assert(ally.sprite.sp.okayuMoemon===expected('meowsticfmega'),'Battle lost original Moemon art');
   assert(beetle.sprite.sp.url===resolve('Orbeetle',false,true).url,'Battle lost shiny Unleashed back');
   assert(avatar.sprite.sp.url===resolve('Enamorus',true,true).url,'Battle lost shiny Unleashed front');
   assert(gap.sprite.sp.okayuMoemon===expected('charizard'),'Battle did not use Beta for the gap');
@@ -111,7 +121,7 @@
    'Gigamax lost its shiny back or Dynamax scale');
   await okayuMoemon.setPreference('moemonBeta',false);
   await until(()=>gap.sprite.sp.okayuEmerald,'Turning off Beta did not reveal the usual battle placeholder');
-  assert(ally.sprite.sp.okayuMoemon===expected('manaphy')&&avatar.sprite.sp.okayuMoemon===expected('enamorus')&&
+  assert(ally.sprite.sp.okayuMoemon===expected('meowsticfmega')&&avatar.sprite.sp.okayuMoemon===expected('enamorus')&&
    beetle.sprite.sp.okayuMoemon===expected('orbeetlegmax'),'Turning off Beta changed exact battle art');
   return {framesChecked:checked,enamorusC:true,teamEditor:true,favorites:true,doubles:true,gigantamax:true,betaFallback:true};
  }finally{

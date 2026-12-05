@@ -322,6 +322,36 @@ def add_supplement(source, index, entries):
     return added, audit
 
 
+def assign_meowstic_designs(entries):
+    """Use the selected existing artwork once per Meowstic form."""
+    assignments = {
+        "meowsticf": ("meowstic", "50ce8b6db4e66781", "08b00a0ffa515281"),
+        "meowsticfmega": ("meowsticmmega", "93005cc2d432b193", "42f690306c1255f6"),
+    }
+    updates = {}
+    for female, (male, first, second) in assignments.items():
+        if female not in entries:
+            continue
+        variants = {design["id"]: design for design in entries[female]}
+        if first not in variants or second not in variants:
+            raise ValueError(f"{female}: use the original sheets and the matching Sprite sets with --supplement")
+        updates[male] = [dict(variants[first], number=1)]
+        updates[female] = [dict(variants[second], number=2)]
+    entries.update(updates)
+
+
+def assign_oinkologne_designs(entries):
+    """Keep the selected shiny for the male design and one female design."""
+    if "oinkolognef" not in entries:
+        return
+    variants = {design["id"]: design for design in entries["oinkolognef"]}
+    kept_female, moved_male = "6231dc92d9c944df", "e426b2e863016e93"
+    if kept_female not in variants or moved_male not in variants:
+        raise ValueError("oinkolognef: use the matching original sheets and Sprite sets")
+    entries["oinkolognef"] = [variants[kept_female]]
+    entries["oinkologne"] = [variants[moved_male]]
+
+
 def beta_forms(data, entries):
     mappings = {}
     for identifier, pokemon in data.items():
@@ -479,6 +509,8 @@ def build(source, output, dex, cleaned, missing, supplement):
     if not entries:
         raise SystemExit("No matching Moemon sheets found.")
     added, audit = add_supplement(supplement, index, entries) if supplement else ({}, {})
+    assign_meowstic_designs(entries)
+    assign_oinkologne_designs(entries)
     entries = dict(sorted(entries.items()))
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps({"schema": "okayu-moemon-1", "species": entries}, separators=(",", ":")))

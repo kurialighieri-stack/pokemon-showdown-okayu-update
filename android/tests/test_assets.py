@@ -49,6 +49,30 @@ class PackagedClient(unittest.TestCase):
     frames=[base64.b64decode(frame,validate=True) for frame in variant['frames']]
     self.assertEqual(len(frames),4)
     self.assertEqual(hashlib.sha256(b''.join(frames)).hexdigest(),variant['sha256'])
+ def test_unleashed_catalog_and_frames(self):
+  bundle=(ASSETS/'okayu/moemon-unleashed.json').read_bytes()
+  self.assertEqual(bundle,(ROOT/'moemon/Moemon-Unleashed.json').read_bytes())
+  pack=json.loads(bundle)
+  expected_counts={
+   'orbeetle':1,'orbeetlegmax':1,'indeedee':2,'indeedeef':2,
+   'zarude':1,'zarudedada':1,'glastrier':2,'calyrexice':2,'enamorus':2,'enamorustherian':1,
+   'squawkabilly':1,'squawkabillyblue':1,'squawkabillyyellow':1,'squawkabillywhite':1,
+   'bramblin':2,'brambleghast':2,'wiglett':1,'wugtrio':1,
+   'terapagos':2,'terapagosterastal':2,'terapagosstellar':3,
+  }
+  self.assertEqual(pack['schema'],'okayu-moemon-1')
+  self.assertEqual({key:len(variants) for key,variants in pack['species'].items()},expected_counts)
+  ids=set()
+  for key,variants in pack['species'].items():
+   with self.subTest(key=key):
+    self.assertEqual([variant['number'] for variant in variants],list(range(1,expected_counts[key]+1)))
+    for variant in variants:
+     self.assertNotIn(variant['id'],ids)
+     ids.add(variant['id'])
+     frames=[base64.b64decode(frame,validate=True) for frame in variant['frames']]
+     self.assertEqual(len(frames),4)
+     self.assertTrue(all(frame.startswith(b'\x89PNG\r\n\x1a\n') for frame in frames))
+     self.assertEqual(hashlib.sha256(b''.join(frames)).hexdigest(),variant['sha256'])
  def test_mechanic_activations_are_packaged(self):
   html=(ASSETS/'index.html').read_text()
   for name in ['activation-effects.js','activation-effects.css']:
