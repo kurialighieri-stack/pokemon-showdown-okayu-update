@@ -4,7 +4,7 @@ import hashlib,json,os,shutil,subprocess,tempfile,time,uuid,zipfile,stat,functoo
 from pathlib import Path,PurePosixPath
 from .platforms import WINDOWS,data_directory,file_lock,windows_processes,long_path,native_path,build_directory
 
-VERSION='0.1.0-alpha.4'
+VERSION='0.1.0-alpha.5'
 ROOT=Path(__file__).resolve().parents[1]
 class ModError(Exception):pass
 
@@ -168,7 +168,9 @@ class Manager:
                     files[prefix+'/config-node.cjs']=files[prefix+'/config.js']+b'\nmodule.exports = {phdParseList, phdRedirectUrl};\n'
             payloads={**module['files'],**module.get('platformFiles',{}).get('windows' if WINDOWS else 'linux',{})}
             for name,expected in payloads.items():
-                p=safe(directory/'files',name);data=p.read_bytes()
+                source=module.get('sharedSources',{}).get(name)
+                p=safe(self.repository,source) if source else safe(directory/'files',name)
+                data=p.read_bytes()
                 if digest(data)!=expected:raise ModError('El paquete local fue alterado: '+module['id']+'/'+name)
                 if baseline(name) is not None and name not in compat['files'] and not (previous and name in previous['files']):raise ModError('Colisión con archivo ajeno: '+name)
                 files[name]=data

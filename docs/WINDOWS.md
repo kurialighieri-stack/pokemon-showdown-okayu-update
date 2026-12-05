@@ -1,6 +1,6 @@
 # Windows x64 — alfa sin Glass
 
-El gestor admite el ZIP oficial de **Pokémon Showdown Pro 1.2.0 para Windows x64**. Incluye rendimiento/cine/streamer, botón Unown para avisos, tema Okayu, Showdown+ 1.4 (Solrock/Lunatone) e idiomas de Calcdex. Glass no aparece en el catálogo Windows y la CLI rechaza ese ID.
+El gestor admite el ZIP oficial de **Pokémon Showdown Pro 1.2.0 para Windows x64**. Incluye rendimiento/cine/streamer, botón Unown para avisos, tema Okayu, Showdown+ 1.4 (Solrock/Lunatone) e idiomas de Calcdex. El módulo opcional **Sprites Moemon** incluye Original, Unleashed y Beta. Glass no aparece en el catálogo Windows y la CLI rechaza ese ID.
 
 ## Inicio rápido
 
@@ -10,6 +10,7 @@ El gestor admite el ZIP oficial de **Pokémon Showdown Pro 1.2.0 para Windows x6
 4. Elige **Instalar / cambiar módulos**. Si no hay una instalación detectada, selecciona el ZIP oficial. Se verifica su SHA-256 y se prepara una copia permanente; el ZIP original se conserva.
 5. Marca los módulos. Para Showdown+ puedes reutilizar la extensión detectada en Firefox o elegir un XPI oficial 1.4.
 6. Espera a que compile Calcdex y termine la instalación. Abre **Pokemon Showdown: Okayu Update** desde Inicio o desde el gestor.
+7. Si marcaste **Sprites Moemon**, abre **Battle Hub → Sprites Moemon** en el cliente moderno para activarlo. Desde esa misma ventana puedes habilitar Moemon Beta. El selector de diseños está en el editor de equipos y en combate cuando el Pokémon tiene variantes.
 
 Python es una dependencia externa: instala **Python 3.10 o posterior con el lanzador `py`** desde [python.org](https://www.python.org/downloads/windows/). El paquete principal no incluye Python. Si falta, el lanzador muestra el requisito y el enlace de descarga. Se usa el Node incluido en Pro; no necesitas instalarlo aparte. Los diálogos utilizan Windows Forms mediante Windows PowerShell 5.1. No se cambia la política global de ejecución. La primera compilación necesita conexión y puede tardar varios minutos; sus registros contienen el detalle.
 

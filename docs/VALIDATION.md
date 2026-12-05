@@ -1,5 +1,12 @@
 # Validación de las versiones alfa
 
+## Linux y Windows x64 — alpha.5, 2026-12-04
+
+- Los ZIP de escritorio y el APK Android 0.3.3 contienen byte por byte los mismos tres catálogos de sprites. Las construcciones locales repetidas con las mismas herramientas producen los mismos ZIP.
+- En Pop!_OS se instaló el ZIP distribuible sobre una copia de Pro 1.2.0 con Showdown+ 1.4. Desde Battle Hub se activó el módulo, se verificaron 174 cuadros mediante el resolver, se eligió Enamorus 2 en el editor y se comprobaron cuatro sprites visibles en dobles simulados. Al desactivar Moemon volvió la vista del editor habitual. La reversión restauró los 826 archivos de Pro.
+- En Windows se verificó la huella del ZIP oficial de Pro 1.2.0 y se planificó la combinación de módulos con las reglas del adaptador Windows. Desde Linux se aplicaron y revirtieron los parches en una copia del ZIP, comprobando los 828 archivos restaurados. El binario llegó a abrir DevTools bajo Wine, pero el cliente oficial y Battle Hub no estuvieron disponibles juntos para repetir la prueba visual.
+- La matriz de GitHub Actions ejecuta la suite del gestor en Windows nativo. Quedan pendientes la prueba del lanzador con UAC y la comprobación del editor y combate en Windows nativo.
+
 ## Windows x64 — alpha.4, 2026-11-22
 
 Base: ZIP oficial Pro 1.2.0 Windows x64, SHA-256 `7b572264df34ec77bc6c2edd3f18ca439f737a7ef0a0ea9306492ed60ca2abd8`. Se trabajó sobre copias de prueba, con perfiles de Electron separados del perfil personal.

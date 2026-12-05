@@ -11,6 +11,7 @@
     "app/client-theme.js": "fe2b1a73a29f29c375d1f6105aea3af98207ab367e190dca0b38d542ea7e3088",
     "app/hub-tooltip.cjs": "fba121f810f6a63f7c9f56bb122d73e6261dbd99019936bd7650d2f862539c21",
     "app/main.cjs": "83109d017288fde29132fa17187b3c9bdaa88e9db62ff6661d459ede30b90df0",
+    "app/panel-preload.cjs": "f323b41f3ca75ad2f3fd08e74eb454b929cd22841ca6a02f2daa7cff38cb20c7",
     "app/panel/panel.js": "22add688c6b122aa4be8e0f8a82939a0c5955ffec94f5d3d07cabbe20ababc57",
     "app/stream/stream.js": "dbad911006cfcff5d1717c16670cf0388d8d9e825eff79767e6b28c7b146e156",
     "app/streamer-mode.cjs": "f55e1810b190f242fcc8bea034938c4c5910dee3c2b15770612c332c3080a43d",

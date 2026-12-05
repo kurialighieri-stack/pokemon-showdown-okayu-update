@@ -1,0 +1,60 @@
+{
+  "id": "moemon",
+  "name": "Sprites Moemon (Original, Unleashed y Beta)",
+  "version": "0.1.0",
+  "order": 45,
+  "appVersions": [
+    "1.2.0"
+  ],
+  "files": {
+    "app/assets/okayu-moemon/moemon-pack.json": "debd78aa509cf86fd4b78904790b56e8220199f045e40e4eeb7e04d7e19e1c09",
+    "app/assets/okayu-moemon/moemon-unleashed.json": "99f6857098167ea501907114dc533b3332dd92c8c5a9f38415f012f68129bf14",
+    "app/assets/okayu-moemon/moemon-beta.json": "f9f0edb4d384e099e6bfe8a1ef1c8cdd4f962c9c94b835c45086d5291cd9be45",
+    "app/moemon-runtime.js": "96d4035bc898cfd84d02efa5ae6801152a9887164e334b8c2222c03ec7c23f1c",
+    "app/moemon-picker.css": "fe4d0518bfe7da9926457e6e933ff7e2512f471e354e5d5350ab8a08b7faf64e",
+    "app/moemon-desktop.css": "0a708651696f399e4f1d4a76031a7aa130ad35b41d217fb2b791396421a8419a",
+    "app/moemon-desktop.js": "6837a8d2ae5992cd59fc4412f94ed0c6fa2e41bb079ef65f0777d04949038e4b"
+  },
+  "sharedSources": {
+    "app/assets/okayu-moemon/moemon-pack.json": "android/moemon/Moemon-Okayu.json",
+    "app/assets/okayu-moemon/moemon-unleashed.json": "android/moemon/Moemon-Unleashed.json",
+    "app/assets/okayu-moemon/moemon-beta.json": "android/moemon/Moemon-Okayu.beta.json",
+    "app/moemon-runtime.js": "android/app/src/main/assets/android/moemon.js",
+    "app/moemon-picker.css": "android/app/src/main/assets/android/moemon.css"
+  },
+  "clientScripts": [
+    "app/moemon-runtime.js",
+    "app/moemon-desktop.js"
+  ],
+  "styles": [
+    "app/moemon-picker.css",
+    "app/moemon-desktop.css"
+  ],
+  "edits": [
+    {
+      "path": "app/moemon-runtime.js",
+      "find": "const response=await fetch(path);",
+      "replace": "const response=await fetch('showdown-pro://assets/okayu-moemon/'+path.split('/').pop());"
+    },
+    {
+      "path": "app/moemon-runtime.js",
+      "find": " addEventListener('load',()=>void initialize().catch(()=>{}),{once:true});",
+      "replace": ""
+    },
+    {
+      "path": "app/panel-preload.cjs",
+      "find": "  reload: () => ipcRenderer.invoke('panel:reload'),",
+      "replace": "  reload: () => ipcRenderer.invoke('panel:reload'),\n  moemonSettings: () => ipcRenderer.invoke('panel:moemon-settings'),"
+    },
+    {
+      "path": "app/panel/panel.js",
+      "find": "$('reload').onclick = () => hubAction(()=>window.pro.reload());",
+      "replace": "$('reload').onclick = () => hubAction(()=>window.pro.reload());\nconst moemonSettings = node('button', 'Sprites Moemon', 'action-button');\nmoemonSettings.type = 'button';\nmoemonSettings.onclick = () => hubAction(() => window.pro.moemonSettings());\ndocument.querySelector('.hero').append(moemonSettings);"
+    },
+    {
+      "path": "app/main.cjs",
+      "find": "ipcMain.handle('panel:reload', event => { if (trustedPanel(event)) return reloadClient(); });",
+      "replace": "ipcMain.handle('panel:reload', event => { if (trustedPanel(event)) return reloadClient(); });\nipcMain.handle('panel:moemon-settings', async event => {\n  if (!trustedPanel(event)) return;\n  if (!client || client.webContents.isDestroyed() || !client.webContents.getURL().startsWith(CLIENT_URL)) {\n    throw new Error('Abre el cliente moderno de Showdown para configurar Moemon.');\n  }\n  const opened = await client.webContents.executeJavaScript('window.okayuDesktopMoemon?.openSettings() ?? false');\n  if (!opened) throw new Error('Recarga el cliente moderno para activar el complemento Moemon.');\n  client.webContents.focus();\n});"
+    }
+  ]
+}

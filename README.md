@@ -8,7 +8,7 @@ Okayu Update reúne un **gestor de modificaciones reversibles para Linux y Windo
 
 **Licencia del código propio: [GNU AGPL v3 o posterior — copyleft fuerte](LICENSE) (`AGPL-3.0-or-later`).**
 
-**Escritorio: alpha.4 para Linux y Windows x64, compatible con Pro 1.2.0 cuando sus archivos coinciden con el adaptador de cada plataforma. Android: 0.2.3, para Android 10 o posterior. El port Android todavía no tiene paridad funcional completa con escritorio.**
+**Escritorio: alpha.5 para Linux y Windows x64, compatible con Pro 1.2.0 cuando sus archivos coinciden con el adaptador de cada plataforma. Android: 0.2.3, para Android 10 o posterior. El port Android todavía no tiene paridad funcional completa con escritorio.**
 
 No es una versión oficial de Showdown, Showdex ni Showdown+.
 
@@ -21,8 +21,8 @@ Elige el paquete de tu plataforma. Las versiones de escritorio y Android se publ
 | Plataforma | Versión | Descarga | Requisitos |
 | --- | --- | --- | --- |
 | Android | **0.2.3 · APK** | [Descargar APK](https://github.com/theflanproject/pokemon-showdown-okayu-update/releases/download/android-v0.2.3/Pokemon-Showdown-Okayu-Android-0.2.3.apk) · [Release, fuentes y SHA-256](https://github.com/theflanproject/pokemon-showdown-okayu-update/releases/tag/android-v0.2.3) | Android 10+ y Android System WebView actualizado. La conexión se usa para combates online. No necesita Python, una instalación de Pro ni importar un XPI por separado. |
-| Linux x86_64 | alpha.4 | [Descargar ZIP Linux](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/download/v0.1.0-alpha.4/Pokemon-Showdown-Okayu-Update-v0.1.0-alpha.4-linux.zip) | Python 3.10+, Zenity y Pro 1.2.0 original en AppImage o extraído. |
-| Windows x64 | alpha.4 | [Descargar ZIP Windows](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/download/v0.1.0-alpha.4/Pokemon-Showdown-Okayu-Update-v0.1.0-alpha.4-windows.zip) | [Python 3.10+ con el lanzador `py`](https://www.python.org/downloads/windows/) y ZIP oficial de Pro 1.2.0 Windows x64. |
+| Linux x86_64 | alpha.5 | [Descargar ZIP Linux](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/download/v0.1.0-alpha.5/Pokemon-Showdown-Okayu-Update-v0.1.0-alpha.5-linux.zip) | Python 3.10+, Zenity y Pro 1.2.0 original en AppImage o extraído. |
+| Windows x64 | alpha.5 | [Descargar ZIP Windows](https://github.com/kurialighieri-stack/pokemon-showdown-okayu-update/releases/download/v0.1.0-alpha.5/Pokemon-Showdown-Okayu-Update-v0.1.0-alpha.5-windows.zip) | [Python 3.10+ con el lanzador `py`](https://www.python.org/downloads/windows/) y ZIP oficial de Pro 1.2.0 Windows x64. |
 
 **Solo escritorio requiere Python para ejecutar el gestor e importar Showdown+.** Los ZIP de Linux y Windows no incluyen Python ni el XPI oficial; este se verifica al importarlo. La extensión instalada directamente en Firefox no depende de Python. El gestor utiliza el Node incluido en Pro para recompilar Calcdex; la primera compilación necesita conexión.
 
