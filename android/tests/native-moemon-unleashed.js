@@ -54,6 +54,16 @@
    }
    assert(resolve('Enamorus-Therian',true,false)?.okayuMoemon!==expected('enamorus'),'Avatar replaced Therian');
    assert(resolve('Calyrex-Ice',false,true)?.okayuMoemon===expected('calyrexice'),'Beta overrode exact Calyrex-Ice art');
+   for(const [name,key,max] of [
+    ['Urshifu','urshifu','urshifugmax'],
+    ['Urshifu-Rapid-Strike','urshifurapidstrike','urshifurapidstrikegmax'],
+   ]){
+    assert(resolve(name,false,true)?.okayuMoemon===expected(key),'Unleashed hid original '+name);
+    const transformed=member(name,true);
+    transformed.volatiles.dynamax=['dynamax',true];
+    const art=okayuMoemon.sprite(transformed,false,{},undefined,false);
+    assert(art?.okayuMoemon===expected(max)&&art.okayuStaticEnlarged,'Wrong Gigamax art or scale for '+name);
+   }
    const hole=resolve('Charizard-Gmax',false,true);
    assert(enabled?hole?.okayuMoemon===expected('charizard'):!hole,'Beta failed to handle a real art gap');
    const preview=okayuSpritePreview.get('Charizard-Gmax',{gen:9});

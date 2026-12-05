@@ -59,9 +59,16 @@ class PackagedClient(unittest.TestCase):
    'squawkabilly':1,'squawkabillyblue':1,'squawkabillyyellow':1,'squawkabillywhite':1,
    'bramblin':2,'brambleghast':2,'wiglett':1,'wugtrio':1,
    'terapagos':2,'terapagosterastal':2,'terapagosstellar':3,
+   'ironleaves':2,'ironboulder':2,'ironcrown':2,
+   'pikachualola':1,'pikachucosplay':1,'pikachugmax':1,'garchompmegaz':1,'zaciancrowned':1,
+   'tatsugiridroopy':1,'tatsugiristretchy':1,'tatsugiricurlymega':1,'tatsugiridroopymega':1,
+   'tatsugiristretchymega':1,'gimmighoulroaming':1,'urshifugmax':1,'urshifurapidstrikegmax':1,
   }
   self.assertEqual(pack['schema'],'okayu-moemon-1')
   self.assertEqual({key:len(variants) for key,variants in pack['species'].items()},expected_counts)
+  original=json.loads((ASSETS/'okayu/moemon-pack.json').read_text())['species']
+  self.assertTrue({'urshifu','urshifurapidstrike'}<=original.keys())
+  self.assertFalse(original.keys() & pack['species'].keys())
   ids=set()
   for key,variants in pack['species'].items():
    with self.subTest(key=key):
